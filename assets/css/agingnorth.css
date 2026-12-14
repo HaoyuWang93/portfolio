@@ -1,0 +1,197 @@
+:root {
+  --pin-red: #e53434;
+  --card-width: 370px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  background: #dedede;
+}
+
+/* Only the basemap becomes grayscale. */
+.leaflet-tile-pane {
+  filter: grayscale(1) contrast(0.88) brightness(1.04);
+}
+
+.project-label {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 800;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.project-label strong,
+.project-label span {
+  display: block;
+}
+
+.project-label strong {
+  font-size: 15px;
+}
+
+.project-label span {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #555;
+}
+
+/* Large invisible hit area; small visible red pin. */
+.photo-pin {
+  background: transparent;
+  border: 0;
+}
+
+.photo-pin::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  background: var(--pin-red);
+  border: 1px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.photo-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: var(--pin-red);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.image-card {
+  position: absolute;
+  z-index: 1000;
+  width: min(var(--card-width), calc(100vw - 24px));
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+.image-card[hidden] {
+  display: none;
+}
+
+.image-stage {
+  position: relative;
+  height: min(36vh, 280px);
+  min-height: 110px;
+  background: #111;
+}
+
+.image-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.close-button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #222;
+  font-size: 29px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.card-footer {
+  min-height: 96px;
+  padding: 12px;
+  text-align: center;
+}
+
+#image-info {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #555;
+}
+
+/* Reserve the button's space even before it appears. */
+.action-button {
+  visibility: hidden;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid #222;
+  border-radius: 3px;
+  background: white;
+  color: #222;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.action-button.is-visible {
+  visibility: visible;
+}
+
+.action-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--pin-red);
+  outline-offset: 3px;
+}
+
+.page-message {
+  position: fixed;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  max-width: calc(100vw - 32px);
+  padding: 10px 15px;
+  border-radius: 4px;
+  background: white;
+  color: #333;
+  font-size: 13px;
+  text-align: center;
+}
+
+.page-message[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-stage img {
+    transition-duration: 0s;
+  }
+}
