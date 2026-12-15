@@ -1,7 +1,20 @@
 :root {
   --pin-red: #e53434;
-  --card-width: 370px;
+
+  /* Total window height: square image + bottom bar. */
+  --window-height: 75vh;
+  --footer-height: 90px;
+
+  /*
+   * Square image size:
+   * limited by both available height and screen width.
+   */
+  --image-size: min(
+    calc(var(--window-height) - var(--footer-height)),
+    calc(100vw - 24px)
+  );
 }
+
 
 * {
   box-sizing: border-box;
@@ -87,7 +100,14 @@ body {
 .image-card {
   position: absolute;
   z-index: 1000;
-  width: min(var(--card-width), calc(100vw - 24px));
+
+  /* Width matches the square image above the footer. */
+  width: var(--image-size);
+  height: auto;
+
+  display: flex;
+  flex-direction: column;
+
   background: white;
   border-radius: 5px;
   box-shadow: 0 8px 35px rgba(0, 0, 0, 0.3);
@@ -100,9 +120,12 @@ body {
 
 .image-stage {
   position: relative;
-  height: min(36vh, 280px);
-  min-height: 110px;
-  background: #111;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+
+  /* This becomes visible when images fade to darkness. */
+  background: #000;
 }
 
 .image-stage img {
@@ -110,7 +133,10 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
+
+  /* Square images fill the square area without cropping. */
   object-fit: contain;
+
   opacity: 0;
   transition: opacity 1.2s ease;
 }
@@ -132,10 +158,13 @@ body {
 }
 
 .card-footer {
-  min-height: 96px;
-  padding: 12px;
+  flex: 0 0 var(--footer-height);
+  height: var(--footer-height);
+
+  padding: 10px 12px;
   text-align: center;
 }
+
 
 #image-info {
   margin: 0 0 10px;
@@ -192,6 +221,20 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .image-stage img {
+    transition-duration: 0s;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --window-height: 76vh;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .image-stage img,
+  .image-card.is-traveling .image-stage img {
     transition-duration: 0s;
   }
 }

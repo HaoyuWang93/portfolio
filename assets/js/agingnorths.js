@@ -485,6 +485,18 @@ function closeCard() {
   activeSession = null;
 
   map.stop();
+
+  // Clear temporary travel styling before another window opens.
+  card.classList.remove("is-traveling");
+
+  imageLayers.forEach(image => {
+    image.style.removeProperty("transition-duration");
+    image.style.removeProperty(
+      "transition-timing-function"
+    );
+    image.style.opacity = "0";
+  });
+
   card.hidden = true;
   hideAction();
 
@@ -492,6 +504,7 @@ function closeCard() {
     map.removeLayer(selectedPoint);
   }
 }
+
 
 function handleError(error, session) {
   if (error.name === "AbortError") return;
@@ -591,6 +604,10 @@ async function travelToInspiration(session) {
     "destination photographs"
   );
 
+  /*
+   * Preload the destination photograph.
+   * Keep showing the AI image during loading.
+   */
   const url = await loadImage(
     destination.image,
     session.controller.signal
@@ -601,38 +618,95 @@ async function travelToInspiration(session) {
   session.traveling = true;
   session.phase = "traveling";
 
+  // Keep the window centered during the map journey.
   positionCard();
 
-  // Keep the destination photo visible for at least three seconds.
-  // The button also waits until the camera has landed.
-  await Promise.all([
-    flyBetweenCountries(session, destination),
+  const outgoingImage = imageLayers[session.front];
 
-    (async () => {
-      await crossfade(
-        session,
-        url,
-        photoLabel(destination)
+  /*
+   * Existing camera flight:
+   * 1.4 + 2.5 + 1.8 seconds, approximately.
+   *
+   * Finish fading slightly before the expected arrival.
+   */
+  const travelFadeMs = reducedMotion ? 0 : 4800;
+
+  outgoingImage.style.transitionDuration =
+    `${travelFadeMs}ms`;
+
+  outgoingImage.style.transitionTimingFunction = "linear";
+
+  // Apply the transition settings before changing opacity.
+  void outgoingImage.offsetWidth;
+
+  // The black image-stage background is revealed.
+  outgoingImage.style.opacity = "0";
+
+  try {
+    /*
+     * Wait for BOTH:
+     * - the camera to finish arriving;
+     * - the AI image to finish fading to black.
+     *
+     * No destination photograph appears before this completes.
+     */
+    await Promise.all([
+      flyBetweenCountries(session, destination),
+      pause(travelFadeMs, session.controller.signal)
+    ]);
+
+    checkSession(session);
+
+    // Restore ordinary image-transition timing.
+    outgoingImage.style.removeProperty("transition-duration");
+    outgoingImage.style.removeProperty(
+      "transition-timing-function"
+    );
+
+    // Update the current location after arrival.
+    session.current = destination;
+    session.traveling = false;
+
+    selectedPoint.setLatLng([
+      destination.lat,
+      destination.lng
+    ]);
+
+    // Reattach the window above the destination pin.
+    positionCard();
+
+    /*
+     * The outgoing image is now invisible.
+     * Crossfade therefore reveals the destination from black.
+     */
+    await crossfade(
+      session,
+      url,
+      photoLabel(destination)
+    );
+
+    await pause(HOLD_MS, session.controller.signal);
+    checkSession(session);
+
+    session.phase = "destination";
+    showAction("Another remix?");
+
+  } finally {
+    if (activeSession === session) {
+      outgoingImage.style.removeProperty(
+        "transition-duration"
       );
 
-      await pause(HOLD_MS, session.controller.signal);
-    })()
-  ]);
+      outgoingImage.style.removeProperty(
+        "transition-timing-function"
+      );
 
-  checkSession(session);
-
-  session.current = destination;
-  session.traveling = false;
-  session.phase = "destination";
-
-  selectedPoint.setLatLng([
-    destination.lat,
-    destination.lng
-  ]);
-
-  positionCard();
-  showAction("Another one?");
+      session.traveling = false;
+      positionCard();
+    }
+  }
 }
+
 
 actionButton.addEventListener("click", async () => {
   const session = activeSession;
