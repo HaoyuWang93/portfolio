@@ -37,7 +37,7 @@ body {
 
 /* Only the basemap becomes grayscale. */
 .leaflet-tile-pane {
-  filter: grayscale(1) contrast(0.88) brightness(1.04);
+  filter: grayscale(0.7) contrast(0.8) brightness(1.35);
 }
 
 .project-label {
