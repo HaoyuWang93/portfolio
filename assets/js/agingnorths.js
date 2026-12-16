@@ -59,12 +59,24 @@ const recentRemixes = [];
 // Map
 // --------------------------------------------------
 
+// Opening viewport covering Finland, Japan, and the land between them.
+// Leaflet coordinate order: latitude, longitude.
+const EURASIA_BOUNDS = L.latLngBounds(
+  [25, 2],    // Southwest corner
+  [72,  150]    // Northeast corner
+);
+
 const map = L.map("map", {
   zoomControl: false,
   minZoom: 2,
   maxZoom: 19,
   worldCopyJump: true
-}).setView([35,  80], 2);
+}).fitBounds(EURASIA_BOUNDS, {
+  padding: [35,  35],
+  maxZoom: 4,
+  animate: false
+});
+
 
 L.control.zoom({
   position: "bottomright"
@@ -464,8 +476,8 @@ async function presentRemix(session, item, loadedUrl) {
   session.phase = "remix";
 
   const opposite = session.current.country === "JP"
-    ? "Finnish"
-    : "Japanese";
+    ? "Random Finnish"
+    : "Random Japanese";
 
   showAction(`${opposite} Ingredients?`);
 }
@@ -814,46 +826,9 @@ async function initialize() {
       markerGroup.addLayer(marker);
     });
 
-    const availableCountries = ["FI", "JP"].filter(
-      country => photos.some(photo => photo.country === country)
-    );
-
-    if (!availableCountries.length) {
-      throw new Error("No usable field photographs found.");
-    }
-
-    const initialCountry = availableCountries[
-      Math.floor(Math.random() * availableCountries.length)
-    ];
-
-    const initialPhotos = photos.filter(
-      photo => photo.country === initialCountry
-    );
-
-    // Derive the opening region from your actual photo locations.
-    const regionBounds = L.latLngBounds(
-      initialPhotos.map(photo => [photo.lat, photo.lng])
-    ).pad(0.15);
-
+    // Keep the opening Eurasian overview.
+    // Let visitors choose where to begin.
     pageMessage.hidden = true;
-
-    introTimer = setTimeout(() => {
-      if (!introActive) return;
-
-      if (reducedMotion) {
-        map.fitBounds(regionBounds, {
-          padding: [35,  35],
-          maxZoom: 9,
-          animate: false
-        });
-      } else {
-        map.flyToBounds(regionBounds, {
-          padding: [35,  35],
-          maxZoom: 9,
-          duration: 3.5
-        });
-      }
-    }, 500);
 
   } catch (error) {
     console.error(error);
@@ -863,5 +838,6 @@ async function initialize() {
       "The exhibition could not load. Check the JSON files and paths.";
   }
 }
+
 
 initialize();
