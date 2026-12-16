@@ -6,6 +6,10 @@
 
 const HOLD_MS = 3000;
 
+// false = one travel cycle per window
+// true  = allow repeated remix-and-travel cycles
+const ALLOW_REPEAT_REMIX = true;
+
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
@@ -200,12 +204,13 @@ function chooseRandom(pool, history, description) {
 }
 
 function photoLabel(photo) {
-  const place = photo.city
-    ? `${photo.city}, ${countryNames[photo.country]}`
-    : countryNames[photo.country];
+  if (photo.captureDate) {
+    return `Photo Snapshot on ${photo.captureDate}`;
+  }
 
-  return `Photographed in ${place}`;
+  return "Field photograph";
 }
+
 
 function hideAction() {
   actionButton.classList.remove("is-visible");
@@ -462,7 +467,7 @@ async function presentRemix(session, item, loadedUrl) {
     ? "Finnish"
     : "Japanese";
 
-  showAction(`${opposite} inspiration?`);
+  showAction(`${opposite} Ingredients?`);
 }
 
 // --------------------------------------------------
@@ -689,7 +694,13 @@ async function travelToInspiration(session) {
     checkSession(session);
 
     session.phase = "destination";
-    showAction("Another remix?");
+
+if (ALLOW_REPEAT_REMIX) {
+  showAction("Another Remix?");
+} else {
+  hideAction();
+}
+
 
   } finally {
     if (activeSession === session) {
@@ -719,9 +730,13 @@ actionButton.addEventListener("click", async () => {
   try {
     if (session.phase === "remix") {
       await travelToInspiration(session);
-    } else if (session.phase === "destination") {
-      await presentRemix(session, pickRemix(session));
-    }
+    } else if (
+  session.phase === "destination" &&
+  ALLOW_REPEAT_REMIX
+) {
+  await presentRemix(session, pickRemix(session));
+}
+
   } catch (error) {
     handleError(error, session);
   }

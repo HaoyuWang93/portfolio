@@ -3,7 +3,7 @@
 
   /* Total window height: square image + bottom bar. */
   --window-height: 75vh;
-  --footer-height: 90px;
+  --footer-height: 85px;
 
   /*
    * Square image size:
@@ -176,8 +176,8 @@ body {
 /* Reserve the button's space even before it appears. */
 .action-button {
   visibility: hidden;
-  min-height: 44px;
-  padding: 9px 18px;
+  min-height: 36px;
+  padding: 6px 12px;
   border: 1px solid #222;
   border-radius: 3px;
   background: white;
