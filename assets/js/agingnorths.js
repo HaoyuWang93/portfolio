@@ -5,6 +5,8 @@
 // --------------------------------------------------
 
 const HOLD_MS = 3000;
+// Extra wait after the AI image finishes fading in.
+const REMIX_BUTTON_DELAY_MS = 300;
 
 // false = one travel cycle per window
 // true  = allow repeated remix-and-travel cycles
@@ -218,7 +220,7 @@ function chooseRandom(pool, history, description) {
 
 function photoLabel(photo) {
   if (photo.captureDate) {
-    return `Photo Snapshot on ${photo.captureDate}`;
+    return `Photographed on ${photo.captureDate}`;
   }
 
   return "Field photograph";
@@ -468,10 +470,14 @@ async function presentRemix(session, item, loadedUrl) {
   await crossfade(
     session,
     url,
-    "Generated using Finnish-Japanese Remix LoRAs on Flux.1-dev"
+    "Generated using FI-JP LoRAs on Flux.1-dev"
   );
 
-  await pause(HOLD_MS, session.controller.signal);
+  await pause(
+  REMIX_BUTTON_DELAY_MS,
+  session.controller.signal
+);
+
   checkSession(session);
 
   session.phase = "remix";
@@ -566,7 +572,25 @@ async function openPhoto(photo) {
 
   positionCard();
 
-  try {
+    try {
+    const zoom = Math.max(map.getZoom(), 15);
+
+    // Move the camera independently.
+    // Do not make the photograph wait for this animation.
+    flyToView(
+      centerForCard(photo, zoom),
+      zoom,
+      0.8,
+      session.controller.signal
+    ).catch(error => {
+      if (error.name !== "AbortError") {
+        console.warn("Camera movement failed:", error);
+      }
+    });
+
+    // Wait only for the photograph.
+    const startedAt = performance.now();
+
     const url = await loadImage(
       photo.image,
       session.controller.signal
@@ -574,28 +598,24 @@ async function openPhoto(photo) {
 
     checkSession(session);
 
-    showFirstImage(session, url, photoLabel(photo));
+    console.log(
+      `${photo.id}: image ready after`,
+      Math.round(performance.now() - startedAt),
+      "ms"
+    );
 
-    const remix = pickRemix(session);
-    const zoom = Math.max(map.getZoom(), 15);
+    // Show it immediately.
+    showFirstImage(
+      session,
+      url,
+      photoLabel(photo)
+    );
 
-    // Preload the AI image while the photograph is displayed.
-    const results = await Promise.all([
-      loadImage(remix.image, session.controller.signal),
+    positionCard();
 
-      pause(HOLD_MS, session.controller.signal),
+    session.phase = "source";
+    showAction("Random remix");
 
-      flyToView(
-        centerForCard(photo, zoom),
-        zoom,
-        0.8,
-        session.controller.signal
-      )
-    ]);
-
-    checkSession(session);
-
-    await presentRemix(session, remix, results[1]);
   } catch (error) {
     handleError(error, session);
   }
@@ -694,20 +714,18 @@ async function travelToInspiration(session) {
     positionCard();
 
     /*
-     * The outgoing image is now invisible.
-     * Crossfade therefore reveals the destination from black.
-     */
-    await crossfade(
-      session,
-      url,
-      photoLabel(destination)
-    );
+ * Reveal the destination photograph from black.
+ */
+await crossfade(
+  session,
+  url,
+  photoLabel(destination)
+);
 
-    await pause(HOLD_MS, session.controller.signal);
-    checkSession(session);
+checkSession(session);
+session.phase = "destination";
 
-    session.phase = "destination";
-
+// Show the button immediately after the crossfade.
 if (ALLOW_REPEAT_REMIX) {
   showAction("Another Remix?");
 } else {
@@ -737,18 +755,22 @@ actionButton.addEventListener("click", async () => {
 
   if (!session || actionButton.disabled) return;
 
-  // Disable immediately to prevent repeated clicks.
+  // Prevent repeated clicks while an action is running.
   actionButton.disabled = true;
 
   try {
-    if (session.phase === "remix") {
+    if (session.phase === "source") {
+      await presentRemix(session, pickRemix(session));
+
+    } else if (session.phase === "remix") {
       await travelToInspiration(session);
+
     } else if (
-  session.phase === "destination" &&
-  ALLOW_REPEAT_REMIX
-) {
-  await presentRemix(session, pickRemix(session));
-}
+      session.phase === "destination" &&
+      ALLOW_REPEAT_REMIX
+    ) {
+      await presentRemix(session, pickRemix(session));
+    }
 
   } catch (error) {
     handleError(error, session);
