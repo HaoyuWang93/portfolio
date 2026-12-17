@@ -1,0 +1,187 @@
+/* ----------------------------------------
+   Main visual settings
+   ---------------------------------------- */
+
+.norths-visual {
+  /* Adjust these values to change the layout. */
+  --norths-strip-height: 75px;
+  --norths-strip-gap: 4px;
+
+  --norths-slide-size: min(52vh, 360px, calc(100vw - 32px));
+  --norths-section-gap: 16px;
+
+  --norths-slide-fade: 1200ms;
+
+  /*
+   * Full bleed from a standard centered portfolio container.
+   * Best placed outside containers with overflow: hidden.
+   */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--norths-section-gap);
+
+  padding: 50px 0;
+  background: #1f1f1f;
+}
+
+.norths-visual,
+.norths-visual * {
+  box-sizing: border-box;
+}
+
+/* ----------------------------------------
+   Horizontal photo strips
+   ---------------------------------------- */
+
+.norths-belt {
+  width: 100%;
+  height: var(--norths-strip-height);
+
+  overflow: hidden;
+  position: relative;
+
+  background: #111;
+}
+
+.norths-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+
+  animation-duration: var(--norths-belt-duration, 90s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+
+  will-change: transform;
+}
+
+/*
+ * Each track contains two identical groups.
+ * The trailing padding provides the gap at the loop seam.
+ */
+.norths-track-group {
+  display: flex;
+  flex: 0 0 auto;
+
+  height: 100%;
+  gap: var(--norths-strip-gap);
+  padding-right: var(--norths-strip-gap);
+}
+
+.norths-strip-image {
+  display: block;
+  flex: 0 0 auto;
+
+  width: var(--norths-strip-height);
+  height: var(--norths-strip-height);
+
+  object-fit: cover;
+
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+
+  background: #181818;
+}
+
+.norths-track--left {
+  animation-name: norths-move-left;
+}
+
+.norths-track--right {
+  animation-name: norths-move-right;
+}
+
+@keyframes norths-move-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes norths-move-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Pause movement while the browser tab is hidden. */
+.norths-visual.is-paused .norths-track {
+  animation-play-state: paused;
+}
+
+/* ----------------------------------------
+   Central AI slideshow
+   ---------------------------------------- */
+
+.norths-slideshow {
+  position: relative;
+  flex: 0 0 auto;
+
+  width: var(--norths-slide-size);
+  height: var(--norths-slide-size);
+
+  overflow: hidden;
+  background: #111;
+}
+
+.norths-slide {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  opacity: 0;
+  transition: opacity var(--norths-slide-fade) ease;
+
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Both photo strips become black and white. */
+.norths-visual .norths-strip-image {
+  filter: grayscale(100%);
+}
+
+
+/* ----------------------------------------
+   Smaller screens
+   ---------------------------------------- */
+
+@media (max-width: 700px) {
+  .norths-visual {
+    --norths-strip-height: 80px;
+    --norths-slide-size: min(78vw, 380px);
+    --norths-section-gap: 18px;
+
+    padding: 18px 0;
+  }
+}
+
+/* Respect visitors who request less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .norths-track {
+    animation: none;
+    transform: translateX(0);
+  }
+
+  .norths-slide {
+    transition: none;
+  }
+}

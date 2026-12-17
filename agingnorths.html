@@ -8,17 +8,9 @@
 		<link rel="stylesheet" href="assets/css/addup.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 	</head>
+	<link rel="stylesheet" href="assets\css\agingnorths-landing.css">
 
-	<script>
-    // Set a timer for 3 seconds for the next-page button
-    setTimeout(function() {
-        // Find the button by its ID
-        const button = document.getElementById('delayedButton');
-        // Add the 'visible' class to make it appear
-        button.classList.add('visible');
-    }, 3000); // 3000 milliseconds = 3 seconds
-	</script>
-
+	<script src="assets\js\agingnorths-landing.js" defer></script>
 
 	<body class="is-preload" style="background-color: #1f1f1f">
 
@@ -47,22 +39,66 @@
 						</nav>
 						<!-- Main -->
 							<div id="main">
+								<header>
+									<section id="norths-visual" class="norths-visual"
+  									aria-label="Finnish and Japanese field photographs with AI remixes">
+  <!-- Finnish film strip: moves left to right -->
+  <div
+    class="norths-belt norths-belt--finland"
+    aria-hidden="true"
+  >
+    <div
+      id="norths-finland-track"
+      class="norths-track norths-track--right"
+    ></div>
+  </div>
+
+  <!-- Central square AI slideshow -->
+  <div
+    id="norths-slideshow"
+    class="norths-slideshow"
+    aria-label="Slideshow of Finnish-Japanese AI remix images"
+  >
+    <img
+      id="norths-slide-a"
+      class="norths-slide"
+      alt="Finnish-Japanese AI remix"
+    >
+
+    <img
+      id="norths-slide-b"
+      class="norths-slide"
+      alt="Finnish-Japanese AI remix"
+    >
+  </div>
+
+  <!-- Japanese film strip: moves right to left -->
+  <div
+    class="norths-belt norths-belt--japan"
+    aria-hidden="true"
+  >
+    <div
+      id="norths-japan-track"
+      class="norths-track norths-track--left"
+    ></div>
+  </div>
+</section>
+								</header>
 								<div class="inner"
-								style="padding: 30px; max-width: 900px; margin: auto;">
-									<header style="padding: 2em 0 0.1em 0">
-										<img class="image main" src="images/norths/fjmap.jpg" alt=""></img><br>
+								style="max-width: 1000px; margin: auto;">
+									<body style="padding: 2em 0 0.1em 0">
 										<p style="text-align: center; color: white">Shrinking cities, aging populations, gloomy weathers, replicable apartments,
 											closed shops, grassy lots...
 										<br>Sounds boring? <br>Such scenes represent shared challenges of aging urbanism across the northern industrial cities of both Finland and Japan. 
 										By randomly remixing local fragments of these boring spaces across borders, can we find something more inspiring for alternative northern futures?
-										<br><br>This project travels across the Bothnian Arc of Finland and Tohoku of Japan to capture 20th-Century buildings and infrastructure under 
+										<br><br>This research traveled across the Bothnian Arc of Finland and Tohoku of Japan to capture 20th-Century buildings and infrastructure under 
 										renovation, reuse, and rewilding, followed by AI training on Flux models to generate cross-cultural imagination on inspiring urban characteristics of the aging norths..</p>
-										<a href="agingnorths-map.html" target="_blank" rel="noopener noreferrer"><button id="delayedButton" class="white" style="margin: 0 auto; display: block;">WORKING DEMO</button></a>
+										<a href="agingnorths-map.html" target="_blank" rel="noopener noreferrer"><button id="delayedButton" class="white" style="margin: 0 auto; display: block;">DEMO</button></a>
 									<br><p style="text-align: center; font-style: italic; color: white">An Official Programme of the European Capital of Culture Oulu 2026
 										<br>supported by EU-Japan Fest.
 									</p>
 									<img class="image right" src="images/norths/logo.png" alt=""></img>
-									</header>
+								</body>
 								</div>
 							</div>
 
