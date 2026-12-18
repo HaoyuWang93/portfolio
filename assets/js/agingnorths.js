@@ -470,7 +470,7 @@ async function presentRemix(session, item, loadedUrl) {
   await crossfade(
     session,
     url,
-    "Generated using FI-JP LoRAs on Flux.1-dev"
+    "Generated using Remix LoRAs on Flux.1-dev"
   );
 
   await pause(

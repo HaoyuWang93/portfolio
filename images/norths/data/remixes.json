@@ -10,14 +10,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/19e072464806.webp"
   },
   {
+    "id": "ai/apartment/00003-3062022080",
+    "category": "apartment",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/a64be811218d.webp"
+  },
+  {
     "id": "ai/apartment/00005-4012602022",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/c6d487fb8c7d.webp"
-  },
-  {
-    "id": "ai/apartment/00006-112086111",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/29aa73d44f62.webp"
   },
   {
     "id": "ai/apartment/00006-1994555223",
@@ -38,16 +38,6 @@
     "id": "ai/apartment/00021-1253318579",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/f25455e8aa9c.webp"
-  },
-  {
-    "id": "ai/apartment/00028-3361065892",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/9ad25805fddd.webp"
-  },
-  {
-    "id": "ai/apartment/00031-3060188549",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/0e1b79e3b7ce.webp"
   },
   {
     "id": "ai/apartment/00038-1353465858",
@@ -90,14 +80,29 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/a1df59b61bde.webp"
   },
   {
-    "id": "ai/apartment/00081-1364640400",
+    "id": "ai/apartment/00077-926310691",
     "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/bce6b6089934.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/984207b02cb2.webp"
+  },
+  {
+    "id": "ai/apartment/00086-2368027763",
+    "category": "apartment",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/771942148b01.webp"
   },
   {
     "id": "ai/apartment/00087-1886905429",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/42f9e78fe5c6.webp"
+  },
+  {
+    "id": "ai/apartment/00090-2283105176",
+    "category": "apartment",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/e57621cf6511.webp"
+  },
+  {
+    "id": "ai/apartment/00095-4281883229",
+    "category": "apartment",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/930e55478a2e.webp"
   },
   {
     "id": "ai/apartment/00100-1773046821",
@@ -108,6 +113,11 @@
     "id": "ai/apartment/00101-2799495723",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/eee0c411d28b.webp"
+  },
+  {
+    "id": "ai/apartment/00104-2740373362",
+    "category": "apartment",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/fc711d97bb16.webp"
   },
   {
     "id": "ai/apartment/00107-3010278508",
@@ -130,16 +140,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/d784b7a8ba0a.webp"
   },
   {
-    "id": "ai/apartment/00117-1089970977",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/6ffd19d9ee95.webp"
-  },
-  {
-    "id": "ai/apartment/00123-458574883",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/0f48b283665e.webp"
-  },
-  {
     "id": "ai/apartment/00126-176881057",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/d525d9a1a2c7.webp"
@@ -155,11 +155,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/eac499c84020.webp"
   },
   {
-    "id": "ai/apartment/00135-966414697",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/863fdbb9437c.webp"
-  },
-  {
     "id": "ai/apartment/00151-2518769382",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/f3b9b8dc0d63.webp"
@@ -170,9 +165,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/1ec2cff4d642.webp"
   },
   {
-    "id": "ai/apartment/00162-4216605748",
+    "id": "ai/apartment/00161-3602432042",
     "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/8172b8f83de5.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/6059e92a3778.webp"
   },
   {
     "id": "ai/apartment/00165-2956509334",
@@ -195,19 +190,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/25bd18db42b3.webp"
   },
   {
-    "id": "ai/apartment/00173-2092313",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/13bfa35beed0.webp"
-  },
-  {
     "id": "ai/apartment/00174-2933192648",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/389c0c55e9c1.webp"
-  },
-  {
-    "id": "ai/apartment/00175-2837944964",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/4d448a361079.webp"
   },
   {
     "id": "ai/apartment/00175-4074092455",
@@ -245,11 +230,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/a414155e746a.webp"
   },
   {
-    "id": "ai/apartment/00207-3743627221",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/84219017aeb7.webp"
-  },
-  {
     "id": "ai/apartment/00208-1562180632",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/c1b306dddf10.webp"
@@ -258,6 +238,11 @@
     "id": "ai/apartment/00211-85892869",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/26a1f29a5e61.webp"
+  },
+  {
+    "id": "ai/apartment/00212-211041772",
+    "category": "apartment",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/640c4d430163.webp"
   },
   {
     "id": "ai/apartment/00216-247235153",
@@ -335,16 +320,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/18f394746218.webp"
   },
   {
-    "id": "ai/apartment/00285-3961688888",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/3d25f88c64aa.webp"
-  },
-  {
-    "id": "ai/apartment/00299-1592353647",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/da8c7cb025e7.webp"
-  },
-  {
     "id": "ai/apartment/00315-33419636",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/130f49370d1a.webp"
@@ -358,11 +333,6 @@
     "id": "ai/apartment/00329-2515892856",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/476615f27251.webp"
-  },
-  {
-    "id": "ai/apartment/00330-142578980",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/18d37cabdac9.webp"
   },
   {
     "id": "ai/apartment/00334-1346805299",
@@ -395,34 +365,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/57ce843d5f73.webp"
   },
   {
-    "id": "ai/apartment/00351-1786412111",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/34f940dea3b7.webp"
-  },
-  {
     "id": "ai/apartment/00355-289530061",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/0d82df70dbb3.webp"
   },
   {
-    "id": "ai/apartment/00366-4285028732",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/301f3ab4bb41.webp"
-  },
-  {
     "id": "ai/apartment/00369-1469632513",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/3cb69678e4f8.webp"
-  },
-  {
-    "id": "ai/apartment/00371-775919489",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/8dbe8b66df1d.webp"
-  },
-  {
-    "id": "ai/apartment/00374-3192760534",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/9c562744fb03.webp"
   },
   {
     "id": "ai/apartment/00374-846465347",
@@ -460,34 +410,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/7b244ce25743.webp"
   },
   {
-    "id": "ai/apartment/00417-2186383697",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/d8114a64d244.webp"
-  },
-  {
-    "id": "ai/apartment/00418-2911101526",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/c258c77de7ec.webp"
-  },
-  {
     "id": "ai/apartment/00420-1007479254",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/a3890e52f9b8.webp"
   },
   {
-    "id": "ai/apartment/00428-4121421186",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/d8fc379f3f57.webp"
-  },
-  {
     "id": "ai/apartment/00428-566691735",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/63113f03fbda.webp"
-  },
-  {
-    "id": "ai/apartment/00429-2570441069",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/e43642d4735c.webp"
   },
   {
     "id": "ai/apartment/00435-1712739318",
@@ -510,14 +440,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/118806735c2a.webp"
   },
   {
-    "id": "ai/apartment/00446-2231854242",
+    "id": "ai/apartment/00448-2116860122",
     "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/f548e42374bc.webp"
-  },
-  {
-    "id": "ai/apartment/00447-4107902225",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/0708ff1effb9.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/90ae665a3d78.webp"
   },
   {
     "id": "ai/apartment/00449-1053927124",
@@ -540,11 +465,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/a8022a720d4b.webp"
   },
   {
-    "id": "ai/apartment/00483-1495882704",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/deba43ed4253.webp"
-  },
-  {
     "id": "ai/apartment/00487-4227344254",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/b391566a089a.webp"
@@ -565,9 +485,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/edd9e0946b9f.webp"
   },
   {
-    "id": "ai/apartment/00494-2168820584",
+    "id": "ai/apartment/00492-3107539822",
     "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/7fa8950d70fa.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/ae7ec8f1c9cb.webp"
   },
   {
     "id": "ai/apartment/00497-2307789626",
@@ -585,21 +505,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/b6b171205505.webp"
   },
   {
-    "id": "ai/apartment/00528-3738926869",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/e3b2dee4f2c0.webp"
-  },
-  {
-    "id": "ai/apartment/00534-1106680147",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/f3b291e1bab0.webp"
-  },
-  {
-    "id": "ai/apartment/00540-3859473003",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/f0cc2c23ac63.webp"
-  },
-  {
     "id": "ai/apartment/00541-1532039838",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/f955c1ab64f9.webp"
@@ -613,16 +518,6 @@
     "id": "ai/apartment/00554-2824664259",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/d76de9cbfd05.webp"
-  },
-  {
-    "id": "ai/apartment/00556-3006672383",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/97236fd136d9.webp"
-  },
-  {
-    "id": "ai/apartment/00559-1560851581",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/4007a6ead2e8.webp"
   },
   {
     "id": "ai/apartment/00560-3553832631",
@@ -650,34 +545,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/aaffe1902a2a.webp"
   },
   {
-    "id": "ai/apartment/00569-2111890966",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/924e336c786c.webp"
-  },
-  {
     "id": "ai/apartment/00574-2828872380",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/6c0df2d372ba.webp"
   },
   {
-    "id": "ai/apartment/00578-1347515580",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/54f7cf62d3db.webp"
-  },
-  {
     "id": "ai/apartment/00579-2249718941",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/189c512508de.webp"
-  },
-  {
-    "id": "ai/apartment/00585-1244286931",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/06766fb9f8dd.webp"
-  },
-  {
-    "id": "ai/apartment/00591-2904201127",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/17019da334dc.webp"
   },
   {
     "id": "ai/apartment/00596-2079898546",
@@ -705,34 +580,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/5f884c7e7acd.webp"
   },
   {
-    "id": "ai/apartment/00615-728942062",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/0c05c04ae078.webp"
-  },
-  {
-    "id": "ai/apartment/00622-2913668918",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/32ca014faaa7.webp"
-  },
-  {
-    "id": "ai/apartment/00626-3109005136",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/3f1ed86d6087.webp"
-  },
-  {
     "id": "ai/apartment/00626-3168512090",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/b5c9a867ecc8.webp"
-  },
-  {
-    "id": "ai/apartment/00629-989624977",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/2c532d0a7891.webp"
-  },
-  {
-    "id": "ai/apartment/00630-1459262485",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/7595e0435a7b.webp"
   },
   {
     "id": "ai/apartment/00634-3605221308",
@@ -745,29 +595,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/b80544c4bb0f.webp"
   },
   {
-    "id": "ai/apartment/00636-1407736357",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/6db729b2a3df.webp"
-  },
-  {
-    "id": "ai/apartment/00644-2027929430",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/c45a958d46fc.webp"
-  },
-  {
-    "id": "ai/apartment/00647-689798984",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/1ccc743ffcc5.webp"
-  },
-  {
     "id": "ai/apartment/00656-1977327780",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/fa4d31391d77.webp"
-  },
-  {
-    "id": "ai/apartment/00658-2946866519",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/3c4f27f28102.webp"
   },
   {
     "id": "ai/apartment/00662-141724145",
@@ -778,11 +608,6 @@
     "id": "ai/apartment/00662-80198709",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/94ddbaa0d9bf.webp"
-  },
-  {
-    "id": "ai/apartment/00670-2444045252",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/4c80ae68d051.webp"
   },
   {
     "id": "ai/apartment/00685-2484420214",
@@ -820,29 +645,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/cace17182f27.webp"
   },
   {
-    "id": "ai/apartment/00799-1676141054",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/ccb597f64bb9.webp"
-  },
-  {
-    "id": "ai/apartment/00805-2430840207",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/ee0003d2488f.webp"
-  },
-  {
     "id": "ai/apartment/00906-1864092240",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/be6e643a54b8.webp"
-  },
-  {
-    "id": "ai/artifact/00010-4188810900",
-    "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/7a4813f086b1.webp"
-  },
-  {
-    "id": "ai/artifact/00017-3500234143",
-    "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/0421f3f7ad91.webp"
   },
   {
     "id": "ai/artifact/00025-4281508730",
@@ -850,14 +655,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/9b1bf7ef1095.webp"
   },
   {
+    "id": "ai/artifact/00041-829971175",
+    "category": "artifact",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/ba8e061e3fce.webp"
+  },
+  {
     "id": "ai/artifact/00049-109789774",
     "category": "artifact",
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/269a7d4a7038.webp"
-  },
-  {
-    "id": "ai/artifact/00050-946431300",
-    "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/3291246af538.webp"
   },
   {
     "id": "ai/artifact/00063-2944637238",
@@ -880,21 +685,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/082f6604ded0.webp"
   },
   {
-    "id": "ai/artifact/00166-1948878428",
-    "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/2aa46a698a75.webp"
-  },
-  {
-    "id": "ai/artifact/00166-604725404",
-    "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/8ecf6774b6d1.webp"
-  },
-  {
-    "id": "ai/artifact/00200-3763419447",
-    "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/899535007db8.webp"
-  },
-  {
     "id": "ai/artifact/00237-554427784",
     "category": "artifact",
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/c2df9fba843b.webp"
@@ -910,11 +700,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/9ec2d59c74b6.webp"
   },
   {
-    "id": "ai/artifact/00255-3334818721",
-    "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/ba7aa81bd282.webp"
-  },
-  {
     "id": "ai/artifact/00263-2175066463",
     "category": "artifact",
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/2686cbbe1c62.webp"
@@ -925,9 +710,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/cdaccca546ff.webp"
   },
   {
-    "id": "ai/artifact/00382-1684746083",
+    "id": "ai/artifact/00310-581889649",
     "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/f062948e8642.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/8c19aec91f89.webp"
   },
   {
     "id": "ai/artifact/00409-1566209035",
@@ -935,9 +720,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/0c5c3e54c22d.webp"
   },
   {
-    "id": "ai/artifact/00414-1549118675",
+    "id": "ai/artifact/00412-366368488",
     "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/1cfcc2d0d47a.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/1833c8b8751e.webp"
   },
   {
     "id": "ai/artifact/00473-764902051",
@@ -980,11 +765,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/92da785a7f38.webp"
   },
   {
-    "id": "ai/artifact/00778-1037974251",
-    "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/f81016467ae9.webp"
-  },
-  {
     "id": "ai/artifact/00790-3109018882",
     "category": "artifact",
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/71b97712ce7b.webp"
@@ -1000,11 +780,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/2f7c087ac0b7.webp"
   },
   {
-    "id": "ai/commercial/00004-482127194",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/b527c6d87052.webp"
-  },
-  {
     "id": "ai/commercial/00009-4071725350",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/0890d7cbf15d.webp"
@@ -1015,19 +790,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/619d3148f3c2.webp"
   },
   {
-    "id": "ai/commercial/00025-2830857817",
+    "id": "ai/commercial/00013-2917442612",
     "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/76bded35b98a.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/87379b837e03.webp"
   },
   {
     "id": "ai/commercial/00031-3504616047",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/01f334e0290f.webp"
-  },
-  {
-    "id": "ai/commercial/00032-1968711025",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/fb5f1d9eb6ad.webp"
   },
   {
     "id": "ai/commercial/00033-1057148964",
@@ -1048,11 +818,6 @@
     "id": "ai/commercial/00045-2978912251",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/c4a65731b7d8.webp"
-  },
-  {
-    "id": "ai/commercial/00051-2565453086",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/577035c1a4a5.webp"
   },
   {
     "id": "ai/commercial/00053-118110393",
@@ -1100,19 +865,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/42433c184111.webp"
   },
   {
-    "id": "ai/commercial/00106-4238333678",
+    "id": "ai/commercial/00100-1110523648",
     "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/d208486e8abe.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/c1e9144a0d54.webp"
   },
   {
     "id": "ai/commercial/00121-1137869049",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/eabe671e80f7.webp"
-  },
-  {
-    "id": "ai/commercial/00122-853354787",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/b589b3466641.webp"
   },
   {
     "id": "ai/commercial/00124-3968477133",
@@ -1125,26 +885,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/d9b31a03b40b.webp"
   },
   {
-    "id": "ai/commercial/00126-2579795342",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/4ab5ec8ad7dc.webp"
-  },
-  {
-    "id": "ai/commercial/00128-36128843",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/2631bd9aa2a7.webp"
-  },
-  {
-    "id": "ai/commercial/00129-1212659745",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/4be89cb955a5.webp"
-  },
-  {
-    "id": "ai/commercial/00132-938066284",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/7b89790330ed.webp"
-  },
-  {
     "id": "ai/commercial/00137-3010693042",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/e9f3f5d1b731.webp"
@@ -1153,11 +893,6 @@
     "id": "ai/commercial/00138-3396035683",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/03e05c963f80.webp"
-  },
-  {
-    "id": "ai/commercial/00144-1719115195",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/ad787506b037.webp"
   },
   {
     "id": "ai/commercial/00153-2422479888",
@@ -1170,19 +905,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/804ce74e5919.webp"
   },
   {
-    "id": "ai/commercial/00155-3281424893",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/b990061199f7.webp"
-  },
-  {
     "id": "ai/commercial/00160-1521030875",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/18c37dc01710.webp"
-  },
-  {
-    "id": "ai/commercial/00164-1522652972",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/ebfba24dff90.webp"
   },
   {
     "id": "ai/commercial/00166-2132619488",
@@ -1220,6 +945,11 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/c1dc84902eb2.webp"
   },
   {
+    "id": "ai/commercial/00213-194498793",
+    "category": "commercial",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/b87023c64fd4.webp"
+  },
+  {
     "id": "ai/commercial/00218-1959354289",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/6b5b818b3c8c.webp"
@@ -1240,6 +970,11 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/0663f67ef7ef.webp"
   },
   {
+    "id": "ai/commercial/00269-1924875942",
+    "category": "commercial",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/55ca0b9c0769.webp"
+  },
+  {
     "id": "ai/commercial/00275-479782008",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/40469107b428.webp"
@@ -1248,11 +983,6 @@
     "id": "ai/commercial/00276-1068256116",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/7f706f29ea4e.webp"
-  },
-  {
-    "id": "ai/commercial/00286-2006863770",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/fbc028455184.webp"
   },
   {
     "id": "ai/commercial/00287-953789832",
@@ -1270,11 +1000,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/26c8dbf72932.webp"
   },
   {
-    "id": "ai/commercial/00353-2944447001",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/b3bf33729331.webp"
-  },
-  {
     "id": "ai/commercial/00363-2369263798",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/ac71611d5389.webp"
@@ -1290,11 +1015,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/e9871aa822f4.webp"
   },
   {
-    "id": "ai/commercial/00393-960046231",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/9fc2df0ef161.webp"
-  },
-  {
     "id": "ai/commercial/00425-729451205",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/839ad2406bd1.webp"
@@ -1305,14 +1025,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/0aca7fe0e09c.webp"
   },
   {
-    "id": "ai/commercial/00454-4255304079",
+    "id": "ai/commercial/00436-3654246384",
     "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/b94b0c7db592.webp"
-  },
-  {
-    "id": "ai/commercial/00464-1069186432",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/1a246af5ed33.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/a55a0ca8f595.webp"
   },
   {
     "id": "ai/commercial/00466-466937533",
@@ -1325,19 +1040,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/7c555c1ea7e3.webp"
   },
   {
-    "id": "ai/commercial/00472-4189147263",
+    "id": "ai/commercial/00488-726677701",
     "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/f1712e1d1eb6.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/b54cae8e3c50.webp"
   },
   {
     "id": "ai/commercial/00493-3020830638",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/b47de89f3133.webp"
-  },
-  {
-    "id": "ai/commercial/00495-1682658338",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/ec15deefaa45.webp"
   },
   {
     "id": "ai/commercial/00503-3196699865",
@@ -1350,11 +1060,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/58becb7f8397.webp"
   },
   {
-    "id": "ai/commercial/00507-1344693470",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/894c72a35894.webp"
-  },
-  {
     "id": "ai/commercial/00515-3897416026",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/37a7c909a8ea.webp"
@@ -1363,11 +1068,6 @@
     "id": "ai/commercial/00520-1135188991",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/ab64f18c1718.webp"
-  },
-  {
-    "id": "ai/commercial/00531-193756381",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/8bb5a4c735ba.webp"
   },
   {
     "id": "ai/commercial/00543-1466763957",
@@ -1380,24 +1080,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/a45b4246fcec.webp"
   },
   {
-    "id": "ai/commercial/00545-2291974366",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/8d4228e7d427.webp"
-  },
-  {
-    "id": "ai/commercial/00551-2292622298",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/f42e7f191919.webp"
-  },
-  {
     "id": "ai/commercial/00563-1791066009",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/9c2fca96a518.webp"
   },
   {
-    "id": "ai/commercial/00566-835866225",
+    "id": "ai/commercial/00568-1954999138",
     "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/f3f62efee85d.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/6240b416f6aa.webp"
   },
   {
     "id": "ai/commercial/00595-2614867331",
@@ -1405,19 +1095,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/9c5f47c07d25.webp"
   },
   {
-    "id": "ai/commercial/00610-626638812",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/9469ebc43785.webp"
-  },
-  {
     "id": "ai/commercial/00620-2857641044",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/11a5ea81adf4.webp"
-  },
-  {
-    "id": "ai/commercial/00625-1851122845",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/e917fdf15b25.webp"
   },
   {
     "id": "ai/commercial/00629-1216309776",
@@ -1450,21 +1130,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/dfcf7ee67fcd.webp"
   },
   {
-    "id": "ai/commercial/00721-1330658000",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/4dad860d7469.webp"
-  },
-  {
-    "id": "ai/commercial/00764-3021231995",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/53b8eac103ee.webp"
-  },
-  {
-    "id": "ai/commercial/00771-2182999916",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/ded9e9aa95f8.webp"
-  },
-  {
     "id": "ai/commercial/00798-4170202536",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/634f3915cf00.webp"
@@ -1475,19 +1140,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/0e1960f8ae8d.webp"
   },
   {
-    "id": "ai/commercial/00829-4205369392",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/855bab5b09d8.webp"
-  },
-  {
     "id": "ai/commercial/00850-2097384429",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/25383a5e4893.webp"
-  },
-  {
-    "id": "ai/commercial/00907-1731799515",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/cd3e3fb08780.webp"
   },
   {
     "id": "ai/commercial/00915-2638064229",
@@ -1495,24 +1150,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/746f17915f81.webp"
   },
   {
-    "id": "ai/commercial/00919-1535076702",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/6f623bda8a44.webp"
-  },
-  {
     "id": "ai/industry/00015-1841971275",
     "category": "industry",
     "image": "images/norths/assets/map_webp_768_q90/remixes/industry/90bb0d725a58.webp"
-  },
-  {
-    "id": "ai/industry/00039-535932418",
-    "category": "industry",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/industry/ae104f993565.webp"
-  },
-  {
-    "id": "ai/industry/00081-269379975",
-    "category": "industry",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/industry/549ed83974ec.webp"
   },
   {
     "id": "ai/industry/00089-2551707766",
@@ -1520,19 +1160,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/industry/b6f8324c5836.webp"
   },
   {
-    "id": "ai/industry/00170-343653699",
-    "category": "industry",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/industry/f481ab2589e3.webp"
-  },
-  {
     "id": "ai/industry/00186-3119428577",
     "category": "industry",
     "image": "images/norths/assets/map_webp_768_q90/remixes/industry/1d0575f53e8d.webp"
-  },
-  {
-    "id": "ai/industry/00215-2278235197",
-    "category": "industry",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/industry/7d5a5470d233.webp"
   },
   {
     "id": "ai/industry/00247-3397276207",
@@ -1560,14 +1190,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/industry/2d4dbc05f79a.webp"
   },
   {
-    "id": "ai/industry/00463-3165485983",
-    "category": "industry",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/industry/876b49836edc.webp"
-  },
-  {
     "id": "ai/industry/00508-2500363606",
     "category": "industry",
     "image": "images/norths/assets/map_webp_768_q90/remixes/industry/d32b5c590887.webp"
+  },
+  {
+    "id": "ai/industry/00567-1200252457",
+    "category": "industry",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/industry/d35ab88ac202.webp"
   },
   {
     "id": "ai/industry/00654-950957454",
@@ -1635,11 +1265,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/nature/75f3ab3dc65c.webp"
   },
   {
-    "id": "ai/nature/00480-2822799861",
-    "category": "nature",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/nature/7af19bb8927f.webp"
-  },
-  {
     "id": "ai/nature/00489-3819659286",
     "category": "nature",
     "image": "images/norths/assets/map_webp_768_q90/remixes/nature/23289aeb04b8.webp"
@@ -1670,16 +1295,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/3c7a18b4cb60.webp"
   },
   {
-    "id": "ai/public/00038-2547082749",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/bb97e1ff42f5.webp"
-  },
-  {
-    "id": "ai/public/00044-1697307880",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/36967065a8c8.webp"
-  },
-  {
     "id": "ai/public/00081-2779544515",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/3500fdf22a66.webp"
@@ -1695,19 +1310,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/a3f2bce9c546.webp"
   },
   {
-    "id": "ai/public/00139-3173434347",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/0b31c7c46ed2.webp"
-  },
-  {
     "id": "ai/public/00162-231907706",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/2b342184ed9b.webp"
   },
   {
-    "id": "ai/public/00179-708395785",
+    "id": "ai/public/00184-4277883928",
     "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/5878c3b5d448.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/f54c38ab58e5.webp"
   },
   {
     "id": "ai/public/00195-1102524806",
@@ -1723,6 +1333,11 @@
     "id": "ai/public/00244-1551403617",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/88c6aa731faf.webp"
+  },
+  {
+    "id": "ai/public/00253-3398308812",
+    "category": "public",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/5b125b5f018c.webp"
   },
   {
     "id": "ai/public/00258-442506338",
@@ -1760,16 +1375,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/73c1d07aae95.webp"
   },
   {
-    "id": "ai/public/00326-1469708045",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/370d600282f6.webp"
-  },
-  {
-    "id": "ai/public/00344-1635784207",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/4f4c62489a11.webp"
-  },
-  {
     "id": "ai/public/00364-378927051",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/3bea8dc4ff36.webp"
@@ -1780,19 +1385,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/beeef43fe9cd.webp"
   },
   {
-    "id": "ai/public/00378-3898340225",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/7e959f835171.webp"
-  },
-  {
     "id": "ai/public/00396-3105193920",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/424e1ba4b762.webp"
-  },
-  {
-    "id": "ai/public/00399-2950137726",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/8d1195c523ea.webp"
   },
   {
     "id": "ai/public/00400-4293861588",
@@ -1810,16 +1405,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/6769db24e8cd.webp"
   },
   {
-    "id": "ai/public/00418-4194729808",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/c278d39d424c.webp"
-  },
-  {
-    "id": "ai/public/00422-471073003",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/86109f2964e1.webp"
-  },
-  {
     "id": "ai/public/00430-1545480621",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/5ec31014f620.webp"
@@ -1830,19 +1415,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/7ecf5c3e135a.webp"
   },
   {
-    "id": "ai/public/00451-1451097184",
+    "id": "ai/public/00473-3350280887",
     "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/5beb9e167114.webp"
-  },
-  {
-    "id": "ai/public/00463-2174840904",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/762dc1071597.webp"
-  },
-  {
-    "id": "ai/public/00469-316108050",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/41255b2cedf1.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/73b2b4194fcc.webp"
   },
   {
     "id": "ai/public/00486-3525018626",
@@ -1853,11 +1428,6 @@
     "id": "ai/public/00498-318005793",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/7ae45077b1e1.webp"
-  },
-  {
-    "id": "ai/public/00506-741010331",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/4470fbe7cf2d.webp"
   },
   {
     "id": "ai/public/00509-610148150",
@@ -1875,24 +1445,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/b54befd5c9cc.webp"
   },
   {
-    "id": "ai/public/00557-3940058337",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/fb6834f866f7.webp"
-  },
-  {
-    "id": "ai/public/00558-1764451006",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/e9ea1720caaa.webp"
-  },
-  {
     "id": "ai/public/00618-4286660421",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/5214da0bf7b6.webp"
-  },
-  {
-    "id": "ai/public/00699-2084616774",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/3d010009d86b.webp"
   },
   {
     "id": "ai/public/00716-474408830",
@@ -1920,6 +1475,11 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/462987c91e89.webp"
   },
   {
+    "id": "ai/public/00905-2170861359",
+    "category": "public",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/a6ce25649393.webp"
+  },
+  {
     "id": "ai/public/00924-4029711119",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/dc75b5a642e2.webp"
@@ -1943,6 +1503,11 @@
     "id": "ai/street/00050-2109174013",
     "category": "street",
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/c94c6faa1322.webp"
+  },
+  {
+    "id": "ai/street/00051-400721786",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/474386b5408a.webp"
   },
   {
     "id": "ai/street/00062-1693460555",
@@ -1985,9 +1550,24 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/99f28ab4734b.webp"
   },
   {
+    "id": "ai/street/00210-3753825142",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/ae5ce88c9866.webp"
+  },
+  {
+    "id": "ai/street/00237-6314206",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/9caf367c0d90.webp"
+  },
+  {
     "id": "ai/street/00241-4278086964",
     "category": "street",
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/9a9d702b658f.webp"
+  },
+  {
+    "id": "ai/street/00252-2766778045",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/4186b1d13509.webp"
   },
   {
     "id": "ai/street/00258-4157640673",
@@ -2005,6 +1585,11 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/12efce437f05.webp"
   },
   {
+    "id": "ai/street/00298-881954492",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/eeae32ba4aa8.webp"
+  },
+  {
     "id": "ai/street/00327-3288428159",
     "category": "street",
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/47a2fc4171e0.webp"
@@ -2020,19 +1605,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/84141d90fc82.webp"
   },
   {
-    "id": "ai/street/00411-3495277016",
-    "category": "street",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/street/24b0000d5abb.webp"
-  },
-  {
     "id": "ai/street/00428-2622222747",
     "category": "street",
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/108851cffade.webp"
-  },
-  {
-    "id": "ai/street/00443-4023453707",
-    "category": "street",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/street/f0bb01f2a95e.webp"
   },
   {
     "id": "ai/street/00450-2175532233",
@@ -2070,19 +1645,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/eaa0ecbc4090.webp"
   },
   {
-    "id": "ai/street/00638-3985612370",
-    "category": "street",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/street/81f7b60b82d4.webp"
-  },
-  {
     "id": "ai/street/00667-3787838382",
     "category": "street",
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/610d7411c5eb.webp"
-  },
-  {
-    "id": "ai/street/00729-2612602090",
-    "category": "street",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/street/c0402388dae0.webp"
   },
   {
     "id": "ai/street/00776-568931784",
@@ -2103,6 +1668,11 @@
     "id": "ai/transit/00025-543965397",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/31593296a98d.webp"
+  },
+  {
+    "id": "ai/transit/00050-946431300",
+    "category": "transit",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/216e615f152a.webp"
   },
   {
     "id": "ai/transit/00054-511138834",
@@ -2160,9 +1730,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/3f8ef7b7c51d.webp"
   },
   {
-    "id": "ai/transit/00104-2331490100",
+    "id": "ai/transit/00109-2965727828",
     "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/57d675b28f98.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/1963becf38b0.webp"
   },
   {
     "id": "ai/transit/00117-2720565861",
@@ -2180,9 +1750,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/dcce474e656c.webp"
   },
   {
-    "id": "ai/transit/00132-2576612416",
+    "id": "ai/transit/00133-1246637742",
     "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/6f6c8bd1e140.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/bd6cbc4aab6c.webp"
   },
   {
     "id": "ai/transit/00139-2885740395",
@@ -2195,11 +1765,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/24f75a2ced93.webp"
   },
   {
-    "id": "ai/transit/00157-978264608",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/5bd1d78776d6.webp"
-  },
-  {
     "id": "ai/transit/00170-3332946284",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/97f4b2d5958b.webp"
@@ -2208,11 +1773,6 @@
     "id": "ai/transit/00175-1840301931",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/1b254dcdd7ec.webp"
-  },
-  {
-    "id": "ai/transit/00181-4257285104",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/9941054da2b6.webp"
   },
   {
     "id": "ai/transit/00203-1371345448",
@@ -2225,14 +1785,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/d1ab58bc509c.webp"
   },
   {
-    "id": "ai/transit/00244-3138068872",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/ac6744fdf339.webp"
-  },
-  {
     "id": "ai/transit/00250-2203565747",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/121e5e1b5187.webp"
+  },
+  {
+    "id": "ai/transit/00259-701138396",
+    "category": "transit",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/dbd0fde435b0.webp"
   },
   {
     "id": "ai/transit/00261-94512425",
@@ -2245,14 +1805,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/1ea32b5b2fb7.webp"
   },
   {
+    "id": "ai/transit/00276-3958318127",
+    "category": "transit",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/6687467fd7a2.webp"
+  },
+  {
     "id": "ai/transit/00280-176321124",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/d70541d35e73.webp"
-  },
-  {
-    "id": "ai/transit/00281-3044210063",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/681dd099f13d.webp"
   },
   {
     "id": "ai/transit/00283-2778704818",
@@ -2268,11 +1828,6 @@
     "id": "ai/transit/00300-4025037057",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/0c33407942cf.webp"
-  },
-  {
-    "id": "ai/transit/00301-388812224",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/4a165b656b5d.webp"
   },
   {
     "id": "ai/transit/00313-3373840031",
@@ -2295,19 +1850,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/d3e98a526d17.webp"
   },
   {
-    "id": "ai/transit/00360-1826593846",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/e2d0d24130d4.webp"
-  },
-  {
     "id": "ai/transit/00374-2850395519",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/26396f2ad888.webp"
   },
   {
-    "id": "ai/transit/00378-3427200357",
+    "id": "ai/transit/00382-1684746083",
     "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/4299f8c03857.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/ccbaaddecf19.webp"
   },
   {
     "id": "ai/transit/00382-4029011771",
@@ -2330,9 +1880,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/712f37ed7c5e.webp"
   },
   {
-    "id": "ai/transit/00409-4208582090",
+    "id": "ai/transit/00414-1549118675",
     "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/4ac273cda55e.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/28f79ca124c2.webp"
   },
   {
     "id": "ai/transit/00437-156782736",
@@ -2340,29 +1890,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/ac94e18ac6da.webp"
   },
   {
-    "id": "ai/transit/00447-2911125671",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/3fb4733f9f61.webp"
-  },
-  {
     "id": "ai/transit/00450-3733241300",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/7cd5be5bcfae.webp"
   },
   {
-    "id": "ai/transit/00471-1101018896",
+    "id": "ai/transit/00475-3186399075",
     "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/83114716c26e.webp"
-  },
-  {
-    "id": "ai/transit/00481-26197399",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/17e43e8736fe.webp"
-  },
-  {
-    "id": "ai/transit/00483-4292902234",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/e9c0574a22c8.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/24faa17b6f1c.webp"
   },
   {
     "id": "ai/transit/00484-2052516542",
@@ -2380,11 +1915,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/2820cbbcd7c5.webp"
   },
   {
-    "id": "ai/transit/00513-3619551979",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/6d949bbae727.webp"
-  },
-  {
     "id": "ai/transit/00522-3773320166",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/6d76a70311de.webp"
@@ -2398,11 +1928,6 @@
     "id": "ai/transit/00552-493372439",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/1f4e358154a4.webp"
-  },
-  {
-    "id": "ai/transit/00568-701117125",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/001cd5da3bd7.webp"
   },
   {
     "id": "ai/transit/00580-3011567856",
@@ -2445,16 +1970,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/4b2614cf48d8.webp"
   },
   {
-    "id": "ai/transit/00731-2652468260",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/8177aca65db2.webp"
-  },
-  {
-    "id": "ai/transit/00749-4248599328",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/d6cbc7a9fcd2.webp"
-  },
-  {
     "id": "ai/transit/00800-3921365648",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/6fe9fea499a7.webp"
@@ -2465,14 +1980,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/cdac8933abb2.webp"
   },
   {
-    "id": "ai/transit/00818-3364406989",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/3b674b583efe.webp"
-  },
-  {
     "id": "ai/transit/00891-3813230459",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/15eaa28a80d8.webp"
+  },
+  {
+    "id": "ai/vacant/00006-112086111",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/b266d82c2357.webp"
   },
   {
     "id": "ai/vacant/00017-34728803",
@@ -2480,9 +1995,19 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/73c13ab1c5d3.webp"
   },
   {
+    "id": "ai/vacant/00017-3500234143",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/d3dfc7df7ac8.webp"
+  },
+  {
     "id": "ai/vacant/00024-1214739239",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/ccbc654ee2f3.webp"
+  },
+  {
+    "id": "ai/vacant/00039-535932418",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/da0c1d264b96.webp"
   },
   {
     "id": "ai/vacant/00082-3868251117",
@@ -2505,6 +2030,11 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/51d353952f0a.webp"
   },
   {
+    "id": "ai/vacant/00126-2579795342",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/93300b62bbb3.webp"
+  },
+  {
     "id": "ai/vacant/00141-3047953253",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/bc3770e27450.webp"
@@ -2515,9 +2045,24 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/310e665db130.webp"
   },
   {
+    "id": "ai/vacant/00150-918331103",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/5c10d573393c.webp"
+  },
+  {
+    "id": "ai/vacant/00166-1948878428",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/e5c7124f1e33.webp"
+  },
+  {
     "id": "ai/vacant/00169-1996740545",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/cdb65fa6abd4.webp"
+  },
+  {
+    "id": "ai/vacant/00173-2019492315",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/767f06d3f17d.webp"
   },
   {
     "id": "ai/vacant/00230-4078636143",
@@ -2545,19 +2090,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/b18b05e7c659.webp"
   },
   {
+    "id": "ai/vacant/00330-142578980",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/4b7cb1bdacb5.webp"
+  },
+  {
     "id": "ai/vacant/00347-3754069713",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/1dffcae9bf75.webp"
-  },
-  {
-    "id": "ai/vacant/00351-3230015858",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/678613b651e3.webp"
-  },
-  {
-    "id": "ai/vacant/00352-376174477",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/7c590314edd7.webp"
   },
   {
     "id": "ai/vacant/00354-4098177842",
@@ -2570,9 +2110,19 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/637c0d8135da.webp"
   },
   {
+    "id": "ai/vacant/00378-3898340225",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/d63679418eb0.webp"
+  },
+  {
     "id": "ai/vacant/00407-1025242334",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/f2a231d8bb30.webp"
+  },
+  {
+    "id": "ai/vacant/00446-2231854242",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/b0853af7e562.webp"
   },
   {
     "id": "ai/vacant/00456-75424403",
@@ -2580,9 +2130,29 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/cfa10bcbc0b7.webp"
   },
   {
+    "id": "ai/vacant/00464-1069186432",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/d5a234721fbd.webp"
+  },
+  {
     "id": "ai/vacant/00468-4099893388",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/e914b3423073.webp"
+  },
+  {
+    "id": "ai/vacant/00470-2674478844",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/04e99fe9edf9.webp"
+  },
+  {
+    "id": "ai/vacant/00476-3696193473",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/04aacdfcb59c.webp"
+  },
+  {
+    "id": "ai/vacant/00480-2822799861",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/36abf57ad848.webp"
   },
   {
     "id": "ai/vacant/00506-3879780714",
@@ -2605,19 +2175,19 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/098456ca70c4.webp"
   },
   {
-    "id": "ai/vacant/00567-1200252457",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/dc244dc4298f.webp"
-  },
-  {
-    "id": "ai/vacant/00568-1954999138",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/1a4bb2dd9890.webp"
-  },
-  {
     "id": "ai/vacant/00593-3206816984",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/43578d4fc7f2.webp"
+  },
+  {
+    "id": "ai/vacant/00610-626638812",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/f2196786986d.webp"
+  },
+  {
+    "id": "ai/vacant/00644-2027929430",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/04fbac4cda43.webp"
   },
   {
     "id": "ai/vacant/00654-2107436565",
@@ -2625,29 +2195,19 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/dba5189483fc.webp"
   },
   {
+    "id": "ai/vacant/00658-2946866519",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/b910f2c27761.webp"
+  },
+  {
     "id": "ai/vacant/00692-1302592414",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/4153b45a755d.webp"
   },
   {
-    "id": "ai/vacant/00793-2214434986",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/b5a0c63d5b05.webp"
-  },
-  {
-    "id": "ai/vacant/00882-3737154941",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/bb3c2f0ea335.webp"
-  },
-  {
     "id": "ai/vacant/00883-3003681212",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/b83bbef89dc6.webp"
-  },
-  {
-    "id": "ai/walkway/00002-3986079026",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/a575d53a66be.webp"
   },
   {
     "id": "ai/walkway/00018-2987901156",
@@ -2660,11 +2220,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/1cb1444c8f57.webp"
   },
   {
-    "id": "ai/walkway/00021-1013674500",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/dced85d320fc.webp"
-  },
-  {
     "id": "ai/walkway/00029-792549971",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/4e0d2e035fcd.webp"
@@ -2673,11 +2228,6 @@
     "id": "ai/walkway/00058-3999877471",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/deaa7c01cf3f.webp"
-  },
-  {
-    "id": "ai/walkway/00067-3933954693",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/818cb724a557.webp"
   },
   {
     "id": "ai/walkway/00071-725287676",
@@ -2700,19 +2250,9 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/f88fdcbed815.webp"
   },
   {
-    "id": "ai/walkway/00118-602513987",
+    "id": "ai/walkway/00132-2576612416",
     "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/c1844eca0403.webp"
-  },
-  {
-    "id": "ai/walkway/00133-2738012471",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/3d5e574722c6.webp"
-  },
-  {
-    "id": "ai/walkway/00137-593143156",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/2d5bf4b26e61.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/5ea0d38033d6.webp"
   },
   {
     "id": "ai/walkway/00140-3695904022",
@@ -2723,11 +2263,6 @@
     "id": "ai/walkway/00144-3733201566",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/cdfccf290943.webp"
-  },
-  {
-    "id": "ai/walkway/00158-1440305326",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/f27b54371ee3.webp"
   },
   {
     "id": "ai/walkway/00165-2967873856",
@@ -2770,11 +2305,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/1badefac8a76.webp"
   },
   {
-    "id": "ai/walkway/00219-3634627265",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/9d4d29e57ca8.webp"
-  },
-  {
     "id": "ai/walkway/00248-1364183133",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/85eef94c8a20.webp"
@@ -2790,19 +2320,19 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/9601f96b1862.webp"
   },
   {
-    "id": "ai/walkway/00275-1015831155",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/c5959f73097d.webp"
-  },
-  {
     "id": "ai/walkway/00288-884399725",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/1f20cf9b8515.webp"
   },
   {
-    "id": "ai/walkway/00289-1412251635",
+    "id": "ai/walkway/00293-1936916742",
     "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/56cb2d44183f.webp"
+    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/5e657a4c981a.webp"
+  },
+  {
+    "id": "ai/walkway/00294-2920198800",
+    "category": "walkway",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/fc7f64a4e594.webp"
   },
   {
     "id": "ai/walkway/00299-2678056364",
@@ -2845,11 +2375,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/fb297373565e.webp"
   },
   {
-    "id": "ai/walkway/00375-2978440825",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/ce44625a39b1.webp"
-  },
-  {
     "id": "ai/walkway/00379-1392207670",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/515f1fdc4ef4.webp"
@@ -2880,11 +2405,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/95bc9d91d7ed.webp"
   },
   {
-    "id": "ai/walkway/00428-1271434300",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/b1a967f3102b.webp"
-  },
-  {
     "id": "ai/walkway/00429-2730769006",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/eaab1b04265d.webp"
@@ -2893,11 +2413,6 @@
     "id": "ai/walkway/00438-3095476076",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/feefa3e72fa7.webp"
-  },
-  {
-    "id": "ai/walkway/00450-227887210",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/24f0f055cfbf.webp"
   },
   {
     "id": "ai/walkway/00503-1987192362",
@@ -2920,39 +2435,14 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/9ce85d11ff57.webp"
   },
   {
-    "id": "ai/walkway/00531-3595876835",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/402ffcd8f5a8.webp"
-  },
-  {
-    "id": "ai/walkway/00537-1048641449",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/9e608f276ef4.webp"
-  },
-  {
     "id": "ai/walkway/00538-3821610336",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/1b9c1cfc570f.webp"
   },
   {
-    "id": "ai/walkway/00559-700830956",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/5cb512e4f2c7.webp"
-  },
-  {
-    "id": "ai/walkway/00566-1856071083",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/4f362827bc6d.webp"
-  },
-  {
     "id": "ai/walkway/00571-1906170738",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/9df0d454a309.webp"
-  },
-  {
-    "id": "ai/walkway/00572-1798521305",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/e297e2f4f5ca.webp"
   },
   {
     "id": "ai/walkway/00573-1424127398",
@@ -2985,11 +2475,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/7ab0df6cb3a4.webp"
   },
   {
-    "id": "ai/walkway/00739-2833473022",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/d9cd02620dcd.webp"
-  },
-  {
     "id": "ai/walkway/00745-304023206",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/defee481f63e.webp"
@@ -3005,11 +2490,6 @@
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/c03f4b512d89.webp"
   },
   {
-    "id": "ai/walkway/00797-3343543413",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/323a3cdbad1a.webp"
-  },
-  {
     "id": "ai/walkway/00812-2041155902",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/24cd39584a27.webp"
@@ -3023,11 +2503,6 @@
     "id": "ai/walkway/00852-3797036102",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/fb1a59ff8b56.webp"
-  },
-  {
-    "id": "ai/walkway/00905-2170861359",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/4c2d4c0fe46c.webp"
   },
   {
     "id": "ai/walkway/00918-1301185708",
