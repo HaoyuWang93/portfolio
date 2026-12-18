@@ -44,7 +44,7 @@
   overflow: hidden;
   position: relative;
 
-  background: #111;
+  background: #1f1f1f;
 }
 
 .norths-track {
@@ -85,7 +85,7 @@
   border: 0;
   border-radius: 0;
 
-  background: #181818;
+  background: #1f1f1f;
 }
 
 .norths-track--left {
@@ -133,7 +133,7 @@
   height: var(--norths-slide-size);
 
   overflow: hidden;
-  background: #111;
+  background: #1f1f1f;
 }
 
 .norths-slide {
@@ -159,6 +159,79 @@
   filter: grayscale(100%);
 }
 
+/* ----------------------------------------
+   Middle row: diagram + AI slideshow
+   ---------------------------------------- */
+
+.norths-middle {
+  /* Adjustable desktop settings. */
+  --norths-middle-max-width: 900px;
+  --norths-ai-size: min(420px, 48vh);
+  --norths-middle-gap: 36px;
+
+  width: min(
+    var(--norths-middle-max-width),
+    calc(100% - 48px)
+  );
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, var(--norths-ai-size));
+
+  align-items: center;
+  gap: var(--norths-middle-gap);
+}
+
+/* Horizontal diagram keeps its natural proportions. */
+.norths-diagram {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.norths-diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Override the previous independently sized slideshow. */
+.norths-middle .norths-slideshow {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+
+  justify-self: end;
+}
+
+/* ----------------------------------------
+   Narrow screens: diagram above slideshow
+   ---------------------------------------- */
+
+@media (max-width: 900px) {
+  .norths-middle {
+    width: calc(100% - 32px);
+
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .norths-diagram {
+    max-width: 680px;
+    justify-self: center;
+  }
+
+  .norths-middle .norths-slideshow {
+    width: min(78vw, 420px);
+    justify-self: center;
+  }
+}
 
 /* ----------------------------------------
    Smaller screens
