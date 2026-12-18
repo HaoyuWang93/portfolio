@@ -399,11 +399,26 @@ Promise.all(
   // ----------------------------------------
 
   async function initialize() {
-    const [photos,  remixes] = await Promise.all([
-      readJSON(SETTINGS.photoCatalogue),
-      readJSON(SETTINGS.remixCatalogue)
-    ]);
+  updateVisibility();
 
+  // Start the slideshow independently.
+  const slideshowTask = readJSON(
+    SETTINGS.remixCatalogue
+  ).then(remixes => {
+    const aiImages = remixes.filter(image =>
+      typeof image.image === "string"
+    );
+
+    return startSlideshow(aiImages);
+
+  }).catch(error => {
+    console.error("AI slideshow:", error);
+  });
+
+  // Load the photo strips separately.
+  const stripsTask = readJSON(
+    SETTINGS.photoCatalogue
+  ).then(photos => {
     const finnishPhotos = photos.filter(photo =>
       photo.country === "FI" &&
       typeof photo.image === "string"
@@ -412,10 +427,6 @@ Promise.all(
     const japanesePhotos = photos.filter(photo =>
       photo.country === "JP" &&
       typeof photo.image === "string"
-    );
-
-    const aiImages = remixes.filter(image =>
-      typeof image.image === "string"
     );
 
     buildBelt(
@@ -431,10 +442,16 @@ Promise.all(
     );
 
     updateBeltSpeeds();
-    updateVisibility();
 
-    await startSlideshow(aiImages);
-  }
+  }).catch(error => {
+    console.error("Photo strips:", error);
+  });
+
+  await Promise.allSettled([
+    slideshowTask,
+    stripsTask
+  ]);
+}
 
   initialize().catch(error => {
     /*
