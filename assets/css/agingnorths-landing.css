@@ -210,6 +210,18 @@
   justify-self: end;
 }
 
+.norths-track {
+  animation-play-state: paused;
+}
+
+.norths-track.is-ready {
+  animation-play-state: running;
+}
+
+.norths-visual.is-paused .norths-track {
+  animation-play-state: paused;
+}
+
 /* ----------------------------------------
    Narrow screens: diagram above slideshow
    ---------------------------------------- */

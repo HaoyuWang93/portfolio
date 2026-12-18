@@ -6,31 +6,18 @@
   // ----------------------------------------
 
   const SETTINGS = {
-    photoCatalogue: "images/norths/data/photos.json",
-    remixCatalogue: "images/norths/data/remixes.json",
+  photoCatalogue: "images/norths/data/landing-photos.json",
+  remixCatalogue: "images/norths/data/landing-remixes.json",
 
-    /*
-     * Number of different photographs in each repeating strip.
-     * A fresh random selection is made whenever the page reloads.
-     */
-    stripItems: 30,
+  stripItems: 24,
 
-    /*
-     * Movement speed in pixels per second.
-     * Higher values = faster movement.
-     */
-    finlandSpeed: 30,
-    japanSpeed: 35,
+  finlandSpeed: 30,
+  japanSpeed: 35,
 
-    /*
-     * How long each AI image remains fully visible
-     * before the next crossfade.
-     */
-    slideshowHoldMs: 3000,
+  slideshowHoldMs: 3000,
+  slideshowFadeMs: 1200
+};
 
-    // Crossfade duration.
-    slideshowFadeMs: 1200
-  };
 
   const section = document.getElementById("norths-visual");
 
@@ -179,10 +166,36 @@
 
     image.alt = "";
     image.decoding = "async";
+    image.fetchPriority = "low";
     image.draggable = false;
 
     return image;
   }
+
+  function waitForStripImage(image) {
+  return new Promise(resolve => {
+    if (image.complete) {
+      resolve();
+      return;
+    }
+
+    let timer;
+
+    function finish() {
+      clearTimeout(timer);
+      image.removeEventListener("load", finish);
+      image.removeEventListener("error", finish);
+      resolve();
+    }
+
+    image.addEventListener("load", finish);
+    image.addEventListener("error", finish);
+
+    // Do not block the animation indefinitely.
+    timer = setTimeout(finish, 6000);
+  });
+}
+
 
   function buildBelt(track, photographs, speed) {
     if (!photographs.length) {
@@ -230,6 +243,18 @@
     const secondGroup = firstGroup.cloneNode(true);
 
     track.replaceChildren(firstGroup, secondGroup);
+    track.classList.remove("is-ready");
+
+const images = Array.from(
+  firstGroup.querySelectorAll("img")
+);
+
+Promise.all(
+  images.map(waitForStripImage)
+).then(() => {
+  track.classList.add("is-ready");
+});
+
 
     beltRecords.push({
       track,
