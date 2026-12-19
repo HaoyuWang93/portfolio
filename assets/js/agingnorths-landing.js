@@ -9,12 +9,12 @@
   photoCatalogue: "images/norths/data/landing-photos.json",
   remixCatalogue: "images/norths/data/landing-remixes.json",
 
-  stripItems: 24,
+  stripItems: 16,
 
   finlandSpeed: 30,
   japanSpeed: 35,
 
-  slideshowHoldMs: 3000,
+  slideshowHoldMs: 4000,
   slideshowFadeMs: 1200
 };
 
