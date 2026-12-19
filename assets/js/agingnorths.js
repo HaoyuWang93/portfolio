@@ -862,5 +862,103 @@ async function initialize() {
   }
 }
 
-
 initialize();
+
+// ----------------------------------------
+// Map introduction: hover, click, and touch
+// ----------------------------------------
+
+(() => {
+  const introduction = document.getElementById(
+    "map-introduction"
+  );
+
+  const toggle = document.getElementById(
+    "map-introduction-toggle"
+  );
+
+  const panel = document.getElementById(
+    "map-introduction-panel"
+  );
+
+  if (!introduction || !toggle || !panel) return;
+
+  let hovering = false;
+  let pinnedOpen = false;
+
+  function updateIntroduction() {
+    const open = hovering || pinnedOpen;
+
+    panel.hidden = !open;
+
+    toggle.setAttribute(
+      "aria-expanded",
+      String(open)
+    );
+  }
+
+  // Desktop: open while hovering over the title or panel.
+  introduction.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "mouse") return;
+
+    hovering = true;
+    updateIntroduction();
+  });
+
+  introduction.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "mouse") return;
+
+    hovering = false;
+    updateIntroduction();
+  });
+
+  /*
+   * Click or tap to keep the introduction open.
+   * Native button behavior also supports Enter and Space.
+   */
+  toggle.addEventListener("click", () => {
+    pinnedOpen = !pinnedOpen;
+    updateIntroduction();
+  });
+
+  // Clicking outside closes it.
+  document.addEventListener("click", event => {
+    if (introduction.contains(event.target)) return;
+
+    hovering = false;
+    pinnedOpen = false;
+
+    updateIntroduction();
+  });
+
+  // Escape closes it.
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+
+    hovering = false;
+    pinnedOpen = false;
+
+    updateIntroduction();
+  });
+
+  // Close when keyboard focus leaves, unless still hovered.
+  introduction.addEventListener("focusout", () => {
+    setTimeout(() => {
+      if (
+        !introduction.contains(document.activeElement) &&
+        !hovering
+      ) {
+        pinnedOpen = false;
+        updateIntroduction();
+      }
+    }, 0);
+  });
+
+  // Prevent interaction with the introduction from moving the map.
+  if (window.L) {
+    L.DomEvent.disableClickPropagation(introduction);
+    L.DomEvent.disableScrollPropagation(introduction);
+  }
+
+  updateIntroduction();
+})();

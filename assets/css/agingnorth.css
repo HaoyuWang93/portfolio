@@ -40,30 +40,99 @@ body {
   filter: grayscale(0.7) contrast(0.8) brightness(1.35);
 }
 
+/* ----------------------------------------
+   Hover / tap introduction
+   ---------------------------------------- */
+
 .project-label {
   position: fixed;
   top: 16px;
   left: 16px;
-  z-index: 800;
-  padding: 10px 14px;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 4px;
-  pointer-events: none;
+  z-index: 1100;
+
+  /*
+   * The title bar and dropdown share this width.
+   * Adjust 270px to make both wider or narrower.
+   */
+  width: min(270px, calc(100vw - 32px));
+
+  /* Override the old label's pointer-events: none. */
+  pointer-events: auto;
 }
 
-.project-label strong,
-.project-label span {
+.project-label-toggle {
   display: block;
-}
+  width: 100%;
+  min-height: 44px;
 
-.project-label strong {
+  padding: 11px 14px;
+
+  border: 0;
+  border-radius: 4px;
+
+  background: rgba(255, 255, 255, 0.94);
+  color: #222;
+
+  font: inherit;
   font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+
+  cursor: pointer;
 }
 
-.project-label span {
-  margin-top: 4px;
-  font-size: 12px;
-  color: #555;
+.project-label-toggle[aria-expanded="true"] {
+  border-radius: 4px 4px 0 0;
+}
+
+.project-label-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+
+  /* Never wider than the title bar. */
+  width: 100%;
+
+  /* Maximum permitted dropdown height. */
+  max-height: 50vh;
+  max-height: 50svh;
+
+  padding: 12px 14px 14px;
+
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0 0 4px 4px;
+
+  background: rgba(255, 255, 255, 0.96);
+  color: #333;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.project-label-panel[hidden] {
+  display: none;
+}
+
+.project-label-panel p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.project-label-toggle:focus-visible {
+  outline: 2px solid #e53434;
+  outline-offset: 3px;
+}
+
+/* Shorter text avoids scrolling on low-height screens. */
+@media (max-height: 500px) {
+  .project-label-panel {
+    padding: 10px 12px;
+  }
+
+  .project-label-panel .intro-full {
+    display: none;
+  }
 }
 
 /* Large invisible hit area; small visible red pin. */

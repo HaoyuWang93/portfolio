@@ -23,10 +23,32 @@
 <body>
   <main id="map" aria-label="Map of field photographs"></main>
 
-  <div class="project-label">
-    <strong>The Aging Norths</strong>
-    <span>Pick a red pin to start.</span>
+  <div id="map-introduction" class="project-label">
+  <button
+    id="map-introduction-toggle"
+    class="project-label-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="map-introduction-panel"
+  >
+    ▾ The Aging Norths ▾
+  </button>
+
+  <div
+    id="map-introduction-panel"
+    class="project-label-panel"
+    hidden
+  >
+    <p class="intro-full">
+      The map presents research materials and output of The Aging Norths:
+      <br>the red pins locates 700 fieldwork photos selected for AI training;
+      <br>after picking a photo, click the 'Put into remix' button to find a related scene of Finnish-Japanese remix;
+      <br>then, the 'Possible Finnish/ Japanese Ingredients' button brings you to a related photo on the other side of the remix, 
+      <br>thereby bridging cross-cultural imagination between real and virtual inspirations of the agining norths.
+    </p>
+
   </div>
+</div>
 
   <section
     id="image-card"
