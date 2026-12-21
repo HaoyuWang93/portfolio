@@ -2,10 +2,10 @@
   {
     "id": "fi_1",
     "country": "FI",
-    "category": "apartment",
+    "category": "vacant",
     "lat": 65.73808169972223,
     "lng": 24.572441,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/48564e62cf00.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/b1d2c5a8b6d7.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -254,10 +254,10 @@
   {
     "id": "fi_29",
     "country": "FI",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 65.73679559972223,
     "lng": 24.5614007,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/75b27b63f3f3.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/97e4e494b341.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -290,10 +290,10 @@
   {
     "id": "fi_33",
     "country": "FI",
-    "category": "apartment",
+    "category": "street",
     "lat": 65.73745049972223,
     "lng": 24.5633419,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/c7879162f8e8.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/cc6547762226.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -398,10 +398,10 @@
   {
     "id": "fi_45",
     "country": "FI",
-    "category": "vacant",
+    "category": "street",
     "lat": 65.7395147,
     "lng": 24.5650435,
-    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/3cdb7b473a24.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/6a465f7e94c2.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -443,19 +443,19 @@
   {
     "id": "fi_50",
     "country": "FI",
-    "category": "industry",
+    "category": "vacant",
     "lat": 65.7419224,
     "lng": 24.5659241,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/2ccadf3fac45.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/12ef4ca14c43.webp",
     "captureDate": "2026.09.29"
   },
   {
     "id": "fi_51",
     "country": "FI",
-    "category": "industry",
+    "category": "vacant",
     "lat": 65.74108529972223,
     "lng": 24.565632799722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/03cc0b10f323.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/266b8f51cf0a.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -479,10 +479,10 @@
   {
     "id": "fi_54",
     "country": "FI",
-    "category": "nature",
+    "category": "street",
     "lat": 65.73931129972222,
     "lng": 24.568402599722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/2c11a21c7998.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/e5153088f7ed.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -497,10 +497,10 @@
   {
     "id": "fi_56",
     "country": "FI",
-    "category": "vacant",
+    "category": "public",
     "lat": 65.74123849972223,
     "lng": 24.578060099722222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/8869fa610a02.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/233599cda4e6.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -551,10 +551,10 @@
   {
     "id": "fi_62",
     "country": "FI",
-    "category": "industry",
+    "category": "vacant",
     "lat": 65.7404709,
     "lng": 24.579744299999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/89ac81a290da.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/dc9dee9c8c45.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -569,10 +569,10 @@
   {
     "id": "fi_64",
     "country": "FI",
-    "category": "industry",
+    "category": "vacant",
     "lat": 65.7388468,
     "lng": 24.5794199,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/713342fe67f8.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/ac7246d28030.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -605,10 +605,10 @@
   {
     "id": "fi_68",
     "country": "FI",
-    "category": "industry",
+    "category": "vacant",
     "lat": 65.736986,
     "lng": 24.579739499722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/8852e8e3a413.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/79f8f2ca697d.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -632,28 +632,28 @@
   {
     "id": "fi_71",
     "country": "FI",
-    "category": "nature",
+    "category": "vacant",
     "lat": 65.7326879,
     "lng": 24.583634199722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/e1641568eb62.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/d07e38a374d0.webp",
     "captureDate": "2026.09.29"
   },
   {
     "id": "fi_72",
     "country": "FI",
-    "category": "nature",
+    "category": "artifact",
     "lat": 65.73246539972223,
     "lng": 24.577290699722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/2bf2f7a6496b.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/91bf4ec51c81.webp",
     "captureDate": "2026.09.29"
   },
   {
     "id": "fi_73",
     "country": "FI",
-    "category": "apartment",
+    "category": "public",
     "lat": 65.7325139,
     "lng": 24.576644599999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/46f2c20d0254.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/a2d2914a9a26.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -749,10 +749,10 @@
   {
     "id": "fi_84",
     "country": "FI",
-    "category": "apartment",
+    "category": "vacant",
     "lat": 65.73066219972222,
     "lng": 24.565824899722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/d489ae368f57.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/84fd7efd6962.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -785,10 +785,10 @@
   {
     "id": "fi_88",
     "country": "FI",
-    "category": "apartment",
+    "category": "street",
     "lat": 65.73188969972223,
     "lng": 24.568095899722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/6fd1bc5c3c24.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/3609ed8df8c0.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -848,10 +848,10 @@
   {
     "id": "fi_95",
     "country": "FI",
-    "category": "apartment",
+    "category": "street",
     "lat": 65.7362715,
     "lng": 24.5676063,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/e2ee3af5e147.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/40296d2c3589.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -983,10 +983,10 @@
   {
     "id": "fi_110",
     "country": "FI",
-    "category": "apartment",
+    "category": "vacant",
     "lat": 65.73388429972222,
     "lng": 24.5690625,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/a072931b7c8b.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/5335ff7c2333.webp",
     "captureDate": "2026.09.29"
   },
   {
@@ -1181,10 +1181,10 @@
   {
     "id": "fi_132",
     "country": "FI",
-    "category": "apartment",
+    "category": "public",
     "lat": 65.02473589972222,
     "lng": 25.47682959972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/fd5c63714356.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/41342122967b.webp",
     "captureDate": "2026.09.30"
   },
   {
@@ -1334,10 +1334,10 @@
   {
     "id": "fi_149",
     "country": "FI",
-    "category": "apartment",
+    "category": "street",
     "lat": 65.06810969972221,
     "lng": 25.418371499722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/c4914211a2fb.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/5793aa9ec133.webp",
     "captureDate": "2026.09.30"
   },
   {
@@ -1388,10 +1388,10 @@
   {
     "id": "fi_155",
     "country": "FI",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 65.06974439999999,
     "lng": 25.4169546,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/3cfce57943c3.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/9f43c0c68acf.webp",
     "captureDate": "2026.09.30"
   },
   {
@@ -1550,10 +1550,10 @@
   {
     "id": "fi_173",
     "country": "FI",
-    "category": "nature",
+    "category": "street",
     "lat": 64.6829232,
     "lng": 24.4855483,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/6ce32e835ea4.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/487e40f6f284.webp",
     "captureDate": "2026.10.01"
   },
   {
@@ -1568,19 +1568,19 @@
   {
     "id": "fi_175",
     "country": "FI",
-    "category": "apartment",
+    "category": "street",
     "lat": 64.68271529972223,
     "lng": 24.47989989972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/ef467d44c6d8.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/4998128979bb.webp",
     "captureDate": "2026.10.01"
   },
   {
     "id": "fi_176",
     "country": "FI",
-    "category": "apartment",
+    "category": "walkway",
     "lat": 64.6830857,
     "lng": 24.479122299999997,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/80f62b6cfe3a.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/5f24d2465b52.webp",
     "captureDate": "2026.10.01"
   },
   {
@@ -1604,10 +1604,10 @@
   {
     "id": "fi_179",
     "country": "FI",
-    "category": "apartment",
+    "category": "public",
     "lat": 64.6760682,
     "lng": 24.476109299999997,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/5aef9206b8a0.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/0938191d2de7.webp",
     "captureDate": "2026.10.01"
   },
   {
@@ -1631,19 +1631,19 @@
   {
     "id": "fi_182",
     "country": "FI",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 64.67556519972223,
     "lng": 24.476666499999997,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/58ceb16a0455.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/540d1c285e24.webp",
     "captureDate": "2026.10.01"
   },
   {
     "id": "fi_183",
     "country": "FI",
-    "category": "apartment",
+    "category": "vacant",
     "lat": 64.67568459972223,
     "lng": 24.47384279972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/89840c58bd6f.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/84ec708ce489.webp",
     "captureDate": "2026.10.01"
   },
   {
@@ -1757,10 +1757,10 @@
   {
     "id": "fi_196",
     "country": "FI",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 64.67330579972223,
     "lng": 24.47783019972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/f3d7bdc159db.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/e49d24e1bfeb.webp",
     "captureDate": "2026.10.01"
   },
   {
@@ -1775,10 +1775,10 @@
   {
     "id": "fi_198",
     "country": "FI",
-    "category": "nature",
+    "category": "vacant",
     "lat": 64.67451549972223,
     "lng": 24.478560499999997,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/759b8060c8ba.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/6b9c7dc58afa.webp",
     "captureDate": "2026.10.01"
   },
   {
@@ -1838,10 +1838,10 @@
   {
     "id": "fi_205",
     "country": "FI",
-    "category": "industry",
+    "category": "vacant",
     "lat": 64.6821819,
     "lng": 24.4935103,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/904fb82118ee.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/d22f502cb196.webp",
     "captureDate": "2026.10.01"
   },
   {
@@ -1856,10 +1856,10 @@
   {
     "id": "fi_207",
     "country": "FI",
-    "category": "industry",
+    "category": "vacant",
     "lat": 64.68333409972223,
     "lng": 24.4956125,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/d7c03efa42cd.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/788b2321d142.webp",
     "captureDate": "2026.10.01"
   },
   {
@@ -1883,10 +1883,10 @@
   {
     "id": "fi_210",
     "country": "FI",
-    "category": "industry",
+    "category": "vacant",
     "lat": 64.68540269972223,
     "lng": 24.4968465,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/0495e2cdfc20.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/f8070a7d9e59.webp",
     "captureDate": "2026.10.01"
   },
   {
@@ -2234,28 +2234,28 @@
   {
     "id": "fi_249",
     "country": "FI",
-    "category": "apartment",
+    "category": "public",
     "lat": 65.0067135,
     "lng": 25.48238219972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/83138190e1cb.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/75e110acc6c4.webp",
     "captureDate": "2026.10.01"
   },
   {
     "id": "fi_250",
     "country": "FI",
-    "category": "nature",
+    "category": "artifact",
     "lat": 64.9980963,
     "lng": 25.4990792,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/8dff770585b7.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/81a7bb82b112.webp",
     "captureDate": "2026.10.02"
   },
   {
     "id": "fi_251",
     "country": "FI",
-    "category": "nature",
+    "category": "walkway",
     "lat": 64.9981369,
     "lng": 25.4992339,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/e4308a60a053.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/ead881965d64.webp",
     "captureDate": "2026.10.02"
   },
   {
@@ -2315,19 +2315,19 @@
   {
     "id": "fi_258",
     "country": "FI",
-    "category": "nature",
+    "category": "public",
     "lat": 64.99703999972222,
     "lng": 25.518036499999997,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/0e37be1585bd.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/829b346298e9.webp",
     "captureDate": "2026.10.02"
   },
   {
     "id": "fi_259",
     "country": "FI",
-    "category": "nature",
+    "category": "apartment",
     "lat": 64.99693109972222,
     "lng": 25.519553299722222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/6799e019748a.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/b40c721c43d0.webp",
     "captureDate": "2026.10.02"
   },
   {
@@ -2342,10 +2342,10 @@
   {
     "id": "fi_261",
     "country": "FI",
-    "category": "nature",
+    "category": "artifact",
     "lat": 64.99589629972222,
     "lng": 25.52042929972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/f39af29661cd.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/c345a81f2dc1.webp",
     "captureDate": "2026.10.02"
   },
   {
@@ -2378,10 +2378,10 @@
   {
     "id": "fi_265",
     "country": "FI",
-    "category": "nature",
+    "category": "artifact",
     "lat": 64.99517149972222,
     "lng": 25.521506799999997,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/6d19dd6d7bc2.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/6c7588314d48.webp",
     "captureDate": "2026.10.02"
   },
   {
@@ -2405,10 +2405,10 @@
   {
     "id": "fi_268",
     "country": "FI",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 64.9938664,
     "lng": 25.5239854,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/9766b084782b.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/ac9404315d36.webp",
     "captureDate": "2026.10.02"
   },
   {
@@ -2468,19 +2468,19 @@
   {
     "id": "fi_275",
     "country": "FI",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 64.99326499972223,
     "lng": 25.526159799722222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/c8fa447360a1.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/d6c2b1f1fab6.webp",
     "captureDate": "2026.10.02"
   },
   {
     "id": "fi_276",
     "country": "FI",
-    "category": "apartment",
+    "category": "vacant",
     "lat": 64.99312319972222,
     "lng": 25.52487509972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/3d2ba823f9fa.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/903163cb5501.webp",
     "captureDate": "2026.10.02"
   },
   {
@@ -2540,19 +2540,19 @@
   {
     "id": "fi_283",
     "country": "FI",
-    "category": "nature",
+    "category": "artifact",
     "lat": 64.9900647,
     "lng": 25.5206668,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/ccd72d3a4e68.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/62909805599e.webp",
     "captureDate": "2026.10.02"
   },
   {
     "id": "fi_284",
     "country": "FI",
-    "category": "nature",
+    "category": "artifact",
     "lat": 64.98976399972223,
     "lng": 25.521503499999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/f11b0b72ea6b.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/1b27a1a398db.webp",
     "captureDate": "2026.10.02"
   },
   {
@@ -2819,10 +2819,10 @@
   {
     "id": "fi_314",
     "country": "FI",
-    "category": "apartment",
+    "category": "vacant",
     "lat": 64.0711555,
     "lng": 24.53226899972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/be5dd1c9da82.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/62595f55cadb.webp",
     "captureDate": "2026.10.03"
   },
   {
@@ -2837,10 +2837,10 @@
   {
     "id": "fi_316",
     "country": "FI",
-    "category": "vacant",
+    "category": "artifact",
     "lat": 64.07103349972222,
     "lng": 24.5316267,
-    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/ce4f45e8f538.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/2063bf6ca404.webp",
     "captureDate": "2026.10.03"
   },
   {
@@ -2945,10 +2945,10 @@
   {
     "id": "fi_328",
     "country": "FI",
-    "category": "apartment",
+    "category": "walkway",
     "lat": 64.07330659972222,
     "lng": 24.5281482,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/157cccef1fd3.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/3c95b55851b6.webp",
     "captureDate": "2026.10.03"
   },
   {
@@ -2963,19 +2963,19 @@
   {
     "id": "fi_330",
     "country": "FI",
-    "category": "vacant",
+    "category": "artifact",
     "lat": 64.07406129972222,
     "lng": 24.53080639972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/73d6087783f9.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/6d6dc9eef875.webp",
     "captureDate": "2026.10.03"
   },
   {
     "id": "fi_331",
     "country": "FI",
-    "category": "vacant",
+    "category": "commercial",
     "lat": 64.07477,
     "lng": 24.5383503,
-    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/ad35e173e2ab.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/2d58620000be.webp",
     "captureDate": "2026.10.03"
   },
   {
@@ -3035,10 +3035,10 @@
   {
     "id": "fi_338",
     "country": "FI",
-    "category": "transit",
+    "category": "walkway",
     "lat": 64.07218709972221,
     "lng": 24.540403799722224,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/79ba31c1b3bd.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/5183512aaf8c.webp",
     "captureDate": "2026.10.03"
   },
   {
@@ -3071,10 +3071,10 @@
   {
     "id": "fi_342",
     "country": "FI",
-    "category": "nature",
+    "category": "vacant",
     "lat": 64.06993889972222,
     "lng": 24.5434598,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/cfebb3c2435d.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/a8a38049f785.webp",
     "captureDate": "2026.10.03"
   },
   {
@@ -3098,19 +3098,19 @@
   {
     "id": "fi_345",
     "country": "FI",
-    "category": "vacant",
+    "category": "commercial",
     "lat": 64.0734324,
     "lng": 24.536137499722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/cf259caf91c4.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/390b29f1cdf6.webp",
     "captureDate": "2026.10.03"
   },
   {
     "id": "fi_346",
     "country": "FI",
-    "category": "vacant",
+    "category": "public",
     "lat": 64.07342149972222,
     "lng": 24.534928199722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/2fe46f96ed82.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/8679d8a164fa.webp",
     "captureDate": "2026.10.03"
   },
   {
@@ -3152,19 +3152,19 @@
   {
     "id": "jp_1",
     "country": "JP",
-    "category": "transit",
+    "category": "public",
     "lat": 40.509135,
     "lng": 141.43199279972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/af43ccf60da4.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/bfa2a485427e.webp",
     "captureDate": "2026.11.05"
   },
   {
     "id": "jp_2",
     "country": "JP",
-    "category": "nature",
+    "category": "public",
     "lat": 40.51544069972222,
     "lng": 141.4899188997222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/80204c683164.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/c1f2562ee951.webp",
     "captureDate": "2026.11.05"
   },
   {
@@ -3215,19 +3215,19 @@
   {
     "id": "jp_8",
     "country": "JP",
-    "category": "commercial",
+    "category": "artifact",
     "lat": 40.5091138,
     "lng": 141.49119399999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/5eb705694dae.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/434b75c398de.webp",
     "captureDate": "2026.11.05"
   },
   {
     "id": "jp_9",
     "country": "JP",
-    "category": "commercial",
+    "category": "artifact",
     "lat": 40.5098326,
     "lng": 141.4892701997222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/7b717b7302a8.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/28792ad145dd.webp",
     "captureDate": "2026.11.05"
   },
   {
@@ -3242,10 +3242,10 @@
   {
     "id": "jp_11",
     "country": "JP",
-    "category": "industry",
+    "category": "walkway",
     "lat": 40.51249729972222,
     "lng": 141.4860305997222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/ee6dcda433ca.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/ca0d6438d083.webp",
     "captureDate": "2026.11.05"
   },
   {
@@ -3323,10 +3323,10 @@
   {
     "id": "jp_20",
     "country": "JP",
-    "category": "commercial",
+    "category": "public",
     "lat": 40.8281143,
     "lng": 140.7354540997222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/9bdbb086b98b.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/edf4f5bf6505.webp",
     "captureDate": "2026.11.06"
   },
   {
@@ -3350,10 +3350,10 @@
   {
     "id": "jp_23",
     "country": "JP",
-    "category": "transit",
+    "category": "walkway",
     "lat": 40.818054699722225,
     "lng": 140.79878439972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/cc07457cc807.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/1a32021e7375.webp",
     "captureDate": "2026.11.06"
   },
   {
@@ -3422,10 +3422,10 @@
   {
     "id": "jp_31",
     "country": "JP",
-    "category": "apartment",
+    "category": "walkway",
     "lat": 40.8199571,
     "lng": 140.79699059972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/4029ba440522.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/18510924c890.webp",
     "captureDate": "2026.11.06"
   },
   {
@@ -3476,10 +3476,10 @@
   {
     "id": "jp_37",
     "country": "JP",
-    "category": "transit",
+    "category": "apartment",
     "lat": 40.817954999722225,
     "lng": 140.7984955,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/0be80bbb0ef0.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/6b9c8ea8dc62.webp",
     "captureDate": "2026.11.06"
   },
   {
@@ -3557,10 +3557,10 @@
   {
     "id": "jp_46",
     "country": "JP",
-    "category": "public",
+    "category": "artifact",
     "lat": 40.80782169972222,
     "lng": 140.77654269972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/public/96f5ac39ae5f.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/9d395254ed4f.webp",
     "captureDate": "2026.11.06"
   },
   {
@@ -3620,10 +3620,10 @@
   {
     "id": "jp_53",
     "country": "JP",
-    "category": "transit",
+    "category": "vacant",
     "lat": 40.828819799722226,
     "lng": 140.73260869972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/c8eedeab7864.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/17e7469dcf40.webp",
     "captureDate": "2026.11.06"
   },
   {
@@ -3665,19 +3665,19 @@
   {
     "id": "jp_58",
     "country": "JP",
-    "category": "transit",
+    "category": "artifact",
     "lat": 40.8276157,
     "lng": 140.7315533,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/0fda57502eb0.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/c9a7295f477f.webp",
     "captureDate": "2026.11.06"
   },
   {
     "id": "jp_59",
     "country": "JP",
-    "category": "transit",
+    "category": "walkway",
     "lat": 40.8269682,
     "lng": 140.73348449999997,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/1cd87870307c.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/d990c1367e3c.webp",
     "captureDate": "2026.11.06"
   },
   {
@@ -3836,10 +3836,10 @@
   {
     "id": "jp_77",
     "country": "JP",
-    "category": "walkway",
+    "category": "street",
     "lat": 40.8273772,
     "lng": 140.7378946997222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/647b62174fbb.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/671774091b05.webp",
     "captureDate": "2026.11.06"
   },
   {
@@ -3854,10 +3854,10 @@
   {
     "id": "jp_79",
     "country": "JP",
-    "category": "commercial",
+    "category": "street",
     "lat": 40.8268217,
     "lng": 140.7386721997222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/119446c8ce6e.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/7fc1716e3c68.webp",
     "captureDate": "2026.11.06"
   },
   {
@@ -3917,10 +3917,10 @@
   {
     "id": "jp_86",
     "country": "JP",
-    "category": "walkway",
+    "category": "street",
     "lat": 40.826694199722226,
     "lng": 140.73833969999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/caad7594817d.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/eef3d32a0dc9.webp",
     "captureDate": "2026.11.06"
   },
   {
@@ -3971,10 +3971,10 @@
   {
     "id": "jp_92",
     "country": "JP",
-    "category": "walkway",
+    "category": "street",
     "lat": 40.8256834,
     "lng": 140.73749809999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/806e93ec14b1.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/1434da1f7940.webp",
     "captureDate": "2026.11.07"
   },
   {
@@ -4097,19 +4097,19 @@
   {
     "id": "jp_106",
     "country": "JP",
-    "category": "walkway",
+    "category": "public",
     "lat": 40.82449689972223,
     "lng": 140.74521819999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/9a18ad190789.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/54fd9a9140c6.webp",
     "captureDate": "2026.11.07"
   },
   {
     "id": "jp_107",
     "country": "JP",
-    "category": "commercial",
+    "category": "vacant",
     "lat": 40.8256889,
     "lng": 140.74525849999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/7570229cfc92.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/7dd1a421373d.webp",
     "captureDate": "2026.11.07"
   },
   {
@@ -4178,10 +4178,10 @@
   {
     "id": "jp_115",
     "country": "JP",
-    "category": "commercial",
+    "category": "public",
     "lat": 40.28371779972222,
     "lng": 140.5541779,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/d6a6c167619b.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/df8772eb7d81.webp",
     "captureDate": "2026.11.07"
   },
   {
@@ -4205,10 +4205,10 @@
   {
     "id": "jp_118",
     "country": "JP",
-    "category": "commercial",
+    "category": "vacant",
     "lat": 40.28461,
     "lng": 140.5547582,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/1a9e09e61302.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/44e6bd3f2aaa.webp",
     "captureDate": "2026.11.07"
   },
   {
@@ -4232,19 +4232,19 @@
   {
     "id": "jp_121",
     "country": "JP",
-    "category": "street",
+    "category": "artifact",
     "lat": 40.28382679972222,
     "lng": 140.5483039,
-    "image": "images/norths/assets/map_webp_768_q90/photos/street/042accc5cd59.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/3f0e7c97d799.webp",
     "captureDate": "2026.11.08"
   },
   {
     "id": "jp_122",
     "country": "JP",
-    "category": "industry",
+    "category": "vacant",
     "lat": 40.27444799972222,
     "lng": 140.53564159972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/4170156f28d2.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/169ade9a123a.webp",
     "captureDate": "2026.11.08"
   },
   {
@@ -4295,10 +4295,10 @@
   {
     "id": "jp_128",
     "country": "JP",
-    "category": "street",
+    "category": "artifact",
     "lat": 40.27212339972222,
     "lng": 140.55249649972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/street/fd5df30bfbc0.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/69e8830d5322.webp",
     "captureDate": "2026.11.08"
   },
   {
@@ -4322,10 +4322,10 @@
   {
     "id": "jp_131",
     "country": "JP",
-    "category": "industry",
+    "category": "street",
     "lat": 40.2712859,
     "lng": 140.5587131,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/796c1f5351cc.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/b72054fae611.webp",
     "captureDate": "2026.11.08"
   },
   {
@@ -4349,10 +4349,10 @@
   {
     "id": "jp_134",
     "country": "JP",
-    "category": "commercial",
+    "category": "street",
     "lat": 40.270657899999996,
     "lng": 140.55873539972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/f6f69a12bb81.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/83ce3c854e68.webp",
     "captureDate": "2026.11.08"
   },
   {
@@ -4385,10 +4385,10 @@
   {
     "id": "jp_138",
     "country": "JP",
-    "category": "commercial",
+    "category": "street",
     "lat": 40.2706152,
     "lng": 140.5587778,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/d73e31fb8d82.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/40082852f8a2.webp",
     "captureDate": "2026.11.08"
   },
   {
@@ -4403,10 +4403,10 @@
   {
     "id": "jp_140",
     "country": "JP",
-    "category": "commercial",
+    "category": "street",
     "lat": 40.27081859972222,
     "lng": 140.55870849972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/15f0be58ae2d.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/140a5a908523.webp",
     "captureDate": "2026.11.08"
   },
   {
@@ -4439,10 +4439,10 @@
   {
     "id": "jp_144",
     "country": "JP",
-    "category": "commercial",
+    "category": "public",
     "lat": 40.2746154,
     "lng": 140.5592005,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/41999d1360bf.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/e943ca761120.webp",
     "captureDate": "2026.11.08"
   },
   {
@@ -4466,19 +4466,19 @@
   {
     "id": "jp_147",
     "country": "JP",
-    "category": "transit",
+    "category": "vacant",
     "lat": 40.2879304,
     "lng": 140.5563936,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/2e056afa53a8.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/05ef32e291ca.webp",
     "captureDate": "2026.11.08"
   },
   {
     "id": "jp_148",
     "country": "JP",
-    "category": "transit",
+    "category": "public",
     "lat": 39.716777299722224,
     "lng": 140.12773279972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/40a41924eab5.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/44ac2b7a8e24.webp",
     "captureDate": "2026.11.08"
   },
   {
@@ -4682,10 +4682,10 @@
   {
     "id": "jp_171",
     "country": "JP",
-    "category": "transit",
+    "category": "public",
     "lat": 39.716537,
     "lng": 140.1311339,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/cba9f638a2ac.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/4b22a04f3685.webp",
     "captureDate": "2026.11.09"
   },
   {
@@ -4718,19 +4718,19 @@
   {
     "id": "jp_175",
     "country": "JP",
-    "category": "nature",
+    "category": "artifact",
     "lat": 39.460541499722225,
     "lng": 140.4735282,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/23e838411941.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/207ce8808740.webp",
     "captureDate": "2026.11.09"
   },
   {
     "id": "jp_176",
     "country": "JP",
-    "category": "walkway",
+    "category": "artifact",
     "lat": 39.46046929972223,
     "lng": 140.4757165,
-    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/bf0a32703804.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/c574c9924352.webp",
     "captureDate": "2026.11.09"
   },
   {
@@ -4754,19 +4754,19 @@
   {
     "id": "jp_179",
     "country": "JP",
-    "category": "commercial",
+    "category": "walkway",
     "lat": 40.207045299722225,
     "lng": 140.0313179,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/b64efd531fb4.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/6f69042ad71d.webp",
     "captureDate": "2026.11.09"
   },
   {
     "id": "jp_180",
     "country": "JP",
-    "category": "commercial",
+    "category": "street",
     "lat": 40.2077122,
     "lng": 140.03069869972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/b50cbc06de5e.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/7e8befbf04e3.webp",
     "captureDate": "2026.11.09"
   },
   {
@@ -4844,19 +4844,19 @@
   {
     "id": "jp_189",
     "country": "JP",
-    "category": "walkway",
+    "category": "vacant",
     "lat": 40.2095835,
     "lng": 140.02532819972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/da958134bb2a.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/ba1dea7ed73f.webp",
     "captureDate": "2026.11.09"
   },
   {
     "id": "jp_190",
     "country": "JP",
-    "category": "commercial",
+    "category": "street",
     "lat": 40.2095962,
     "lng": 140.02528369972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/1a33d1c93499.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/80050c2f2c38.webp",
     "captureDate": "2026.11.09"
   },
   {
@@ -4880,10 +4880,10 @@
   {
     "id": "jp_193",
     "country": "JP",
-    "category": "commercial",
+    "category": "street",
     "lat": 40.2075632,
     "lng": 140.0262982,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/197627e0743c.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/afb2729de5f0.webp",
     "captureDate": "2026.11.09"
   },
   {
@@ -4961,10 +4961,10 @@
   {
     "id": "jp_202",
     "country": "JP",
-    "category": "apartment",
+    "category": "vacant",
     "lat": 40.2084406,
     "lng": 140.03642679972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/2a21c7a5df98.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/69faa0b7e118.webp",
     "captureDate": "2026.11.09"
   },
   {
@@ -4979,10 +4979,10 @@
   {
     "id": "jp_204",
     "country": "JP",
-    "category": "commercial",
+    "category": "street",
     "lat": 40.20714029972223,
     "lng": 140.0321638,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/68e3d742eda4.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/069ff1ceae3a.webp",
     "captureDate": "2026.11.09"
   },
   {
@@ -5006,19 +5006,19 @@
   {
     "id": "jp_207",
     "country": "JP",
-    "category": "commercial",
+    "category": "walkway",
     "lat": 38.265791399722225,
     "lng": 140.87038329972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/0dbb99523a64.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/fe962bf44750.webp",
     "captureDate": "2026.11.10"
   },
   {
     "id": "jp_208",
     "country": "JP",
-    "category": "nature",
+    "category": "public",
     "lat": 38.26590099972222,
     "lng": 140.86994179972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/bea12112e82d.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/5dc5417802d8.webp",
     "captureDate": "2026.11.10"
   },
   {
@@ -5033,10 +5033,10 @@
   {
     "id": "jp_210",
     "country": "JP",
-    "category": "walkway",
+    "category": "street",
     "lat": 38.265742799722226,
     "lng": 140.86808919972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/92e8f46a05ef.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/9fc74513c383.webp",
     "captureDate": "2026.11.10"
   },
   {
@@ -5060,10 +5060,10 @@
   {
     "id": "jp_213",
     "country": "JP",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 38.3053278,
     "lng": 140.88539,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/1ad51eb331ab.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/b1c0db442f07.webp",
     "captureDate": "2026.11.10"
   },
   {
@@ -5132,10 +5132,10 @@
   {
     "id": "jp_221",
     "country": "JP",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 38.30774019972222,
     "lng": 140.88511939999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/5b3ab6496d04.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/ad7c6bf0b845.webp",
     "captureDate": "2026.11.10"
   },
   {
@@ -5222,10 +5222,10 @@
   {
     "id": "jp_231",
     "country": "JP",
-    "category": "commercial",
+    "category": "apartment",
     "lat": 38.308504799999994,
     "lng": 140.88325869972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/cb44faa1515f.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/2d8d507b449e.webp",
     "captureDate": "2026.11.10"
   },
   {
@@ -5285,10 +5285,10 @@
   {
     "id": "jp_238",
     "country": "JP",
-    "category": "commercial",
+    "category": "apartment",
     "lat": 38.304662199999996,
     "lng": 140.88211079972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/8c89037545c2.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/fc8d687f11f4.webp",
     "captureDate": "2026.11.10"
   },
   {
@@ -5321,10 +5321,10 @@
   {
     "id": "jp_242",
     "country": "JP",
-    "category": "nature",
+    "category": "apartment",
     "lat": 38.2899552,
     "lng": 141.00155689972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/e37fd84a61c9.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/31a43586fc7f.webp",
     "captureDate": "2026.11.11"
   },
   {
@@ -5375,28 +5375,28 @@
   {
     "id": "jp_248",
     "country": "JP",
-    "category": "transit",
+    "category": "artifact",
     "lat": 38.318091699722224,
     "lng": 141.02328009972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/343a7e066f0e.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/415d2116ed8a.webp",
     "captureDate": "2026.11.11"
   },
   {
     "id": "jp_249",
     "country": "JP",
-    "category": "commercial",
+    "category": "walkway",
     "lat": 38.260554399722224,
     "lng": 140.87260979972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/abd315002978.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/22eeb41ea214.webp",
     "captureDate": "2026.11.11"
   },
   {
     "id": "jp_250",
     "country": "JP",
-    "category": "commercial",
+    "category": "public",
     "lat": 38.2605226,
     "lng": 140.8719695,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/09487a048027.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/4c6cbf93bf9c.webp",
     "captureDate": "2026.11.11"
   },
   {
@@ -5429,10 +5429,10 @@
   {
     "id": "jp_254",
     "country": "JP",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 39.747545799722225,
     "lng": 141.1287823,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/e59ae57f1267.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/ad2f0917dd50.webp",
     "captureDate": "2026.11.12"
   },
   {
@@ -5510,10 +5510,10 @@
   {
     "id": "jp_263",
     "country": "JP",
-    "category": "nature",
+    "category": "vacant",
     "lat": 39.7497333,
     "lng": 141.1293721,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/78376e2f5d1d.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/d819796392c7.webp",
     "captureDate": "2026.11.12"
   },
   {
@@ -5537,10 +5537,10 @@
   {
     "id": "jp_266",
     "country": "JP",
-    "category": "commercial",
+    "category": "apartment",
     "lat": 39.7512272,
     "lng": 141.1303133,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/4b2d6e65c241.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/c229032f576a.webp",
     "captureDate": "2026.11.12"
   },
   {
@@ -5672,19 +5672,19 @@
   {
     "id": "jp_281",
     "country": "JP",
-    "category": "nature",
+    "category": "apartment",
     "lat": 39.748665699722224,
     "lng": 141.12992539972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/5d1860a235fc.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/ac8bc2b43b66.webp",
     "captureDate": "2026.11.12"
   },
   {
     "id": "jp_282",
     "country": "JP",
-    "category": "nature",
+    "category": "apartment",
     "lat": 39.7484362,
     "lng": 141.12979599972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/nature/a01a20c4d3cc.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/54872dcbdba0.webp",
     "captureDate": "2026.11.12"
   },
   {
@@ -5708,10 +5708,10 @@
   {
     "id": "jp_285",
     "country": "JP",
-    "category": "transit",
+    "category": "street",
     "lat": 39.70317119972223,
     "lng": 141.14130779972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/7ecb1fe49de7.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/02dcc36f0b79.webp",
     "captureDate": "2026.11.12"
   },
   {
@@ -5789,10 +5789,10 @@
   {
     "id": "jp_294",
     "country": "JP",
-    "category": "transit",
+    "category": "artifact",
     "lat": 39.69955279972222,
     "lng": 141.15678679972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/b9dbddfa5ee9.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/3b58a91d7326.webp",
     "captureDate": "2026.11.12"
   },
   {
@@ -5807,19 +5807,19 @@
   {
     "id": "jp_296",
     "country": "JP",
-    "category": "commercial",
+    "category": "public",
     "lat": 39.699951799999994,
     "lng": 141.15562099972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/40a5e3f5c1ae.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/1d11c811ee6c.webp",
     "captureDate": "2026.11.12"
   },
   {
     "id": "jp_297",
     "country": "JP",
-    "category": "commercial",
+    "category": "artifact",
     "lat": 39.699546399999996,
     "lng": 141.15567279972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/fb8f29d05e62.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/a258622862ec.webp",
     "captureDate": "2026.11.12"
   },
   {
@@ -5843,10 +5843,10 @@
   {
     "id": "jp_300",
     "country": "JP",
-    "category": "commercial",
+    "category": "artifact",
     "lat": 39.697516199999995,
     "lng": 141.15434379972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/bd5716ed314f.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/635304f792f5.webp",
     "captureDate": "2026.11.12"
   },
   {
@@ -5906,10 +5906,10 @@
   {
     "id": "jp_307",
     "country": "JP",
-    "category": "transit",
+    "category": "vacant",
     "lat": 39.612207499722224,
     "lng": 141.1486696,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/66359af93fbb.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/f12fbdd8b9f6.webp",
     "captureDate": "2026.11.13"
   },
   {
@@ -6005,19 +6005,19 @@
   {
     "id": "jp_318",
     "country": "JP",
-    "category": "transit",
+    "category": "artifact",
     "lat": 39.392761999722225,
     "lng": 141.1109902997222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/6f78a7e6c167.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/76d0fc951c92.webp",
     "captureDate": "2026.11.13"
   },
   {
     "id": "jp_319",
     "country": "JP",
-    "category": "public",
+    "category": "artifact",
     "lat": 39.392887,
     "lng": 141.11163059999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/public/fc71beda2825.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/45b6c067de23.webp",
     "captureDate": "2026.11.13"
   },
   {
@@ -6086,10 +6086,10 @@
   {
     "id": "jp_327",
     "country": "JP",
-    "category": "industry",
+    "category": "artifact",
     "lat": 39.385687599722225,
     "lng": 141.11531769972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/industry/c69bc17b0403.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/498d8ab967e1.webp",
     "captureDate": "2026.11.13"
   },
   {
@@ -6140,10 +6140,10 @@
   {
     "id": "jp_333",
     "country": "JP",
-    "category": "walkway",
+    "category": "street",
     "lat": 39.386065,
     "lng": 141.11689499972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/38316198cabe.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/f0eac750f585.webp",
     "captureDate": "2026.11.13"
   },
   {
@@ -6167,10 +6167,10 @@
   {
     "id": "jp_336",
     "country": "JP",
-    "category": "public",
+    "category": "artifact",
     "lat": 39.3867363,
     "lng": 141.1148392,
-    "image": "images/norths/assets/map_webp_768_q90/photos/public/f56905cd74e6.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/4467f5b406fb.webp",
     "captureDate": "2026.11.13"
   },
   {
@@ -6212,10 +6212,10 @@
   {
     "id": "jp_341",
     "country": "JP",
-    "category": "transit",
+    "category": "walkway",
     "lat": 36.558985299999996,
     "lng": 139.89743719999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/ddc58b1f29b3.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/53a915f88195.webp",
     "captureDate": "2026.11.14"
   },
   {
@@ -6257,10 +6257,10 @@
   {
     "id": "jp_346",
     "country": "JP",
-    "category": "commercial",
+    "category": "walkway",
     "lat": 37.397883899722224,
     "lng": 140.38640289999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/commercial/e5f2fbd3f5b2.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/walkway/fbac6fb5c54c.webp",
     "captureDate": "2026.11.14"
   },
   {
