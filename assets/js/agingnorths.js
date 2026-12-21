@@ -448,13 +448,192 @@ async function crossfade(session, url, label) {
   await pause(FADE_MS, session.controller.signal);
 }
 
+// ----------------------------------------
+// Stage A: shared-keyword matching
+// ----------------------------------------
+
+let tagWeights = new Map();
+
+function buildTagWeights() {
+  const records = [...photos, ...remixes];
+  const frequencies = new Map();
+
+  for (const record of records) {
+    const tags = new Set(record.tags || []);
+
+    for (const tag of tags) {
+      frequencies.set(
+        tag,
+        (frequencies.get(tag) || 0) + 1
+      );
+    }
+  }
+
+  tagWeights = new Map();
+
+  for (const [tag,  frequency] of frequencies) {
+    const weight =
+      Math.log((records.length + 1) / (frequency + 1)) + 1;
+
+    tagWeights.set(tag, weight);
+  }
+}
+
+function tagSimilarity(first, second) {
+  const firstTags = new Set(first.tags || []);
+  const secondTags = new Set(second.tags || []);
+
+  const union = new Set([
+    ...firstTags,
+    ...secondTags
+  ]);
+
+  if (!union.size) return 0;
+
+  let sharedWeight = 0;
+  let totalWeight = 0;
+
+  for (const tag of union) {
+    const weight = tagWeights.get(tag) || 1;
+
+    totalWeight += weight;
+
+    if (firstTags.has(tag) && secondTags.has(tag)) {
+      sharedWeight += weight;
+    }
+  }
+
+  return sharedWeight / totalWeight;
+}
+
+function chooseRelated(
+  pool,
+  scoreFunction,
+  history,
+  fallbackCategory,
+  description
+) {
+  if (!pool.length) {
+    throw new Error(`No eligible ${description} available.`);
+  }
+
+  // Prefer items not recently displayed.
+  const fresh = pool.filter(item =>
+    !history.includes(item.id)
+  );
+
+  const candidates = fresh.length ? fresh : pool;
+
+  let ranked = candidates
+    .map(item => ({
+      item,
+      score: scoreFunction(item)
+    }))
+    .filter(result => result.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  let selected;
+
+  if (ranked.length) {
+    const strongestScore = ranked[1].score;
+
+    // Exclude very weak matches, then keep a modest shortlist.
+    ranked = ranked
+      .filter(result =>
+        result.score >= strongestScore * 0.45
+      )
+      .slice(0, 16);
+
+    // Stronger matches are more likely, but not guaranteed.
+    const weights = ranked.map(result =>
+      result.score ** 2
+    );
+
+    const total = weights.reduce(
+      (sum, weight) => sum + weight,
+      0
+    );
+
+    let ticket = Math.random() * total;
+
+    selected = ranked[ranked.length - 1].item;
+
+    for (let index = 0; index < ranked.length; index++) {
+      ticket -= weights[index];
+
+      if (ticket <= 0) {
+        selected = ranked[index].item;
+        break;
+      }
+    }
+
+  } else {
+    // No keyword connection: use the existing category as fallback.
+    const sameCategory = candidates.filter(item =>
+      item.category === fallbackCategory
+    );
+
+    const fallbackPool = sameCategory.length
+      ? sameCategory
+      : candidates;
+
+    console.warn(
+      `Keyword fallback used for ${description}.`
+    );
+
+    selected = fallbackPool[
+      Math.floor(Math.random() * fallbackPool.length)
+    ];
+  }
+
+  history.push(selected.id);
+
+  // Keep more history than the original eight-item version.
+  if (history.length > 20) {
+    history.shift();
+  }
+
+  return selected;
+}
+
+
 function pickRemix(session) {
-  return chooseRandom(
-    remixes.filter(
-      image => image.category === session.current.category
+  return chooseRelated(
+    remixes,
+
+    remix => tagSimilarity(
+      session.current,
+      remix
     ),
+
     recentRemixes,
-    "AI images"
+    session.current.category,
+    "AI remixes"
+  );
+}
+
+function pickDestination(session) {
+  const oppositeCountry =
+    session.current.country === "JP" ? "FI" : "JP";
+
+  // Hard constraint: destinations are always in the other country.
+  const eligiblePhotos = photos.filter(photo =>
+    photo.country === oppositeCountry
+  );
+
+  const referenceRemix =
+    session.activeRemix || session.current;
+
+  return chooseRelated(
+    eligiblePhotos,
+
+    photo =>
+      0.75 * tagSimilarity(referenceRemix, photo) +
+      0.25 * tagSimilarity(session.current, photo),
+
+    recentPhotos,
+    session.current.category,
+    "cross-border destination photographs"
   );
 }
 
@@ -472,6 +651,11 @@ async function presentRemix(session, item, loadedUrl) {
     url,
     "Generated using Remix LoRAs on Flux.1-dev"
   );
+
+  checkSession(session);
+
+// Remember the actual AI image for destination matching.
+session.activeRemix = item;
 
   await pause(
   REMIX_BUTTON_DELAY_MS,
@@ -614,7 +798,7 @@ async function openPhoto(photo) {
     positionCard();
 
     session.phase = "source";
-    showAction("Random remix");
+    showAction("Put into remix");
 
   } catch (error) {
     handleError(error, session);
@@ -629,18 +813,7 @@ async function travelToInspiration(session) {
   hideAction();
   session.phase = "loading";
 
-  const oppositeCountry = session.current.country === "JP"
-    ? "FI"
-    : "JP";
-
-  const destination = chooseRandom(
-    photos.filter(photo =>
-      photo.country === oppositeCountry &&
-      photo.category === session.current.category
-    ),
-    recentPhotos,
-    "destination photographs"
-  );
+  const destination = pickDestination(session);
 
   /*
    * Preload the destination photograph.
@@ -813,13 +986,16 @@ async function readJSON(path) {
 async function initialize() {
   try {
     [photos,  remixes] = await Promise.all([
-      readJSON("images/norths/data/photos.json"),
-      readJSON("images/norths/data/remixes.json")
-    ]);
+    readJSON("images/norths/data/photos-tagged.json"),
+    readJSON("images/norths/data/remixes-tagged.json")
+  ]);
+
 
     if (!Array.isArray(photos) || !Array.isArray(remixes)) {
-      throw new Error("Both catalogues must contain JSON arrays.");
-    }
+  throw new Error("Both catalogues must contain JSON arrays.");
+}
+
+buildTagWeights();
 
     photos.forEach(photo => {
       if (
