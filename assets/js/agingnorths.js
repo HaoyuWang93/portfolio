@@ -1,1140 +1,1339 @@
 "use strict";
 
-// --------------------------------------------------
-// Configuration
-// --------------------------------------------------
+(() => {
+  function start() {
+    // --------------------------------------------------
+    // Settings
+    // --------------------------------------------------
 
-const HOLD_MS = 3000;
-// Extra wait after the AI image finishes fading in.
-const REMIX_BUTTON_DELAY_MS = 300;
+    const SETTINGS = {
+      photoCatalogue: "images/norths/data/photos-tagged.json",
+      remixCatalogue: "images/norths/data/remixes-tagged.json",
+      visualMatches: "images/norths/data/visual-matches.json",
 
-// false = one travel cycle per window
-// true  = allow repeated remix-and-travel cycles
-const ALLOW_REPEAT_REMIX = true;
+      useVisualMatching: true,
+      allowRepeatRemix: true,
 
-const reducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-).matches;
+      fadeMs: 1200,
+      remixButtonDelayMs: 300,
+      travelFadeMs: 4800,
+      imageTimeoutMs: 20000,
 
-const FADE_MS = reducedMotion ? 0 : 1200;
-const LANDING_ZOOM = 16;
+      landingZoom: 16,
+      historyLength: 20,
+      shortlistSize: 16,
+      scoreCutoff: 0.45,
 
-const countryNames = {
-  FI: "Finland",
-  JP: "Japan"
-};
-
-// Approximate mainland national views for travel.
-// These are camera bounds, not political boundary data.
-const nationalBounds = {
-  FI: L.latLngBounds(
-    [59.5, 19.0],
-    [70.2, 32.0]
-  ),
-  JP: L.latLngBounds(
-    [30.5, 129.0],
-    [45.7, 146.0]
-  )
-};
-
-const card = document.getElementById("image-card");
-const closeButton = document.getElementById("close-card");
-const actionButton = document.getElementById("action-button");
-const imageInfo = document.getElementById("image-info");
-const pageMessage = document.getElementById("page-message");
-
-const imageLayers = [
-  document.getElementById("image-a"),
-  document.getElementById("image-b")
-];
-
-let photos = [];
-let remixes = [];
-let activeSession = null;
-let introTimer = null;
-let introActive = false;
-
-const recentPhotos = [];
-const recentRemixes = [];
-
-// --------------------------------------------------
-// Map
-// --------------------------------------------------
-
-// Opening viewport covering Finland, Japan, and the land between them.
-// Leaflet coordinate order: latitude, longitude.
-const EURASIA_BOUNDS = L.latLngBounds(
-  [25, 2],    // Southwest corner
-  [72,  150]    // Northeast corner
-);
-
-const map = L.map("map", {
-  zoomControl: false,
-  minZoom: 2,
-  maxZoom: 19,
-  worldCopyJump: true
-}).fitBounds(EURASIA_BOUNDS, {
-  padding: [35,  35],
-  maxZoom: 4,
-  animate: false
-});
-
-
-L.control.zoom({
-  position: "bottomright"
-}).addTo(map);
-
-L.tileLayer(
-  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-  {
-    maxZoom: 19,
-    attribution:
-      'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, ' +
-      'USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, ' +
-      'IGP, UPR-EGP, and the GIS User Community'
-  }
-).addTo(map);
-
-const markerGroup = L.markerClusterGroup({
-  maxClusterRadius: 30,
-  showCoverageOnHover: false,
-  spiderfyOnMaxZoom: true,
-
-  iconCreateFunction(cluster) {
-    return L.divIcon({
-      className: "photo-cluster",
-      html: String(cluster.getChildCount()),
-      iconSize: [30,  30],
-      iconAnchor: [15,  15]
-    });
-  }
-});
-
-map.addLayer(markerGroup);
-
-const selectedPoint = L.circleMarker([1, 1], {
-  radius: 13,
-  color: "#e53434",
-  weight: 2,
-  fillOpacity: 0,
-  interactive: false
-});
-
-// Keep clicks inside the image card from dragging the map.
-L.DomEvent.disableClickPropagation(card);
-L.DomEvent.disableScrollPropagation(card);
-
-// --------------------------------------------------
-// Small utilities
-// --------------------------------------------------
-
-function abortError() {
-  return new DOMException("Cancelled", "AbortError");
-}
-
-function checkSession(session) {
-  if (
-    session.controller.signal.aborted ||
-    activeSession !== session
-  ) {
-    throw abortError();
-  }
-}
-
-function pause(ms, signal) {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(abortError());
-      return;
-    }
-
-    const timer = setTimeout(() => {
-      signal.removeEventListener("abort", cancel);
-      resolve();
-    }, ms);
-
-    function cancel() {
-      clearTimeout(timer);
-      reject(abortError());
-    }
-
-    signal.addEventListener("abort", cancel, { once: true });
-  });
-}
-
-function loadImage(url, signal) {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(abortError());
-      return;
-    }
-
-    const image = new Image();
-
-    function cleanup() {
-      image.onload = null;
-      image.onerror = null;
-      signal.removeEventListener("abort", cancel);
-    }
-
-    function cancel() {
-      cleanup();
-      reject(abortError());
-    }
-
-    image.onload = () => {
-      cleanup();
-      resolve(url);
+      visualWeight: 0.85,
+      keywordWeight: 0.15
     };
 
-    image.onerror = () => {
-      cleanup();
-      reject(new Error(`Could not load image: ${url}`));
-    };
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    signal.addEventListener("abort", cancel, { once: true });
-    image.src = url;
-  });
-}
+    const fadeMs = reducedMotion ? 0 : SETTINGS.fadeMs;
 
-function chooseRandom(pool, history, description) {
-  if (!pool.length) {
-    throw new Error(`No matching ${description} available.`);
-  }
+    // --------------------------------------------------
+    // Elements
+    // --------------------------------------------------
 
-  const fresh = pool.filter(item => !history.includes(item.id));
-  const candidates = fresh.length ? fresh : pool;
+    const mapElement = document.getElementById("map");
+    const card = document.getElementById("image-card");
+    const closeButton = document.getElementById("close-card");
+    const actionButton = document.getElementById("action-button");
+    const imageInfo = document.getElementById("image-info");
+    const pageMessage = document.getElementById("page-message");
 
-  const item = candidates[
-    Math.floor(Math.random() * candidates.length)
-  ];
+    const imageLayers = [
+      document.getElementById("image-a"),
+      document.getElementById("image-b")
+    ];
 
-  history.push(item.id);
-
-  if (history.length > 8) {
-    history.shift();
-  }
-
-  return item;
-}
-
-function photoLabel(photo) {
-  if (photo.captureDate) {
-    return `Photographed on ${photo.captureDate}`;
-  }
-
-  return "Field photograph";
-}
-
-
-function hideAction() {
-  actionButton.classList.remove("is-visible");
-  actionButton.disabled = true;
-}
-
-function showAction(label) {
-  actionButton.textContent = label;
-  actionButton.disabled = false;
-  actionButton.classList.add("is-visible");
-}
-
-// --------------------------------------------------
-// Window positioning
-// --------------------------------------------------
-
-function positionCard() {
-  const session = activeSession;
-
-  if (!session || card.hidden) return;
-
-  const size = map.getSize();
-  const width = card.offsetWidth;
-  const height = card.offsetHeight;
-
-  let left;
-  let top;
-
-  if (session.traveling) {
-    // Keep the window visible during the international journey.
-    left = (size.x - width) / 2;
-    top = (size.y - height) / 2;
-  } else {
-    const point = map.latLngToContainerPoint([
-      session.current.lat,
-      session.current.lng
-    ]);
-
-    left = point.x - width / 2;
-    top = point.y - height - 18;
-  }
-
-  // Keep the close button and window within the viewport.
-  left = Math.max(
-    12,
-    Math.min(left, size.x - width - 12)
-  );
-
-  top = Math.max(
-    12,
-    Math.min(top, size.y - height - 12)
-  );
-
-  card.style.left = `${left}px`;
-  card.style.top = `${top}px`;
-}
-
-map.on("move zoom resize", positionCard);
-
-function centerForCard(photo, zoom) {
-  const size = map.getSize();
-  const height = card.offsetHeight;
-
-  // Place the pin below the screen center so the window above it fits.
-  const desiredPinY = Math.min(
-    size.y - 35,
-    size.y / 2 + (height + 18) / 2
-  );
-
-  const offset = L.point(
-    0,
-    desiredPinY - size.y / 2
-  );
-
-  const projectedPhoto = map.project(
-    [photo.lat, photo.lng],
-    zoom
-  );
-
-  return map.unproject(
-    projectedPhoto.subtract(offset),
-    zoom
-  );
-}
-
-// --------------------------------------------------
-// Cancellable camera animation
-// --------------------------------------------------
-
-function flyToView(center, zoom, duration, signal) {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(abortError());
+    if (
+      !mapElement ||
+      !card ||
+      !closeButton ||
+      !actionButton ||
+      !imageInfo ||
+      imageLayers.some(image => !image)
+    ) {
+      console.error("Aging Norths: required map elements are missing.");
       return;
     }
 
-    let fallbackTimer;
+    if (!window.L || typeof L.markerClusterGroup !== "function") {
+      console.error("Aging Norths: Leaflet or marker clustering is unavailable.");
 
-    function cleanup() {
-      map.off("moveend", finish);
-      signal.removeEventListener("abort", cancel);
-      clearTimeout(fallbackTimer);
+      if (pageMessage) {
+        pageMessage.hidden = false;
+        pageMessage.textContent =
+          "The map libraries could not load. Please refresh the page.";
+      }
+
+      return;
     }
 
-    function finish() {
-      cleanup();
-      resolve();
-    }
+    // --------------------------------------------------
+    // Exhibition state
+    // --------------------------------------------------
 
-    function cancel() {
-      cleanup();
-      reject(abortError());
-    }
+    let photos = [];
+    let remixes = [];
 
-    map.once("moveend", finish);
-    signal.addEventListener("abort", cancel, { once: true });
+    let photosById = new Map();
+    let remixesById = new Map();
+    let tagWeights = new Map();
 
-    // Also handles a request that does not actually move the map.
-    fallbackTimer = setTimeout(
-      finish,
-      reducedMotion ? 100 : duration * 1000 + 700
+    let visualMatches = null;
+    let activeSession = null;
+
+    const recentPhotos = [];
+    const recentRemixes = [];
+
+    // --------------------------------------------------
+    // Map
+    // --------------------------------------------------
+
+    const eurasiaBounds = L.latLngBounds(
+      [25, 3],
+      [72,  150]
     );
 
-    if (reducedMotion) {
-      map.setView(center, zoom, { animate: false });
-    } else {
-      map.flyTo(center, zoom, {
-        duration,
-        easeLinearity: 0.3
+    const nationalBounds = {
+      FI: L.latLngBounds(
+        [59.5, 19.0],
+        [70.2, 32.0]
+      ),
+      JP: L.latLngBounds(
+        [30.5, 129.0],
+        [45.7, 146.0]
+      )
+    };
+
+    const map = L.map(mapElement, {
+      zoomControl: false,
+      minZoom: 2,
+      maxZoom: 19,
+      worldCopyJump: true
+    }).fitBounds(eurasiaBounds, {
+      padding: [35,  35],
+      maxZoom: 4,
+      animate: false
+    });
+
+    L.control.zoom({
+      position: "bottomright"
+    }).addTo(map);
+
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {
+        maxZoom: 19,
+        attribution:
+          "Tiles &copy; Esri &mdash; Source: Esri, i-cubed, " +
+          "USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, " +
+          "IGP, UPR-EGP, and the GIS User Community"
+      }
+    ).addTo(map);
+
+    const markerGroup = L.markerClusterGroup({
+      maxClusterRadius: 30,
+      showCoverageOnHover: false,
+      spiderfyOnMaxZoom: true,
+
+      iconCreateFunction(cluster) {
+        return L.divIcon({
+          className: "photo-cluster",
+          html: String(cluster.getChildCount()),
+          iconSize: [30,  30],
+          iconAnchor: [15,  15]
+        });
+      }
+    }).addTo(map);
+
+    const selectedPoint = L.circleMarker([2, 2], {
+      radius: 13,
+      color: "#e53434",
+      weight: 2,
+      fillOpacity: 0,
+      interactive: false
+    });
+
+    L.DomEvent.disableClickPropagation(card);
+    L.DomEvent.disableScrollPropagation(card);
+
+    // --------------------------------------------------
+    // General utilities
+    // --------------------------------------------------
+
+    function abortError() {
+      return new DOMException("Cancelled", "AbortError");
+    }
+
+    function checkSession(session) {
+      if (
+        session.controller.signal.aborted ||
+        activeSession !== session
+      ) {
+        throw abortError();
+      }
+    }
+
+    function pause(ms, signal) {
+      return new Promise((resolve, reject) => {
+        if (signal.aborted) {
+          reject(abortError());
+          return;
+        }
+
+        const timer = setTimeout(() => {
+          signal.removeEventListener("abort", cancel);
+          resolve();
+        }, ms);
+
+        function cancel() {
+          clearTimeout(timer);
+          reject(abortError());
+        }
+
+        signal.addEventListener("abort", cancel, { once: true });
       });
     }
-  });
-}
 
-async function flyBetweenCountries(session, destination) {
-  const signal = session.controller.signal;
+    async function readJSON(path) {
+      const response = await fetch(path);
 
-  const sourceBounds = nationalBounds[session.current.country];
-  const targetBounds = nationalBounds[destination.country];
+      if (!response.ok) {
+        throw new Error(
+          `Could not load ${path}: HTTP ${response.status}`
+        );
+      }
 
-  const padding = L.point(40, 40);
-
-  const sourceZoom = map.getBoundsZoom(
-    sourceBounds,
-    false,
-    padding
-  );
-
-  const targetZoom = map.getBoundsZoom(
-    targetBounds,
-    false,
-    padding
-  );
-
-  // 1. Zoom out to the starting country's overview.
-  await flyToView(
-    sourceBounds.getCenter(),
-    sourceZoom,
-    1.4,
-    signal
-  );
-
-  checkSession(session);
-
-  // 2. Move across the world at overview scale.
-  await flyToView(
-    targetBounds.getCenter(),
-    targetZoom,
-    2.5,
-    signal
-  );
-
-  checkSession(session);
-
-  // 3. Zoom into the destination, allowing room for the card.
-  await flyToView(
-    centerForCard(destination, LANDING_ZOOM),
-    LANDING_ZOOM,
-    1.8,
-    signal
-  );
-}
-
-// --------------------------------------------------
-// Image display
-// --------------------------------------------------
-
-function showFirstImage(session, url, label) {
-  imageLayers.forEach(image => {
-    image.style.opacity = "0";
-  });
-
-  session.front = 0;
-
-  imageLayers[session.front].src = url;
-  imageLayers[session.front].alt = label;
-  imageLayers[session.front].style.opacity = "1";
-
-  imageInfo.textContent = label;
-}
-
-async function crossfade(session, url, label) {
-  checkSession(session);
-
-  const next = 1 - session.front;
-
-  imageLayers[next].src = url;
-  imageLayers[next].alt = label;
-
-  // Give the browser a moment to apply the incoming image.
-  await pause(30, session.controller.signal);
-  checkSession(session);
-
-  imageLayers[next].style.opacity = "1";
-  imageLayers[session.front].style.opacity = "0";
-
-  imageInfo.textContent = label;
-  session.front = next;
-
-  await pause(FADE_MS, session.controller.signal);
-}
-
-// ----------------------------------------
-// Stage A: shared-keyword matching
-// ----------------------------------------
-
-let tagWeights = new Map();
-
-function buildTagWeights() {
-  const records = [...photos, ...remixes];
-  const frequencies = new Map();
-
-  for (const record of records) {
-    const tags = new Set(record.tags || []);
-
-    for (const tag of tags) {
-      frequencies.set(
-        tag,
-        (frequencies.get(tag) || 0) + 1
-      );
+      return response.json();
     }
-  }
 
-  tagWeights = new Map();
+    function loadImage(url, signal) {
+      return new Promise((resolve, reject) => {
+        if (signal.aborted) {
+          reject(abortError());
+          return;
+        }
 
-  for (const [tag,  frequency] of frequencies) {
-    const weight =
-      Math.log((records.length + 1) / (frequency + 1)) + 1;
+        const image = new Image();
+        image.decoding = "async";
 
-    tagWeights.set(tag, weight);
-  }
-}
+        let finished = false;
+        let timer;
 
-function tagSimilarity(first, second) {
-  const firstTags = new Set(first.tags || []);
-  const secondTags = new Set(second.tags || []);
+        function finish(error) {
+          if (finished) return;
+          finished = true;
 
-  const union = new Set([
-    ...firstTags,
-    ...secondTags
-  ]);
+          clearTimeout(timer);
+          image.onload = null;
+          image.onerror = null;
+          signal.removeEventListener("abort", cancel);
 
-  if (!union.size) return 0;
+          if (error) {
+            image.removeAttribute("src");
+            reject(error);
+          } else {
+            resolve(url);
+          }
+        }
 
-  let sharedWeight = 0;
-  let totalWeight = 0;
+        function cancel() {
+          finish(abortError());
+        }
 
-  for (const tag of union) {
-    const weight = tagWeights.get(tag) || 1;
+        image.onload = async () => {
+          try {
+            await image.decode();
+          } catch {
+            // Some browsers can display the image despite decode() failure.
+          }
 
-    totalWeight += weight;
+          if (signal.aborted) {
+            finish(abortError());
+          } else {
+            finish();
+          }
+        };
 
-    if (firstTags.has(tag) && secondTags.has(tag)) {
-      sharedWeight += weight;
+        image.onerror = () => {
+          finish(new Error(`Could not load image: ${url}`));
+        };
+
+        signal.addEventListener("abort", cancel, { once: true });
+
+        timer = setTimeout(() => {
+          finish(new Error(`Image loading timed out: ${url}`));
+        }, SETTINGS.imageTimeoutMs);
+
+        image.src = url;
+      });
     }
-  }
 
-  return sharedWeight / totalWeight;
-}
+    function remember(history, id) {
+      // Move this ID to the most recent position.
+      const existing = history.indexOf(id);
 
-function chooseRelated(
-  pool,
-  scoreFunction,
-  history,
-  fallbackCategory,
-  description
-) {
-  if (!pool.length) {
-    throw new Error(`No eligible ${description} available.`);
-  }
+      if (existing !== -1) {
+        history.splice(existing, 1);
+      }
 
-  // Prefer items not recently displayed.
-  const fresh = pool.filter(item =>
-    !history.includes(item.id)
-  );
+      history.push(id);
 
-  const candidates = fresh.length ? fresh : pool;
-
-  let ranked = candidates
-    .map(item => ({
-      item,
-      score: scoreFunction(item)
-    }))
-    .filter(result => result.score > 0)
-    .sort((a, b) => b.score - a.score);
-
-  let selected;
-
-  if (ranked.length) {
-    const strongestScore = ranked[1].score;
-
-    // Exclude very weak matches, then keep a modest shortlist.
-    ranked = ranked
-      .filter(result =>
-        result.score >= strongestScore * 0.45
-      )
-      .slice(0, 16);
-
-    // Stronger matches are more likely, but not guaranteed.
-    const weights = ranked.map(result =>
-      result.score ** 2
-    );
-
-    const total = weights.reduce(
-      (sum, weight) => sum + weight,
-      0
-    );
-
-    let ticket = Math.random() * total;
-
-    selected = ranked[ranked.length - 1].item;
-
-    for (let index = 0; index < ranked.length; index++) {
-      ticket -= weights[index];
-
-      if (ticket <= 0) {
-        selected = ranked[index].item;
-        break;
+      while (history.length > SETTINGS.historyLength) {
+        history.shift();
       }
     }
 
-  } else {
-    // No keyword connection: use the existing category as fallback.
-    const sameCategory = candidates.filter(item =>
-      item.category === fallbackCategory
-    );
+    function photoLabel(photo) {
+      return photo.captureDate
+        ? `Photographed on ${photo.captureDate}`
+        : "Field photograph";
+    }
 
-    const fallbackPool = sameCategory.length
-      ? sameCategory
-      : candidates;
+    function hideAction() {
+      actionButton.classList.remove("is-visible");
+      actionButton.disabled = true;
+    }
 
-    console.warn(
-      `Keyword fallback used for ${description}.`
-    );
+    function showAction(label) {
+      actionButton.textContent = label;
+      actionButton.disabled = false;
+      actionButton.classList.add("is-visible");
+    }
 
-    selected = fallbackPool[
-      Math.floor(Math.random() * fallbackPool.length)
-    ];
-  }
+    // --------------------------------------------------
+    // Window positioning
+    // --------------------------------------------------
 
-  history.push(selected.id);
+    function positionCard() {
+      const session = activeSession;
 
-  // Keep more history than the original eight-item version.
-  if (history.length > 20) {
-    history.shift();
-  }
+      if (!session || card.hidden) return;
 
-  return selected;
-}
+      const size = map.getSize();
+      const width = card.offsetWidth;
+      const height = card.offsetHeight;
 
+      let left;
+      let top;
 
-function pickRemix(session) {
-  return chooseRelated(
-    remixes,
+      if (session.traveling) {
+        left = (size.x - width) / 2;
+        top = (size.y - height) / 2;
+      } else {
+        const point = map.latLngToContainerPoint([
+          session.current.lat,
+          session.current.lng
+        ]);
 
-    remix => tagSimilarity(
-      session.current,
-      remix
-    ),
-
-    recentRemixes,
-    session.current.category,
-    "AI remixes"
-  );
-}
-
-function pickDestination(session) {
-  const oppositeCountry =
-    session.current.country === "JP" ? "FI" : "JP";
-
-  // Hard constraint: destinations are always in the other country.
-  const eligiblePhotos = photos.filter(photo =>
-    photo.country === oppositeCountry
-  );
-
-  const referenceRemix =
-    session.activeRemix || session.current;
-
-  return chooseRelated(
-    eligiblePhotos,
-
-    photo =>
-      0.75 * tagSimilarity(referenceRemix, photo) +
-      0.25 * tagSimilarity(session.current, photo),
-
-    recentPhotos,
-    session.current.category,
-    "cross-border destination photographs"
-  );
-}
-
-async function presentRemix(session, item, loadedUrl) {
-  hideAction();
-  session.phase = "loading";
-
-  const url = loadedUrl || await loadImage(
-    item.image,
-    session.controller.signal
-  );
-
-  await crossfade(
-    session,
-    url,
-    "Generated using Remix LoRAs on Flux.1-dev"
-  );
-
-  checkSession(session);
-
-// Remember the actual AI image for destination matching.
-session.activeRemix = item;
-
-  await pause(
-  REMIX_BUTTON_DELAY_MS,
-  session.controller.signal
-);
-
-  checkSession(session);
-
-  session.phase = "remix";
-
-  const opposite = session.current.country === "JP"
-    ? "Possible Finnish"
-    : "Possible Japanese";
-
-  showAction(`${opposite} Ingredients?`);
-}
-
-// --------------------------------------------------
-// Opening and closing
-// --------------------------------------------------
-
-function cancelIntroduction() {
-  if (!introActive) return;
-
-  introActive = false;
-  clearTimeout(introTimer);
-  map.stop();
-}
-
-function closeCard() {
-  if (activeSession) {
-    activeSession.controller.abort();
-  }
-
-  activeSession = null;
-
-  map.stop();
-
-  // Clear temporary travel styling before another window opens.
-  card.classList.remove("is-traveling");
-
-  imageLayers.forEach(image => {
-    image.style.removeProperty("transition-duration");
-    image.style.removeProperty(
-      "transition-timing-function"
-    );
-    image.style.opacity = "0";
-  });
-
-  card.hidden = true;
-  hideAction();
-
-  if (map.hasLayer(selectedPoint)) {
-    map.removeLayer(selectedPoint);
-  }
-}
-
-
-function handleError(error, session) {
-  if (error.name === "AbortError") return;
-
-  console.error(error);
-
-  if (activeSession === session) {
-    imageInfo.textContent =
-      "This image could not be loaded. Please try another pin.";
-
-    hideAction();
-    session.phase = "error";
-  }
-}
-
-async function openPhoto(photo) {
-  cancelIntroduction();
-  closeCard();
-
-  const session = {
-    controller: new AbortController(),
-    current: photo,
-    phase: "loading",
-    traveling: false,
-    front: 0
-  };
-
-  activeSession = session;
-
-  card.hidden = false;
-  imageInfo.textContent = "Loading…";
-  hideAction();
-
-  imageLayers.forEach(image => {
-    image.style.opacity = "0";
-  });
-
-  selectedPoint
-    .setLatLng([photo.lat, photo.lng])
-    .addTo(map);
-
-  positionCard();
-
-    try {
-    const zoom = Math.max(map.getZoom(), 15);
-
-    // Move the camera independently.
-    // Do not make the photograph wait for this animation.
-    flyToView(
-      centerForCard(photo, zoom),
-      zoom,
-      0.8,
-      session.controller.signal
-    ).catch(error => {
-      if (error.name !== "AbortError") {
-        console.warn("Camera movement failed:", error);
+        left = point.x - width / 2;
+        top = point.y - height - 18;
       }
-    });
 
-    // Wait only for the photograph.
-    const startedAt = performance.now();
-
-    const url = await loadImage(
-      photo.image,
-      session.controller.signal
-    );
-
-    checkSession(session);
-
-    console.log(
-      `${photo.id}: image ready after`,
-      Math.round(performance.now() - startedAt),
-      "ms"
-    );
-
-    // Show it immediately.
-    showFirstImage(
-      session,
-      url,
-      photoLabel(photo)
-    );
-
-    positionCard();
-
-    session.phase = "source";
-    showAction("Put into remix");
-
-  } catch (error) {
-    handleError(error, session);
-  }
-}
-
-// --------------------------------------------------
-// Travel and repeated remixing
-// --------------------------------------------------
-
-async function travelToInspiration(session) {
-  hideAction();
-  session.phase = "loading";
-
-  const destination = pickDestination(session);
-
-  /*
-   * Preload the destination photograph.
-   * Keep showing the AI image during loading.
-   */
-  const url = await loadImage(
-    destination.image,
-    session.controller.signal
-  );
-
-  checkSession(session);
-
-  session.traveling = true;
-  session.phase = "traveling";
-
-  // Keep the window centered during the map journey.
-  positionCard();
-
-  const outgoingImage = imageLayers[session.front];
-
-  /*
-   * Existing camera flight:
-   * 1.4 + 2.5 + 1.8 seconds, approximately.
-   *
-   * Finish fading slightly before the expected arrival.
-   */
-  const travelFadeMs = reducedMotion ? 0 : 4800;
-
-  outgoingImage.style.transitionDuration =
-    `${travelFadeMs}ms`;
-
-  outgoingImage.style.transitionTimingFunction = "linear";
-
-  // Apply the transition settings before changing opacity.
-  void outgoingImage.offsetWidth;
-
-  // The black image-stage background is revealed.
-  outgoingImage.style.opacity = "0";
-
-  try {
-    /*
-     * Wait for BOTH:
-     * - the camera to finish arriving;
-     * - the AI image to finish fading to black.
-     *
-     * No destination photograph appears before this completes.
-     */
-    await Promise.all([
-      flyBetweenCountries(session, destination),
-      pause(travelFadeMs, session.controller.signal)
-    ]);
-
-    checkSession(session);
-
-    // Restore ordinary image-transition timing.
-    outgoingImage.style.removeProperty("transition-duration");
-    outgoingImage.style.removeProperty(
-      "transition-timing-function"
-    );
-
-    // Update the current location after arrival.
-    session.current = destination;
-    session.traveling = false;
-
-    selectedPoint.setLatLng([
-      destination.lat,
-      destination.lng
-    ]);
-
-    // Reattach the window above the destination pin.
-    positionCard();
-
-    /*
- * Reveal the destination photograph from black.
- */
-await crossfade(
-  session,
-  url,
-  photoLabel(destination)
-);
-
-checkSession(session);
-session.phase = "destination";
-
-// Show the button immediately after the crossfade.
-if (ALLOW_REPEAT_REMIX) {
-  showAction("Another Remix?");
-} else {
-  hideAction();
-}
-
-
-  } finally {
-    if (activeSession === session) {
-      outgoingImage.style.removeProperty(
-        "transition-duration"
+      left = Math.max(
+        12,
+        Math.min(left, size.x - width - 12)
       );
 
-      outgoingImage.style.removeProperty(
-        "transition-timing-function"
+      top = Math.max(
+        12,
+        Math.min(top, size.y - height - 12)
       );
+
+      card.style.left = `${left}px`;
+      card.style.top = `${top}px`;
+    }
+
+    // Limit positioning work to one update per animation frame.
+    let positioningFrame = null;
+
+    function scheduleCardPosition() {
+      if (positioningFrame !== null) return;
+
+      positioningFrame = requestAnimationFrame(() => {
+        positioningFrame = null;
+        positionCard();
+      });
+    }
+
+    map.on("move zoom resize", scheduleCardPosition);
+
+    function centerForCard(photo, zoom) {
+      const size = map.getSize();
+      const height = card.offsetHeight;
+
+      const desiredPinY = Math.min(
+        size.y - 35,
+        size.y / 2 + (height + 18) / 2
+      );
+
+      const offset = L.point(
+        0,
+        desiredPinY - size.y / 2
+      );
+
+      const projectedPhoto = map.project(
+        [photo.lat, photo.lng],
+        zoom
+      );
+
+      return map.unproject(
+        projectedPhoto.subtract(offset),
+        zoom
+      );
+    }
+
+    // --------------------------------------------------
+    // Camera movement
+    // --------------------------------------------------
+
+    function flyToView(center, zoom, duration, signal) {
+      return new Promise((resolve, reject) => {
+        if (signal.aborted) {
+          reject(abortError());
+          return;
+        }
+
+        const target = L.latLng(center);
+
+        let timer;
+        let finished = false;
+
+        function cleanup() {
+          map.off("moveend", onMoveEnd);
+          signal.removeEventListener("abort", cancel);
+          clearTimeout(timer);
+        }
+
+        function finish(error) {
+          if (finished) return;
+          finished = true;
+
+          cleanup();
+
+          if (error) {
+            reject(error);
+          } else {
+            resolve();
+          }
+        }
+
+        function atDestination() {
+          return (
+            Math.abs(map.getZoom() - zoom) < 0.01 &&
+            map.distance(map.getCenter(), target) < 10
+          );
+        }
+
+        function onMoveEnd() {
+          if (atDestination()) {
+            finish();
+          }
+        }
+
+        function cancel() {
+          finish(abortError());
+        }
+
+        if (atDestination()) {
+          resolve();
+          return;
+        }
+
+        map.on("moveend", onMoveEnd);
+        signal.addEventListener("abort", cancel, { once: true });
+
+        /*
+         * If an animation is interrupted or moveend is missed,
+         * finish at the requested destination rather than
+         * falsely declaring arrival somewhere else.
+         */
+        timer = setTimeout(() => {
+          if (signal.aborted) {
+            cancel();
+            return;
+          }
+
+          map.off("moveend", onMoveEnd);
+          map.stop();
+          map.setView(target, zoom, { animate: false });
+          finish();
+        }, reducedMotion ? 150 : duration * 1000 + 800);
+
+        if (reducedMotion) {
+          map.setView(target, zoom, { animate: false });
+          onMoveEnd();
+        } else {
+          map.flyTo(target, zoom, {
+            duration,
+            easeLinearity: 0.3
+          });
+        }
+      });
+    }
+
+    async function flyBetweenCountries(session, destination) {
+      const signal = session.controller.signal;
+      const padding = L.point(40, 40);
+
+      const sourceBounds = nationalBounds[session.current.country];
+      const targetBounds = nationalBounds[destination.country];
+
+      await flyToView(
+        sourceBounds.getCenter(),
+        map.getBoundsZoom(sourceBounds, false, padding),
+        1.4,
+        signal
+      );
+
+      checkSession(session);
+
+      await flyToView(
+        targetBounds.getCenter(),
+        map.getBoundsZoom(targetBounds, false, padding),
+        2.5,
+        signal
+      );
+
+      checkSession(session);
+
+      await flyToView(
+        centerForCard(destination, SETTINGS.landingZoom),
+        SETTINGS.landingZoom,
+        1.8,
+        signal
+      );
+    }
+
+    // --------------------------------------------------
+    // Image display
+    // --------------------------------------------------
+
+    function resetImageStyles() {
+      imageLayers.forEach(image => {
+        image.style.removeProperty("transition-duration");
+        image.style.removeProperty("transition-timing-function");
+        image.style.opacity = "0";
+      });
+    }
+
+    function showFirstImage(session, url, label) {
+      resetImageStyles();
+
+      session.front = 0;
+
+      const image = imageLayers[session.front];
+
+      image.src = url;
+      image.alt = label;
+      image.style.transitionDuration = `${fadeMs}ms`;
+      image.style.opacity = "1";
+
+      imageInfo.textContent = label;
+    }
+
+    async function crossfade(session, url, label) {
+      checkSession(session);
+
+      const next = 1 - session.front;
+      const incoming = imageLayers[next];
+      const outgoing = imageLayers[session.front];
+
+      incoming.style.opacity = "0";
+      incoming.style.transitionDuration = `${fadeMs}ms`;
+      incoming.style.removeProperty("transition-timing-function");
+
+      outgoing.style.transitionDuration = `${fadeMs}ms`;
+      outgoing.style.removeProperty("transition-timing-function");
+
+      incoming.src = url;
+      incoming.alt = label;
+
+      await pause(30, session.controller.signal);
+      checkSession(session);
+
+      incoming.style.opacity = "1";
+      outgoing.style.opacity = "0";
+
+      imageInfo.textContent = label;
+      session.front = next;
+
+      await pause(fadeMs, session.controller.signal);
+      checkSession(session);
+    }
+
+    // --------------------------------------------------
+    // Stage A: keyword matching
+    // --------------------------------------------------
+
+    function buildTagWeights() {
+      const records = [...photos, ...remixes];
+      const frequencies = new Map();
+
+      for (const record of records) {
+        for (const tag of new Set(record.tags || [])) {
+          frequencies.set(
+            tag,
+            (frequencies.get(tag) || 0) + 1
+          );
+        }
+      }
+
+      tagWeights = new Map();
+
+      for (const [tag,  frequency] of frequencies) {
+        tagWeights.set(
+          tag,
+          Math.log((records.length + 1) / (frequency + 1)) + 1
+        );
+      }
+    }
+
+    function tagSimilarity(first, second) {
+      const firstTags = new Set(first.tags || []);
+      const secondTags = new Set(second.tags || []);
+
+      const union = new Set([
+        ...firstTags,
+        ...secondTags
+      ]);
+
+      if (!union.size) return 0;
+
+      let shared = 0;
+      let total = 0;
+
+      for (const tag of union) {
+        const weight = tagWeights.get(tag) || 1;
+
+        total += weight;
+
+        if (firstTags.has(tag) && secondTags.has(tag)) {
+          shared += weight;
+        }
+      }
+
+      return shared / total;
+    }
+
+    function chooseRelated(pool, scoreFunction, history, category) {
+      if (!pool.length) {
+        throw new Error("No matching images are available.");
+      }
+
+      const fresh = pool.filter(item =>
+        !history.includes(item.id)
+      );
+
+      const candidates = fresh.length ? fresh : pool;
+
+      let ranked = candidates
+        .map(item => ({
+          item,
+          score: scoreFunction(item)
+        }))
+        .filter(result =>
+          Number.isFinite(result.score) && result.score > 0
+        )
+        .sort((a, b) => b.score - a.score);
+
+      if (!ranked.length) {
+        const sameCategory = candidates.filter(
+          item => item.category === category
+        );
+
+        const fallback = sameCategory.length
+          ? sameCategory
+          : candidates;
+
+        return fallback[
+          Math.floor(Math.random() * fallback.length)
+        ];
+      }
+
+      const [bestMatch] = ranked;
+
+      ranked = ranked
+        .filter(result =>
+          result.score >= bestMatch.score * SETTINGS.scoreCutoff
+        )
+        .slice(0, SETTINGS.shortlistSize);
+
+      const weights = ranked.map(result => result.score ** 2);
+
+      const total = weights.reduce(
+        (sum, weight) => sum + weight,
+        0
+      );
+
+      let ticket = Math.random() * total;
+
+      for (let index = 0; index < ranked.length; index++) {
+        ticket -= weights[index];
+
+        if (ticket <= 0) {
+          return ranked[index].item;
+        }
+      }
+
+      return ranked[ranked.length - 1].item;
+    }
+
+    // --------------------------------------------------
+    // Stage B: visual candidate matching
+    // --------------------------------------------------
+
+    function visualCandidateScores(
+      entries,
+      recordsById,
+      keywordScore,
+      isEligible = () => true
+    ) {
+      const candidates = [];
+
+      for (const entry of entries || []) {
+        const record = recordsById.get(entry.id);
+
+        if (
+          record &&
+          isEligible(record) &&
+          Number.isFinite(entry.similarity)
+        ) {
+          candidates.push({
+            record,
+            visual: entry.similarity,
+            keyword: keywordScore(record)
+          });
+        }
+      }
+
+      if (!candidates.length) {
+        return {
+          pool: [],
+          scores: new Map()
+        };
+      }
+
+      const visualValues = candidates.map(item => item.visual);
+      const keywordValues = candidates.map(item => item.keyword);
+
+      const visualMin = Math.min(...visualValues);
+      const visualMax = Math.max(...visualValues);
+
+      const keywordMin = Math.min(...keywordValues);
+      const keywordMax = Math.max(...keywordValues);
+
+      function normalize(value, minimum, maximum) {
+        const range = maximum - minimum;
+
+        /*
+         * Equal values provide no ranking information.
+         * Give all candidates a neutral score so a singleton
+         * or tied list remains a valid visual match.
+         */
+        return range < 1e-9
+          ? 0.5
+          : (value - minimum) / range;
+      }
+
+      const scores = new Map();
+
+      for (const candidate of candidates) {
+        const visual = normalize(
+          candidate.visual,
+          visualMin,
+          visualMax
+        );
+
+        const keyword = normalize(
+          candidate.keyword,
+          keywordMin,
+          keywordMax
+        );
+
+        scores.set(
+          candidate.record.id,
+          SETTINGS.visualWeight * visual +
+          SETTINGS.keywordWeight * keyword
+        );
+      }
+
+      return {
+        pool: candidates.map(item => item.record),
+        scores
+      };
+    }
+
+    function pickRemix(session) {
+      const entries =
+        visualMatches?.photoToRemix?.[session.current.id];
+
+      if (entries?.length) {
+        const matched = visualCandidateScores(
+          entries,
+          remixesById,
+          remix => tagSimilarity(session.current, remix)
+        );
+
+        if (matched.pool.length) {
+          return chooseRelated(
+            matched.pool,
+            remix => matched.scores.get(remix.id) || 0,
+            recentRemixes,
+            session.current.category
+          );
+        }
+      }
+
+      return chooseRelated(
+        remixes,
+        remix => tagSimilarity(session.current, remix),
+        recentRemixes,
+        session.current.category
+      );
+    }
+
+    function pickDestination(session) {
+      const oppositeCountry =
+        session.current.country === "JP" ? "FI" : "JP";
+
+      const referenceRemix =
+        session.activeRemix || session.current;
+
+      function keywordContinuity(photo) {
+        return (
+          0.75 * tagSimilarity(referenceRemix, photo) +
+          0.25 * tagSimilarity(session.current, photo)
+        );
+      }
+
+      const entries =
+        visualMatches?.remixToPhoto?.[referenceRemix.id]
+          ?.[oppositeCountry];
+
+      if (entries?.length) {
+        const matched = visualCandidateScores(
+          entries,
+          photosById,
+          keywordContinuity,
+
+          // Cross-border travel is always compulsory.
+          photo => photo.country === oppositeCountry
+        );
+
+        if (matched.pool.length) {
+          return chooseRelated(
+            matched.pool,
+            photo => matched.scores.get(photo.id) || 0,
+            recentPhotos,
+            session.current.category
+          );
+        }
+      }
+
+      return chooseRelated(
+        photos.filter(photo =>
+          photo.country === oppositeCountry
+        ),
+        keywordContinuity,
+        recentPhotos,
+        session.current.category
+      );
+    }
+
+    // --------------------------------------------------
+    // Window lifecycle
+    // --------------------------------------------------
+
+    function closeCard() {
+      if (activeSession) {
+        activeSession.controller.abort();
+      }
+
+      activeSession = null;
+      map.stop();
+
+      resetImageStyles();
+      card.classList.remove("is-traveling");
+      card.hidden = true;
+
+      hideAction();
+
+      if (map.hasLayer(selectedPoint)) {
+        map.removeLayer(selectedPoint);
+      }
+    }
+
+    function handleError(error, session) {
+      if (error.name === "AbortError") return;
+
+      console.error("Aging Norths:", error);
+
+      if (activeSession !== session) return;
 
       session.traveling = false;
+      session.phase = "error";
+
+      imageInfo.textContent =
+        "This scene could not be loaded. Please close it and try another pin.";
+
+      hideAction();
       positionCard();
     }
-  }
-}
 
+    async function openPhoto(photo) {
+      closeCard();
 
-actionButton.addEventListener("click", async () => {
-  const session = activeSession;
+      const session = {
+        controller: new AbortController(),
+        current: photo,
+        activeRemix: null,
+        phase: "loading",
+        traveling: false,
+        front: 0,
+        cameraReady: null
+      };
 
-  if (!session || actionButton.disabled) return;
+      activeSession = session;
 
-  // Prevent repeated clicks while an action is running.
-  actionButton.disabled = true;
+      card.hidden = false;
+      imageInfo.textContent = "Loading…";
+      hideAction();
 
-  try {
-    if (session.phase === "source") {
-      await presentRemix(session, pickRemix(session));
+      selectedPoint
+        .setLatLng([photo.lat, photo.lng])
+        .addTo(map);
 
-    } else if (session.phase === "remix") {
-      await travelToInspiration(session);
+      positionCard();
 
-    } else if (
-      session.phase === "destination" &&
-      ALLOW_REPEAT_REMIX
-    ) {
-      await presentRemix(session, pickRemix(session));
+      try {
+        const zoom = Math.max(map.getZoom(), 15);
+
+        /*
+         * Recenter independently: the photograph does not
+         * wait for the camera animation before appearing.
+         */
+        session.cameraReady = flyToView(
+          centerForCard(photo, zoom),
+          zoom,
+          0.8,
+          session.controller.signal
+        ).catch(error => {
+          if (error.name !== "AbortError") {
+            console.warn("Camera movement:", error);
+          }
+        });
+
+        const url = await loadImage(
+          photo.image,
+          session.controller.signal
+        );
+
+        checkSession(session);
+
+        showFirstImage(session, url, photoLabel(photo));
+        remember(recentPhotos, photo.id);
+
+        positionCard();
+
+        session.phase = "source";
+        showAction("Put into remix");
+
+      } catch (error) {
+        handleError(error, session);
+      }
     }
 
-  } catch (error) {
-    handleError(error, session);
-  }
-});
+    async function presentRemix(session, item) {
+      hideAction();
+      session.phase = "loading";
 
-closeButton.addEventListener("click", closeCard);
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    closeCard();
-  }
-});
-
-// Let manual interaction interrupt the opening animation.
-map.on("dragstart", cancelIntroduction);
-
-map.getContainer().addEventListener(
-  "wheel",
-  cancelIntroduction,
-  { passive: true }
-);
-
-// --------------------------------------------------
-// Catalogue loading and pins
-// --------------------------------------------------
-
-async function readJSON(path) {
-  const response = await fetch(path);
-
-  if (!response.ok) {
-    throw new Error(
-      `Could not load ${path}: HTTP ${response.status}`
-    );
-  }
-
-  return response.json();
-}
-
-async function initialize() {
-  try {
-    [photos,  remixes] = await Promise.all([
-    readJSON("images/norths/data/photos-tagged.json"),
-    readJSON("images/norths/data/remixes-tagged.json")
-  ]);
-
-
-    if (!Array.isArray(photos) || !Array.isArray(remixes)) {
-  throw new Error("Both catalogues must contain JSON arrays.");
-}
-
-buildTagWeights();
-
-    photos.forEach(photo => {
-      if (
-        !Number.isFinite(photo.lat) ||
-        !Number.isFinite(photo.lng) ||
-        !["FI", "JP"].includes(photo.country)
-      ) {
-        throw new Error(`Invalid metadata for ${photo.id}`);
-      }
-
-      const marker = L.marker(
-        [photo.lat, photo.lng],
-        {
-          icon: L.divIcon({
-            className: "photo-pin",
-            html: "",
-            iconSize: [24,  24],
-            iconAnchor: [12,  12]
-          }),
-
-          title: photoLabel(photo),
-          keyboard: true
-        }
+      // Keep the current photograph visible while loading.
+      const url = await loadImage(
+        item.image,
+        session.controller.signal
       );
 
-      marker.on("click", () => openPhoto(photo));
-      markerGroup.addLayer(marker);
+      checkSession(session);
+
+      await crossfade(
+        session,
+        url,
+        "Generated using Remix LoRAs on Flux.1-dev"
+      );
+
+      session.activeRemix = item;
+      remember(recentRemixes, item.id);
+
+      await pause(
+        SETTINGS.remixButtonDelayMs,
+        session.controller.signal
+      );
+
+      checkSession(session);
+      session.phase = "remix";
+
+      const opposite = session.current.country === "JP"
+        ? "Possible Finnish"
+        : "Possible Japanese";
+
+      showAction(`${opposite} Ingredients?`);
+    }
+
+    async function travelToInspiration(session) {
+      hideAction();
+      session.phase = "loading";
+
+      const destination = pickDestination(session);
+
+      // Preload without replacing the visible AI image.
+      const url = await loadImage(
+        destination.image,
+        session.controller.signal
+      );
+
+      checkSession(session);
+
+      /*
+       * Prevent an unusually fast click from overlapping
+       * international travel with the initial recentering.
+       */
+      if (session.cameraReady) {
+        await session.cameraReady;
+        checkSession(session);
+      }
+
+      session.traveling = true;
+      session.phase = "traveling";
+      positionCard();
+
+      const outgoingImage = imageLayers[session.front];
+      const travelFadeMs = reducedMotion
+        ? 0
+        : SETTINGS.travelFadeMs;
+
+      outgoingImage.style.transitionDuration =
+        `${travelFadeMs}ms`;
+
+      outgoingImage.style.transitionTimingFunction = "linear";
+
+      // Apply the new transition before fading.
+      void outgoingImage.offsetWidth;
+      outgoingImage.style.opacity = "0";
+
+      try {
+        await Promise.all([
+          flyBetweenCountries(session, destination),
+          pause(travelFadeMs, session.controller.signal)
+        ]);
+
+        checkSession(session);
+
+        outgoingImage.style.removeProperty("transition-duration");
+        outgoingImage.style.removeProperty(
+          "transition-timing-function"
+        );
+
+        session.current = destination;
+        session.traveling = false;
+
+        selectedPoint.setLatLng([
+          destination.lat,
+          destination.lng
+        ]);
+
+        positionCard();
+
+        // Reveal the destination only after the camera arrives.
+        await crossfade(
+          session,
+          url,
+          photoLabel(destination)
+        );
+
+        remember(recentPhotos, destination.id);
+
+        session.phase = "destination";
+
+        if (SETTINGS.allowRepeatRemix) {
+          showAction("Another Remix?");
+        } else {
+          hideAction();
+        }
+
+      } finally {
+        if (activeSession === session) {
+          outgoingImage.style.removeProperty(
+            "transition-duration"
+          );
+
+          outgoingImage.style.removeProperty(
+            "transition-timing-function"
+          );
+
+          session.traveling = false;
+          positionCard();
+        }
+      }
+    }
+
+    actionButton.addEventListener("click", async () => {
+      const session = activeSession;
+
+      if (!session || actionButton.disabled) return;
+
+      actionButton.disabled = true;
+
+      try {
+        if (session.phase === "source") {
+          await presentRemix(session, pickRemix(session));
+
+        } else if (session.phase === "remix") {
+          await travelToInspiration(session);
+
+        } else if (
+          session.phase === "destination" &&
+          SETTINGS.allowRepeatRemix
+        ) {
+          await presentRemix(session, pickRemix(session));
+        }
+
+      } catch (error) {
+        handleError(error, session);
+      }
     });
 
-    // Keep the opening Eurasian overview.
-    // Let visitors choose where to begin.
-    pageMessage.hidden = true;
+    closeButton.addEventListener("click", closeCard);
 
-  } catch (error) {
-    console.error(error);
-
-    pageMessage.hidden = false;
-    pageMessage.textContent =
-      "The exhibition could not load. Check the JSON files and paths.";
-  }
-}
-
-initialize();
-
-// ----------------------------------------
-// Map introduction: hover, click, and touch
-// ----------------------------------------
-
-(() => {
-  const introduction = document.getElementById(
-    "map-introduction"
-  );
-
-  const toggle = document.getElementById(
-    "map-introduction-toggle"
-  );
-
-  const panel = document.getElementById(
-    "map-introduction-panel"
-  );
-
-  if (!introduction || !toggle || !panel) return;
-
-  let hovering = false;
-  let pinnedOpen = false;
-
-  function updateIntroduction() {
-    const open = hovering || pinnedOpen;
-
-    panel.hidden = !open;
-
-    toggle.setAttribute(
-      "aria-expanded",
-      String(open)
-    );
-  }
-
-  // Desktop: open while hovering over the title or panel.
-  introduction.addEventListener("pointerenter", event => {
-    if (event.pointerType !== "mouse") return;
-
-    hovering = true;
-    updateIntroduction();
-  });
-
-  introduction.addEventListener("pointerleave", event => {
-    if (event.pointerType !== "mouse") return;
-
-    hovering = false;
-    updateIntroduction();
-  });
-
-  /*
-   * Click or tap to keep the introduction open.
-   * Native button behavior also supports Enter and Space.
-   */
-  toggle.addEventListener("click", () => {
-    pinnedOpen = !pinnedOpen;
-    updateIntroduction();
-  });
-
-  // Clicking outside closes it.
-  document.addEventListener("click", event => {
-    if (introduction.contains(event.target)) return;
-
-    hovering = false;
-    pinnedOpen = false;
-
-    updateIntroduction();
-  });
-
-  // Escape closes it.
-  document.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return;
-
-    hovering = false;
-    pinnedOpen = false;
-
-    updateIntroduction();
-  });
-
-  // Close when keyboard focus leaves, unless still hovered.
-  introduction.addEventListener("focusout", () => {
-    setTimeout(() => {
-      if (
-        !introduction.contains(document.activeElement) &&
-        !hovering
-      ) {
-        pinnedOpen = false;
-        updateIntroduction();
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeCard();
       }
-    }, 0);
-  });
+    });
 
-  // Prevent interaction with the introduction from moving the map.
-  if (window.L) {
-    L.DomEvent.disableClickPropagation(introduction);
-    L.DomEvent.disableScrollPropagation(introduction);
+    // --------------------------------------------------
+    // Map introduction
+    // --------------------------------------------------
+
+    function initializeIntroduction() {
+      const introduction = document.getElementById(
+        "map-introduction"
+      );
+
+      const toggle = document.getElementById(
+        "map-introduction-toggle"
+      );
+
+      const panel = document.getElementById(
+        "map-introduction-panel"
+      );
+
+      if (!introduction || !toggle || !panel) return;
+
+      let hovering = false;
+      let pinnedOpen = false;
+
+      function update() {
+        const open = hovering || pinnedOpen;
+
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+
+      introduction.addEventListener("pointerenter", event => {
+        if (event.pointerType !== "mouse") return;
+
+        hovering = true;
+        update();
+      });
+
+      introduction.addEventListener("pointerleave", event => {
+        if (event.pointerType !== "mouse") return;
+
+        hovering = false;
+        update();
+      });
+
+      toggle.addEventListener("click", () => {
+        pinnedOpen = !pinnedOpen;
+        update();
+      });
+
+      document.addEventListener("click", event => {
+        if (introduction.contains(event.target)) return;
+
+        hovering = false;
+        pinnedOpen = false;
+        update();
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key !== "Escape") return;
+
+        hovering = false;
+        pinnedOpen = false;
+        update();
+      });
+
+      introduction.addEventListener("focusout", () => {
+        setTimeout(() => {
+          if (
+            !introduction.contains(document.activeElement) &&
+            !hovering
+          ) {
+            pinnedOpen = false;
+            update();
+          }
+        }, 0);
+      });
+
+      L.DomEvent.disableClickPropagation(introduction);
+      L.DomEvent.disableScrollPropagation(introduction);
+
+      update();
+    }
+
+    // --------------------------------------------------
+    // Catalogue validation and startup
+    // --------------------------------------------------
+
+    function validateCatalogue(records, isPhoto) {
+      if (!Array.isArray(records) || !records.length) {
+        throw new Error("An image catalogue is empty or invalid.");
+      }
+
+      const ids = new Set();
+
+      for (const record of records) {
+        if (
+          typeof record.id !== "string" ||
+          typeof record.image !== "string" ||
+          !record.image
+        ) {
+          throw new Error("An image entry has invalid metadata.");
+        }
+
+        if (ids.has(record.id)) {
+          throw new Error(`Duplicate image ID: ${record.id}`);
+        }
+
+        ids.add(record.id);
+
+        if (
+          record.tags !== undefined &&
+          !Array.isArray(record.tags)
+        ) {
+          throw new Error(`Invalid tags for ${record.id}`);
+        }
+
+        if (
+          isPhoto &&
+          (
+            !Number.isFinite(record.lat) ||
+            !Number.isFinite(record.lng) ||
+            Math.abs(record.lat) > 90 ||
+            Math.abs(record.lng) > 180 ||
+            !["FI", "JP"].includes(record.country)
+          )
+        ) {
+          throw new Error(`Invalid coordinates or country: ${record.id}`);
+        }
+      }
+    }
+
+    async function initialize() {
+      try {
+        [photos,  remixes] = await Promise.all([
+          readJSON(SETTINGS.photoCatalogue),
+          readJSON(SETTINGS.remixCatalogue)
+        ]);
+
+        validateCatalogue(photos, true);
+        validateCatalogue(remixes, false);
+
+        buildTagWeights();
+
+        photosById = new Map(
+          photos.map(photo => [photo.id, photo])
+        );
+
+        remixesById = new Map(
+          remixes.map(remix => [remix.id, remix])
+        );
+
+        if (SETTINGS.useVisualMatching) {
+          try {
+            visualMatches = await readJSON(SETTINGS.visualMatches);
+
+            if (
+              !visualMatches?.photoToRemix ||
+              !visualMatches?.remixToPhoto
+            ) {
+              throw new Error("Invalid visual matching file.");
+            }
+
+          } catch (error) {
+            visualMatches = null;
+
+            console.warn(
+              "Visual matching unavailable; using keyword matching.",
+              error
+            );
+          }
+        }
+
+        const pinIcon = L.divIcon({
+          className: "photo-pin",
+          html: "",
+          iconSize: [24,  24],
+          iconAnchor: [12, 12]
+        });
+
+        const markers = photos.map(photo => {
+          const marker = L.marker(
+            [photo.lat, photo.lng],
+            {
+              icon: pinIcon,
+              title: photoLabel(photo),
+              keyboard: true
+            }
+          );
+
+          marker.on("click", () => openPhoto(photo));
+
+          return marker;
+        });
+
+        markerGroup.addLayers(markers);
+
+        if (pageMessage) {
+          pageMessage.hidden = true;
+        }
+
+      } catch (error) {
+        console.error("Aging Norths startup:", error);
+
+        if (pageMessage) {
+          pageMessage.hidden = false;
+          pageMessage.textContent =
+            "The exhibition could not load. Check the JSON files and paths.";
+        }
+      }
+    }
+
+    initializeIntroduction();
+    initialize();
   }
 
-  updateIntroduction();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
 })();

@@ -1,463 +1,529 @@
 "use strict";
 
 (() => {
-  // ----------------------------------------
-  // Adjustable settings
-  // ----------------------------------------
+  function start() {
+    // ----------------------------------------
+    // Settings
+    // ----------------------------------------
 
-  const SETTINGS = {
-  photoCatalogue: "images/norths/data/landing-photos.json",
-  remixCatalogue: "images/norths/data/landing-remixes.json",
+    const SETTINGS = {
+      photoCatalogue: "images/norths/data/landing-photos.json",
+      remixCatalogue: "images/norths/data/landing-remixes.json",
 
-  stripItems: 16,
+      stripItems: 16,
+      finlandSpeed: 30,
+      japanSpeed: 35,
 
-  finlandSpeed: 30,
-  japanSpeed: 35,
+      slideshowHoldMs: 4000,
+      slideshowFadeMs: 1200,
 
-  slideshowHoldMs: 4000,
-  slideshowFadeMs: 1200
-};
+      imageTimeoutMs: 15000,
+      stripConcurrency: 4
+    };
 
+    const section = document.getElementById("norths-visual");
 
-  const section = document.getElementById("norths-visual");
+    if (!section) return;
 
-  if (!section) return;
+    const finlandTrack = document.getElementById(
+      "norths-finland-track"
+    );
 
-  const finlandTrack = document.getElementById(
-    "norths-finland-track"
-  );
+    const japanTrack = document.getElementById(
+      "norths-japan-track"
+    );
 
-  const japanTrack = document.getElementById(
-    "norths-japan-track"
-  );
+    const slides = [
+      document.getElementById("norths-slide-a"),
+      document.getElementById("norths-slide-b")
+    ];
 
-  const slideshow = document.getElementById(
-    "norths-slideshow"
-  );
-
-  const slides = [
-    document.getElementById("norths-slide-a"),
-    document.getElementById("norths-slide-b")
-  ];
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  const fadeMs = reducedMotion
-    ? 0
-    : SETTINGS.slideshowFadeMs;
-
-  section.style.setProperty(
-    "--norths-slide-fade",
-    `${fadeMs}ms`
-  );
-
-  const beltRecords = [];
-
-  // ----------------------------------------
-  // Utilities
-  // ----------------------------------------
-
-  function wait(ms) {
-    return new Promise(resolve => {
-      setTimeout(resolve, ms);
-    });
-  }
-
-  function shuffle(items) {
-    const result = [...items];
-
-    for (let i = result.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-
-      [result[i], result[j]] = [
-        result[j],
-        result[i]
-      ];
+    if (
+      !finlandTrack ||
+      !japanTrack ||
+      slides.some(image => !image)
+    ) {
+      console.error("Norths landing: required elements are missing.");
+      return;
     }
 
-    return result;
-  }
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-  async function readJSON(path) {
-    const response = await fetch(path);
+    const fadeMs = reducedMotion
+      ? 0
+      : SETTINGS.slideshowFadeMs;
 
-    if (!response.ok) {
-      throw new Error(
-        `Could not load ${path}: HTTP ${response.status}`
-      );
+    section.style.setProperty(
+      "--norths-slide-fade",
+      `${fadeMs}ms`
+    );
+
+    const belts = [];
+
+    // ----------------------------------------
+    // Utilities
+    // ----------------------------------------
+
+    function wait(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
     }
 
-    const data = await response.json();
+    function shuffle(items) {
+      const result = [...items];
 
-    if (!Array.isArray(data)) {
-      throw new Error(`${path} must contain a JSON array.`);
+      for (let index = result.length - 1; index > 0; index--) {
+        const other = Math.floor(Math.random() * (index + 1));
+
+        [result[index], result[other]] = [
+          result[other],
+          result[index]
+        ];
+      }
+
+      return result;
     }
 
-    return data;
-  }
+    async function readJSON(path) {
+      const response = await fetch(path);
 
-  function loadImage(url) {
-    return new Promise((resolve, reject) => {
-      const image = new Image();
+      if (!response.ok) {
+        throw new Error(
+          `Could not load ${path}: HTTP ${response.status}`
+        );
+      }
 
-      image.onload = async () => {
-        /*
-         * Decode before revealing where supported.
-         * A decode error does not necessarily mean
-         * the image is unusable.
-         */
-        try {
-          await image.decode();
-        } catch {
-          // The loaded image can still be displayed.
+      const data = await response.json();
+
+      if (!Array.isArray(data)) {
+        throw new Error(`${path} must contain a JSON array.`);
+      }
+
+      return data;
+    }
+
+    function loadImage(url, priority = "auto") {
+      return new Promise((resolve, reject) => {
+        const image = new Image();
+
+        image.decoding = "async";
+        image.fetchPriority = priority;
+
+        let finished = false;
+        let timer;
+
+        function finish(error) {
+          if (finished) return;
+          finished = true;
+
+          clearTimeout(timer);
+          image.onload = null;
+          image.onerror = null;
+
+          if (error) {
+            image.removeAttribute("src");
+            reject(error);
+          } else {
+            resolve(url);
+          }
         }
 
-        resolve(url);
-      };
+        image.onload = async () => {
+          try {
+            await image.decode();
+          } catch {
+            // Keep a successfully loaded image usable.
+          }
 
-      image.onerror = () => {
-        reject(new Error(`Could not load image: ${url}`));
-      };
+          finish();
+        };
 
+        image.onerror = () => {
+          finish(new Error(`Could not load image: ${url}`));
+        };
+
+        timer = setTimeout(() => {
+          finish(new Error(`Image loading timed out: ${url}`));
+        }, SETTINGS.imageTimeoutMs);
+
+        image.src = url;
+      });
+    }
+
+    function waitUntilVisible() {
+      if (!document.hidden) {
+        return Promise.resolve();
+      }
+
+      return new Promise(resolve => {
+        function onVisibilityChange() {
+          if (!document.hidden) {
+            document.removeEventListener(
+              "visibilitychange",
+              onVisibilityChange
+            );
+
+            resolve();
+          }
+        }
+
+        document.addEventListener(
+          "visibilitychange",
+          onVisibilityChange
+        );
+      });
+    }
+
+    // ----------------------------------------
+    // Photo strips
+    // ----------------------------------------
+
+    function requiredStripItems(track) {
+      const belt = track.parentElement;
+      const tileSize = belt.clientHeight;
+
+      const gap = parseFloat(
+        getComputedStyle(section)
+          .getPropertyValue("--norths-strip-gap")
+      ) || 0;
+
+      const minimum = Math.ceil(
+        belt.clientWidth / Math.max(1, tileSize + gap)
+      ) + 2;
+
+      return Math.max(SETTINGS.stripItems, minimum);
+    }
+
+    function createStripImage(url) {
+      const image = document.createElement("img");
+
+      image.className = "norths-strip-image";
+      image.alt = "";
+      image.decoding = "async";
+      image.fetchPriority = "low";
+      image.draggable = false;
       image.src = url;
-    });
-  }
 
-  function waitUntilVisible() {
-    if (!document.hidden) {
-      return Promise.resolve();
+      return image;
     }
 
-    return new Promise(resolve => {
-      function onVisibilityChange() {
-        if (!document.hidden) {
-          document.removeEventListener(
-            "visibilitychange",
-            onVisibilityChange
-          );
+    function updateBeltSpeed(belt) {
+      const width = belt.firstGroup.getBoundingClientRect().width;
 
-          resolve();
-        }
+      if (width > 0) {
+        belt.track.style.setProperty(
+          "--norths-belt-duration",
+          `${width / belt.speed}s`
+        );
       }
-
-      document.addEventListener(
-        "visibilitychange",
-        onVisibilityChange
-      );
-    });
-  }
-
-  // ----------------------------------------
-  // Photo strips
-  // ----------------------------------------
-
-  function createStripImage(photo) {
-    const image = document.createElement("img");
-
-    image.className = "norths-strip-image";
-
-    /*
-     * Use thumbnails if your catalogue has them.
-     * Otherwise use the regular display images.
-     */
-    image.src = photo.thumbnail || photo.image;
-
-    image.alt = "";
-    image.decoding = "async";
-    image.fetchPriority = "low";
-    image.draggable = false;
-
-    return image;
-  }
-
-  function waitForStripImage(image) {
-  return new Promise(resolve => {
-    if (image.complete) {
-      resolve();
-      return;
     }
 
-    let timer;
+    function renderBelt(belt) {
+      const count = requiredStripItems(belt.track);
 
-    function finish() {
-      clearTimeout(timer);
-      image.removeEventListener("load", finish);
-      image.removeEventListener("error", finish);
-      resolve();
-    }
+      const firstGroup = document.createElement("div");
+      firstGroup.className = "norths-track-group";
 
-    image.addEventListener("load", finish);
-    image.addEventListener("error", finish);
-
-    // Do not block the animation indefinitely.
-    timer = setTimeout(finish, 6000);
-  });
-}
-
-
-  function buildBelt(track, photographs, speed) {
-    if (!photographs.length) {
-      console.warn("No photographs available for:", track.id);
-      return;
-    }
-
-    const belt = track.parentElement;
-
-    const tileSize = belt.clientHeight;
-
-    const gap = parseFloat(
-      getComputedStyle(section)
-        .getPropertyValue("--norths-strip-gap")
-    ) || 0;
-
-    /*
-     * Ensure the sequence is wider than the viewport,
-     * including on large screens.
-     */
-    const minimumItems = Math.ceil(
-      belt.clientWidth / (tileSize + gap)
-    ) + 2;
-
-    const requestedItems = Math.max(
-      SETTINGS.stripItems,
-      minimumItems
-    );
-
-    const shuffled = shuffle(photographs);
-
-    const selected = Array.from(
-      { length: requestedItems },
-      (_, index) => shuffled[index % shuffled.length]
-    );
-
-    const firstGroup = document.createElement("div");
-    firstGroup.className = "norths-track-group";
-
-    selected.forEach(photo => {
-      firstGroup.appendChild(createStripImage(photo));
-    });
-
-    // Identical second group creates a seamless loop.
-    const secondGroup = firstGroup.cloneNode(true);
-
-    track.replaceChildren(firstGroup, secondGroup);
-    track.classList.remove("is-ready");
-
-const images = Array.from(
-  firstGroup.querySelectorAll("img")
-);
-
-Promise.all(
-  images.map(waitForStripImage)
-).then(() => {
-  track.classList.add("is-ready");
-});
-
-
-    beltRecords.push({
-      track,
-      firstGroup,
-      speed
-    });
-  }
-
-  function updateBeltSpeeds() {
-    beltRecords.forEach(record => {
-      const width = record.firstGroup
-        .getBoundingClientRect().width;
-
-      const durationSeconds = width / record.speed;
-
-      record.track.style.setProperty(
-        "--norths-belt-duration",
-        `${durationSeconds}s`
-      );
-    });
-  }
-
-  // ----------------------------------------
-  // AI slideshow
-  // ----------------------------------------
-
-  async function startSlideshow(images) {
-    if (!images.length) {
-      console.warn("No AI images available.");
-      return;
-    }
-
-    let queue = shuffle(images);
-    let cursor = 0;
-    let front = 0;
-
-    async function nextLoadedImage() {
       /*
-       * Skip broken paths, rather than replacing the
-       * current image with an empty window.
+       * Repeat loaded thumbnails when necessary to ensure
+       * the sequence remains wider than the viewport.
        */
-      const attempts = Math.min(images.length, 8);
-
-      for (let attempt = 0; attempt < attempts; attempt++) {
-        if (cursor >= queue.length) {
-          queue = shuffle(images);
-          cursor = 0;
-        }
-
-        const item = queue[cursor++];
-
-        try {
-          const url = await loadImage(item.image);
-          return { item, url };
-        } catch (error) {
-          console.warn(error.message);
-        }
+      for (let index = 0; index < count; index++) {
+        const url = belt.urls[index % belt.urls.length];
+        firstGroup.appendChild(createStripImage(url));
       }
 
-      throw new Error(
-        "Could not load the next AI slideshow image. " +
-        "Check the image paths in remixes.json."
-      );
+      const secondGroup = firstGroup.cloneNode(true);
+
+      belt.track.replaceChildren(firstGroup, secondGroup);
+
+      belt.firstGroup = firstGroup;
+      belt.renderedCount = count;
+
+      updateBeltSpeed(belt);
+      belt.track.classList.add("is-ready");
     }
 
-    // First image.
-    const first = await nextLoadedImage();
+    async function buildBelt(track, photographs, speed) {
+      if (!photographs.length) {
+        console.warn("No photographs available for:", track.id);
+        return;
+      }
 
-    slides[front].src = first.url;
-    slides[front].style.opacity = "1";
+      track.classList.remove("is-ready");
 
-    /*
-     * Reduced-motion visitors receive a static
-     * randomly selected AI image.
-     */
-    if (reducedMotion) return;
-
-    while (section.isConnected) {
-      /*
-       * Preload the next image while the current
-       * image is visible.
-       *
-       * Convert the promise to a result object so
-       * a loading failure is handled explicitly.
-       */
-      const pending = nextLoadedImage().then(
-        value => ({ value }),
-        error => ({ error })
+      const count = Math.min(
+        photographs.length,
+        requiredStripItems(track)
       );
 
-      await wait(SETTINGS.slideshowHoldMs);
-      await waitUntilVisible();
+      const selected = shuffle(photographs).slice(0, count);
+      const loaded = new Array(selected.length);
 
-      const result = await pending;
+      let cursor = 0;
 
-      if (result.error) {
-        console.warn(result.error.message);
-        continue;
+      async function worker() {
+        while (cursor < selected.length && section.isConnected) {
+          const index = cursor++;
+          const photo = selected[index];
+          const url = photo.thumbnail || photo.image;
+
+          try {
+            loaded[index] = await loadImage(url, "low");
+          } catch (error) {
+            console.warn(error.message);
+          }
+        }
       }
+
+      const workerCount = Math.min(
+        SETTINGS.stripConcurrency,
+        selected.length
+      );
+
+      await Promise.all(
+        Array.from({ length: workerCount }, () => worker())
+      );
 
       if (!section.isConnected) return;
 
-      const next = 1 - front;
+      const urls = loaded.filter(Boolean);
 
-      slides[next].src = result.value.url;
+      if (!urls.length) {
+        console.warn("No strip images could load for:", track.id);
+        return;
+      }
 
-      // Let the browser apply the incoming image.
-      await wait(30);
+      const belt = {
+        track,
+        speed,
+        urls,
+        firstGroup: null,
+        renderedCount: 0
+      };
 
-      slides[next].style.opacity = "1";
-      slides[front].style.opacity = "0";
-
-      await wait(fadeMs);
-
-      front = next;
+      belts.push(belt);
+      renderBelt(belt);
     }
+
+    function updateBeltSizes() {
+      for (const belt of belts) {
+        const needed = requiredStripItems(belt.track);
+
+        if (needed !== belt.renderedCount) {
+          renderBelt(belt);
+        } else {
+          updateBeltSpeed(belt);
+        }
+      }
+    }
+
+    // ----------------------------------------
+    // AI slideshow
+    // ----------------------------------------
+
+    async function startSlideshow(images) {
+      if (!images.length) {
+        console.warn("No AI images available.");
+        return;
+      }
+
+      let queue = shuffle(images);
+      let cursor = 0;
+      let front = 0;
+      let previousId = null;
+
+      // Avoid retrying known failed files throughout the same visit.
+      const failedIds = new Set();
+
+      async function nextLoadedImage() {
+        const available = images.filter(image =>
+          !failedIds.has(image.id)
+        );
+
+        if (!available.length) {
+          throw new Error("No usable slideshow images remain.");
+        }
+
+        const attempts = Math.min(available.length, 8);
+
+        let attempted = 0;
+        let checked = 0;
+
+        while (
+          attempted < attempts &&
+          checked < images.length * 2
+        ) {
+          if (cursor >= queue.length) {
+            queue = shuffle(images);
+            cursor = 0;
+          }
+
+          const item = queue[cursor++];
+          checked++;
+
+          if (failedIds.has(item.id)) continue;
+
+          // Avoid immediately repeating the same image.
+          if (
+            item.id === previousId &&
+            available.length > 1
+          ) {
+            continue;
+          }
+
+          attempted++;
+
+          try {
+            const url = await loadImage(item.image);
+            return { item, url };
+
+          } catch (error) {
+            failedIds.add(item.id);
+            console.warn(error.message);
+          }
+        }
+
+        throw new Error(
+          "Could not load the next slideshow image. Check its paths."
+        );
+      }
+
+      /*
+       * If HTML already supplies an opening image,
+       * it stays visible while this first random image loads.
+       */
+      const first = await nextLoadedImage();
+
+      slides[front].src = first.url;
+      slides[front].style.opacity = "1";
+      slides[1 - front].style.opacity = "0";
+
+      previousId = first.item.id;
+
+      // Respect reduced-motion preferences with a static random image.
+      if (reducedMotion) return;
+
+      while (section.isConnected) {
+        await waitUntilVisible();
+
+        // Preload during the current image's display period.
+        const pending = nextLoadedImage().then(
+          value => ({ value }),
+          error => ({ error })
+        );
+
+        await wait(SETTINGS.slideshowHoldMs);
+        await waitUntilVisible();
+
+        const result = await pending;
+
+        if (!section.isConnected) return;
+
+        if (result.error) {
+          console.warn(result.error.message);
+
+          const usable = images.some(image =>
+            !failedIds.has(image.id)
+          );
+
+          if (!usable) return;
+
+          continue;
+        }
+
+        const next = 1 - front;
+
+        slides[next].src = result.value.url;
+
+        await wait(30);
+
+        slides[next].style.opacity = "1";
+        slides[front].style.opacity = "0";
+
+        await wait(fadeMs);
+
+        front = next;
+        previousId = result.value.item.id;
+      }
+    }
+
+    // ----------------------------------------
+    // Visibility and responsive sizing
+    // ----------------------------------------
+
+    function updateVisibility() {
+      section.classList.toggle(
+        "is-paused",
+        document.hidden
+      );
+    }
+
+    document.addEventListener(
+      "visibilitychange",
+      updateVisibility
+    );
+
+    let resizeTimer;
+
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+
+      resizeTimer = setTimeout(
+        updateBeltSizes,
+        100
+      );
+    });
+
+    // ----------------------------------------
+    // Independent startup tasks
+    // ----------------------------------------
+
+    updateVisibility();
+
+    readJSON(SETTINGS.photoCatalogue)
+      .then(async photos => {
+        const usable = photos.filter(photo =>
+          typeof photo.image === "string" &&
+          photo.image
+        );
+
+        await Promise.all([
+          buildBelt(
+            finlandTrack,
+            usable.filter(photo => photo.country === "FI"),
+            SETTINGS.finlandSpeed
+          ),
+
+          buildBelt(
+            japanTrack,
+            usable.filter(photo => photo.country === "JP"),
+            SETTINGS.japanSpeed
+          )
+        ]);
+      })
+      .catch(error => {
+        console.error("Photo strips:", error);
+      });
+
+    readJSON(SETTINGS.remixCatalogue)
+      .then(remixes => {
+        const usable = remixes.filter(image =>
+          typeof image.image === "string" &&
+          image.image
+        );
+
+        return startSlideshow(usable);
+      })
+      .catch(error => {
+        console.error("AI slideshow:", error);
+      });
   }
 
-  // ----------------------------------------
-  // Visibility and resizing
-  // ----------------------------------------
-
-  function updateVisibility() {
-    section.classList.toggle(
-      "is-paused",
-      document.hidden
-    );
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
   }
-
-  document.addEventListener(
-    "visibilitychange",
-    updateVisibility
-  );
-
-  window.addEventListener(
-    "resize",
-    updateBeltSpeeds
-  );
-
-  // ----------------------------------------
-  // Initialize
-  // ----------------------------------------
-
-  async function initialize() {
-  updateVisibility();
-
-  // Start the slideshow independently.
-  const slideshowTask = readJSON(
-    SETTINGS.remixCatalogue
-  ).then(remixes => {
-    const aiImages = remixes.filter(image =>
-      typeof image.image === "string"
-    );
-
-    return startSlideshow(aiImages);
-
-  }).catch(error => {
-    console.error("AI slideshow:", error);
-  });
-
-  // Load the photo strips separately.
-  const stripsTask = readJSON(
-    SETTINGS.photoCatalogue
-  ).then(photos => {
-    const finnishPhotos = photos.filter(photo =>
-      photo.country === "FI" &&
-      typeof photo.image === "string"
-    );
-
-    const japanesePhotos = photos.filter(photo =>
-      photo.country === "JP" &&
-      typeof photo.image === "string"
-    );
-
-    buildBelt(
-      finlandTrack,
-      finnishPhotos,
-      SETTINGS.finlandSpeed
-    );
-
-    buildBelt(
-      japanTrack,
-      japanesePhotos,
-      SETTINGS.japanSpeed
-    );
-
-    updateBeltSpeeds();
-
-  }).catch(error => {
-    console.error("Photo strips:", error);
-  });
-
-  await Promise.allSettled([
-    slideshowTask,
-    stripsTask
-  ]);
-}
-
-  initialize().catch(error => {
-    /*
-     * No visible text in this testing section.
-     * Errors appear in the browser Console.
-     */
-    console.error("Norths landing section:", error);
-  });
 })();
