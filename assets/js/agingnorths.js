@@ -126,6 +126,50 @@
       position: "bottomright"
     }).addTo(map);
 
+    // ----------------------------------------
+// Contact and copyright control
+// ----------------------------------------
+
+const CONTACT_EMAIL = "haoyuwang.art@gmail.com";
+const CONTACT_NAME = "Haoyu Wang";
+
+const contactControl = L.control({
+  position: "bottomleft"
+});
+
+contactControl.onAdd = function () {
+  const container = L.DomUtil.create(
+    "div",
+    "norths-contact"
+  );
+
+  const emailLink = document.createElement("a");
+
+  emailLink.href = `mailto:${CONTACT_EMAIL}`;
+  emailLink.textContent = CONTACT_EMAIL;
+  emailLink.setAttribute(
+    "aria-label",
+    `Contact ${CONTACT_NAME} by email`
+  );
+
+  const copyright = document.createElement("span");
+
+  copyright.textContent =
+    `© ${new Date().getFullYear()} ${CONTACT_NAME}. ` +
+    "All rights reserved.";
+
+  container.append(emailLink, copyright);
+
+  // Keep interaction with the bar from moving the map.
+  L.DomEvent.disableClickPropagation(container);
+  L.DomEvent.disableScrollPropagation(container);
+
+  return container;
+};
+
+contactControl.addTo(map);
+
+
     L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       {

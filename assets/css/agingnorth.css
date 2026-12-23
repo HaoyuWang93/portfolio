@@ -300,6 +300,58 @@ button:focus-visible {
   transform: scale(0.3);
 }
 
+/* Contact bar: stacked with Leaflet's bottom-right controls. */
+.norths-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 9px 12px;
+
+  background: rgba(255, 255, 255, 0.92);
+  color: #444;
+
+  border-radius: 4px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.norths-contact a {
+  color: #222;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.norths-contact a:hover {
+  text-decoration: underline;
+}
+
+.norths-contact a:focus-visible {
+  outline: 2px solid #e53434;
+  outline-offset: 3px;
+}
+
+/* Contact information in the bottom-left corner. */
+.norths-contact {
+  align-items: flex-start;
+  text-align: left;
+}
+
+
+@media (max-width: 600px) {
+  .norths-contact {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+}
+
+
 /* Avoid additional motion for visitors requesting reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .image-card {
@@ -322,7 +374,6 @@ button:focus-visible {
     --window-height: 76vh;
   }
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   .image-stage img,
