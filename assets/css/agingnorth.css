@@ -288,6 +288,29 @@ button:focus-visible {
   display: none;
 }
 
+/* Normal map image window. */
+.image-card {
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform 600ms ease-in-out;
+}
+
+/* Temporary compact window during continental travel. */
+.image-card.is-travel-compact {
+  transform: scale(0.3);
+}
+
+/* Avoid additional motion for visitors requesting reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .image-card {
+    transition: none;
+  }
+
+  .image-card.is-travel-compact {
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .image-stage img {
     transition-duration: 0s;

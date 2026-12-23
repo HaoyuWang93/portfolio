@@ -236,10 +236,10 @@
   {
     "id": "fi_17",
     "country": "FI",
-    "category": "apartment",
+    "category": "vacant",
     "lat": 65.73329669972222,
     "lng": 24.5678914,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/3f4c2eb735db.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/eb8eeb750554.webp",
     "captureDate": "2026.09.29",
     "tags": [
       "bicycle parking",
@@ -326,10 +326,10 @@
   {
     "id": "fi_23",
     "country": "FI",
-    "category": "apartment",
+    "category": "public",
     "lat": 65.73279829972222,
     "lng": 24.5553427,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/7bb7a8356f6d.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/a18b7d96deac.webp",
     "captureDate": "2026.09.29",
     "tags": [
       "car parking",
@@ -1589,10 +1589,10 @@
   {
     "id": "fi_109",
     "country": "FI",
-    "category": "apartment",
+    "category": "street",
     "lat": 65.73376629972222,
     "lng": 24.569274199722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/c467e8d36c20.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/7240ab76926b.webp",
     "captureDate": "2026.09.29",
     "tags": [
       "car parking",
@@ -2230,10 +2230,10 @@
   {
     "id": "fi_151",
     "country": "FI",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 65.0680868,
     "lng": 25.4182549,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/4a825b884de2.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/58d038bc7725.webp",
     "captureDate": "2026.09.30",
     "tags": [
       "garden",
@@ -2348,10 +2348,10 @@
   {
     "id": "fi_159",
     "country": "FI",
-    "category": "apartment",
+    "category": "street",
     "lat": 65.06755049972222,
     "lng": 25.415526099999997,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/637b9a94e6d4.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/street/012a63c2f51e.webp",
     "captureDate": "2026.09.30",
     "tags": [
       "garden",
@@ -2665,10 +2665,10 @@
   {
     "id": "fi_180",
     "country": "FI",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 64.67568079972223,
     "lng": 24.47632559972222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/9aad932c5d89.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/5aec98257e93.webp",
     "captureDate": "2026.10.01",
     "tags": [
       "amenity",
@@ -2754,10 +2754,10 @@
   {
     "id": "fi_186",
     "country": "FI",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 64.6761826,
     "lng": 24.473029399999998,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/8a7bf1d0e94f.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/118f52c2a045.webp",
     "captureDate": "2026.10.01",
     "tags": [
       "housing block",
@@ -3804,10 +3804,10 @@
   {
     "id": "fi_256",
     "country": "FI",
-    "category": "apartment",
+    "category": "public",
     "lat": 64.9964707,
     "lng": 25.515958699722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/2cfb902b241f.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/05c787b302d7.webp",
     "captureDate": "2026.10.02",
     "tags": [
       "bicycle parking",
@@ -3850,10 +3850,10 @@
   {
     "id": "fi_259",
     "country": "FI",
-    "category": "apartment",
+    "category": "public",
     "lat": 64.99693109972222,
     "lng": 25.519553299722222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/b40c721c43d0.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/public/e9169aa98268.webp",
     "captureDate": "2026.10.02",
     "tags": [
       "housing block",
@@ -4802,10 +4802,10 @@
   {
     "id": "fi_323",
     "country": "FI",
-    "category": "apartment",
+    "category": "artifact",
     "lat": 64.07233169999999,
     "lng": 24.530522399722223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/apartment/6c3536e7047c.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/a894480843dd.webp",
     "captureDate": "2026.10.03",
     "tags": [
       "amenity",
@@ -6661,10 +6661,10 @@
   {
     "id": "jp_95",
     "country": "JP",
-    "category": "transit",
+    "category": "artifact",
     "lat": 40.8242981,
     "lng": 140.7369693997222,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/98ad8e60e946.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/6ff21a0d040a.webp",
     "captureDate": "2026.11.07",
     "tags": [
       "bus stop",
@@ -8328,10 +8328,10 @@
   {
     "id": "jp_201",
     "country": "JP",
-    "category": "transit",
+    "category": "artifact",
     "lat": 40.2068559,
     "lng": 140.03316979972223,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/d7d95f804567.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/artifact/2df86fc9d4b7.webp",
     "captureDate": "2026.11.09",
     "tags": [
       "amenity",
@@ -9609,10 +9609,10 @@
   {
     "id": "jp_284",
     "country": "JP",
-    "category": "transit",
+    "category": "vacant",
     "lat": 39.7444088,
     "lng": 141.1299563,
-    "image": "images/norths/assets/map_webp_768_q90/photos/transit/6deeabb9aeb4.webp",
+    "image": "images/norths/assets/map_webp_768_q90/photos/vacant/1cdc1f5db7ad.webp",
     "captureDate": "2026.11.12",
     "tags": [
       "bicycle parking",

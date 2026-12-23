@@ -1,12 +1,13 @@
 [
   {
-    "id": "ai/apartment/00006-1994555223",
+    "id": "ai/apartment/00003-2675353103",
     "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/e3b620ade101.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/3fd5f7f4ed30.webp",
     "tags": [
+      "artwork",
       "housing block",
-      "infrastructure",
-      "storefront"
+      "market",
+      "renovation"
     ]
   },
   {
@@ -65,18 +66,6 @@
       "housing block",
       "nature",
       "shelter",
-      "water"
-    ]
-  },
-  {
-    "id": "ai/apartment/00044-2687805967",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/1f05e8899f8f.webp",
-    "tags": [
-      "amenity",
-      "garden",
-      "housing block",
-      "market",
       "water"
     ]
   },
@@ -196,18 +185,6 @@
     ]
   },
   {
-    "id": "ai/apartment/00104-2740373362",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/fc711d97bb16.webp",
-    "tags": [
-      "car parking",
-      "housing block",
-      "infrastructure",
-      "plants",
-      "walkway"
-    ]
-  },
-  {
     "id": "ai/apartment/00114-4025446829",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/ec12d423d168.webp",
@@ -273,17 +250,6 @@
     ]
   },
   {
-    "id": "ai/apartment/00151-2518769382",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/f3b9b8dc0d63.webp",
-    "tags": [
-      "amenity",
-      "car parking",
-      "housing block",
-      "vacant space"
-    ]
-  },
-  {
     "id": "ai/apartment/00161-1520632108",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/1ec2cff4d642.webp",
@@ -317,18 +283,6 @@
       "plants",
       "storage",
       "walkway"
-    ]
-  },
-  {
-    "id": "ai/apartment/00167-706135212",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/e1b36ce57009.webp",
-    "tags": [
-      "bus stop",
-      "garden",
-      "housing block",
-      "infrastructure",
-      "storefront"
     ]
   },
   {
@@ -488,17 +442,6 @@
     ]
   },
   {
-    "id": "ai/apartment/00250-1327611952",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/f11b66c3f33d.webp",
-    "tags": [
-      "garden",
-      "housing block",
-      "infrastructure",
-      "walkway"
-    ]
-  },
-  {
     "id": "ai/apartment/00251-2478857639",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/a260c9180655.webp",
@@ -594,19 +537,6 @@
       "nature",
       "plants",
       "shelter"
-    ]
-  },
-  {
-    "id": "ai/apartment/00329-2515892856",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/476615f27251.webp",
-    "tags": [
-      "bicycle parking",
-      "housing block",
-      "nature",
-      "renovation",
-      "shelter",
-      "walkway"
     ]
   },
   {
@@ -775,19 +705,6 @@
     ]
   },
   {
-    "id": "ai/apartment/00443-3326919307",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/118806735c2a.webp",
-    "tags": [
-      "housing block",
-      "plants",
-      "plaza",
-      "shelter",
-      "storefront",
-      "water"
-    ]
-  },
-  {
     "id": "ai/apartment/00448-2116860122",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/90ae665a3d78.webp",
@@ -884,18 +801,6 @@
     ]
   },
   {
-    "id": "ai/apartment/00505-992834033",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/8472490fb358.webp",
-    "tags": [
-      "bicycle parking",
-      "nature",
-      "storage",
-      "storefront",
-      "walkway"
-    ]
-  },
-  {
     "id": "ai/apartment/00519-183820558",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/b6b171205505.webp",
@@ -926,6 +831,17 @@
       "housing block",
       "storage",
       "storefront"
+    ]
+  },
+  {
+    "id": "ai/apartment/00553-250777065",
+    "category": "apartment",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/d27305c0ece4.webp",
+    "tags": [
+      "amenity",
+      "garden",
+      "housing block",
+      "renovation"
     ]
   },
   {
@@ -1008,16 +924,6 @@
     ]
   },
   {
-    "id": "ai/apartment/00579-2249718941",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/189c512508de.webp",
-    "tags": [
-      "housing block",
-      "storefront",
-      "walkway"
-    ]
-  },
-  {
     "id": "ai/apartment/00596-2079898546",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/fed28fdd1f38.webp",
@@ -1026,16 +932,6 @@
       "infrastructure",
       "storage",
       "water"
-    ]
-  },
-  {
-    "id": "ai/apartment/00599-3539785130",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/b5861ed90926.webp",
-    "tags": [
-      "housing block",
-      "renovation",
-      "storage"
     ]
   },
   {
@@ -1059,6 +955,17 @@
     ]
   },
   {
+    "id": "ai/apartment/00608-1135867020",
+    "category": "apartment",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/1a185a17fc6a.webp",
+    "tags": [
+      "infrastructure",
+      "renovation",
+      "shelter",
+      "storage"
+    ]
+  },
+  {
     "id": "ai/apartment/00626-3168512090",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/b5c9a867ecc8.webp",
@@ -1067,17 +974,6 @@
       "housing block",
       "storefront",
       "water"
-    ]
-  },
-  {
-    "id": "ai/apartment/00634-3605221308",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/e7590e6483bc.webp",
-    "tags": [
-      "bicycle parking",
-      "car parking",
-      "housing block",
-      "renovation"
     ]
   },
   {
@@ -1147,17 +1043,6 @@
     ]
   },
   {
-    "id": "ai/apartment/00690-2353647002",
-    "category": "apartment",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/6b4e5753c228.webp",
-    "tags": [
-      "housing block",
-      "nature",
-      "storage",
-      "walkway"
-    ]
-  },
-  {
     "id": "ai/apartment/00714-2774694870",
     "category": "apartment",
     "image": "images/norths/assets/map_webp_768_q90/remixes/apartment/b5e29c11b28f.webp",
@@ -1194,14 +1079,14 @@
     ]
   },
   {
-    "id": "ai/artifact/00017-3500234143",
+    "id": "ai/artifact/00008-1087280038",
     "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/0421f3f7ad91.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/b7e054bb06f2.webp",
     "tags": [
-      "artwork",
-      "billboards",
-      "garden",
-      "shelter"
+      "market",
+      "renovation",
+      "shelter",
+      "storage"
     ]
   },
   {
@@ -1237,6 +1122,17 @@
     ]
   },
   {
+    "id": "ai/artifact/00060-1719473951",
+    "category": "artifact",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/135aee98c161.webp",
+    "tags": [
+      "garden",
+      "market",
+      "renovation",
+      "water"
+    ]
+  },
+  {
     "id": "ai/artifact/00063-2944637238",
     "category": "artifact",
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/5685faf5512c.webp",
@@ -1245,6 +1141,17 @@
       "infrastructure",
       "nature",
       "storage"
+    ]
+  },
+  {
+    "id": "ai/artifact/00067-885349592",
+    "category": "artifact",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/29cafb1735cc.webp",
+    "tags": [
+      "bus stop",
+      "market",
+      "renovation",
+      "shelter"
     ]
   },
   {
@@ -1295,13 +1202,14 @@
     ]
   },
   {
-    "id": "ai/artifact/00166-1948878428",
+    "id": "ai/artifact/00166-1285909651",
     "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/2aa46a698a75.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/d33f40a9a706.webp",
     "tags": [
-      "amenity",
-      "artwork",
-      "commercial building"
+      "bus stop",
+      "market",
+      "renovation",
+      "shelter"
     ]
   },
   {
@@ -1348,17 +1256,6 @@
       "market",
       "renovation",
       "water"
-    ]
-  },
-  {
-    "id": "ai/artifact/00263-2175066463",
-    "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/2686cbbe1c62.webp",
-    "tags": [
-      "housing block",
-      "infrastructure",
-      "nature",
-      "storage"
     ]
   },
   {
@@ -1410,14 +1307,36 @@
     ]
   },
   {
-    "id": "ai/artifact/00409-1566209035",
+    "id": "ai/artifact/00348-3525111683",
     "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/0c5c3e54c22d.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/12cde3e08845.webp",
     "tags": [
-      "bicycle parking",
-      "bus stop",
-      "infrastructure",
-      "nature",
+      "car parking",
+      "housing block",
+      "renovation",
+      "water"
+    ]
+  },
+  {
+    "id": "ai/artifact/00354-2072313865",
+    "category": "artifact",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/0d0eb5d17f0c.webp",
+    "tags": [
+      "billboards",
+      "car parking",
+      "renovation",
+      "walkway",
+      "water"
+    ]
+  },
+  {
+    "id": "ai/artifact/00364-275735501",
+    "category": "artifact",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/d4f7907073d9.webp",
+    "tags": [
+      "amenity",
+      "housing block",
+      "plaza",
       "renovation"
     ]
   },
@@ -1430,6 +1349,16 @@
       "housing block",
       "renovation",
       "shelter"
+    ]
+  },
+  {
+    "id": "ai/artifact/00432-2770223736",
+    "category": "artifact",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/5bd8ee47cb76.webp",
+    "tags": [
+      "car parking",
+      "renovation",
+      "storage"
     ]
   },
   {
@@ -1553,6 +1482,27 @@
     ]
   },
   {
+    "id": "ai/artifact/00626-1643608988",
+    "category": "artifact",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/528744a259d1.webp",
+    "tags": [
+      "artwork",
+      "bus stop",
+      "renovation",
+      "storefront"
+    ]
+  },
+  {
+    "id": "ai/artifact/00725-3050647646",
+    "category": "artifact",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/38507c7dc3e3.webp",
+    "tags": [
+      "bicycle parking",
+      "renovation",
+      "storage"
+    ]
+  },
+  {
     "id": "ai/artifact/00790-3109018882",
     "category": "artifact",
     "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/71b97712ce7b.webp",
@@ -1587,17 +1537,6 @@
       "plaza",
       "shelter",
       "storage"
-    ]
-  },
-  {
-    "id": "ai/artifact/00925-3481174946",
-    "category": "artifact",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/artifact/c8d86fe69db7.webp",
-    "tags": [
-      "housing block",
-      "renovation",
-      "shelter",
-      "walkway"
     ]
   },
   {
@@ -1659,15 +1598,14 @@
     ]
   },
   {
-    "id": "ai/commercial/00045-2978912251",
+    "id": "ai/commercial/00043-389132663",
     "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/c4a65731b7d8.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/afcaefa53b9e.webp",
     "tags": [
-      "artwork",
-      "railway",
-      "storefront",
-      "walkway",
-      "water"
+      "bus stop",
+      "market",
+      "renovation",
+      "storage"
     ]
   },
   {
@@ -1714,29 +1652,6 @@
     ]
   },
   {
-    "id": "ai/commercial/00090-3972963871",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/d1d73f732a5a.webp",
-    "tags": [
-      "car parking",
-      "storage",
-      "storefront",
-      "water"
-    ]
-  },
-  {
-    "id": "ai/commercial/00091-1540106808",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/537893afdc86.webp",
-    "tags": [
-      "amenity",
-      "artwork",
-      "commercial building",
-      "infrastructure",
-      "market"
-    ]
-  },
-  {
     "id": "ai/commercial/00091-3759776564",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/f41d6267bbd8.webp",
@@ -1770,16 +1685,25 @@
     ]
   },
   {
-    "id": "ai/commercial/00121-1137869049",
+    "id": "ai/commercial/00106-2274539545",
     "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/eabe671e80f7.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/d27153967bde.webp",
     "tags": [
-      "bicycle parking",
-      "nature",
-      "plants",
-      "storage",
-      "storefront",
-      "water"
+      "car parking",
+      "commercial building",
+      "market",
+      "renovation"
+    ]
+  },
+  {
+    "id": "ai/commercial/00109-4105643966",
+    "category": "commercial",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/4b98285d1d8b.webp",
+    "tags": [
+      "billboards",
+      "housing block",
+      "renovation",
+      "storage"
     ]
   },
   {
@@ -1875,6 +1799,18 @@
     ]
   },
   {
+    "id": "ai/commercial/00177-4248297086",
+    "category": "commercial",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/d907aa7f9168.webp",
+    "tags": [
+      "car parking",
+      "garden",
+      "infrastructure",
+      "renovation",
+      "storefront"
+    ]
+  },
+  {
     "id": "ai/commercial/00193-923814387",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/d47d2d2ae33f.webp",
@@ -1928,28 +1864,6 @@
     ]
   },
   {
-    "id": "ai/commercial/00269-1924875942",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/55ca0b9c0769.webp",
-    "tags": [
-      "housing block",
-      "market",
-      "storefront",
-      "train station"
-    ]
-  },
-  {
-    "id": "ai/commercial/00275-479782008",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/40469107b428.webp",
-    "tags": [
-      "plaza",
-      "shelter",
-      "storefront",
-      "vacant space"
-    ]
-  },
-  {
     "id": "ai/commercial/00276-1068256116",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/7f706f29ea4e.webp",
@@ -1961,6 +1875,28 @@
     ]
   },
   {
+    "id": "ai/commercial/00286-435709830",
+    "category": "commercial",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/5f5bc2c55ef6.webp",
+    "tags": [
+      "boulevard",
+      "car parking",
+      "renovation",
+      "storefront"
+    ]
+  },
+  {
+    "id": "ai/commercial/00289-879252985",
+    "category": "commercial",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/bc1e8733da15.webp",
+    "tags": [
+      "bicycle parking",
+      "boulevard",
+      "garden",
+      "renovation"
+    ]
+  },
+  {
     "id": "ai/commercial/00324-3018175218",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/e04a9267ed59.webp",
@@ -1969,18 +1905,6 @@
       "billboards",
       "housing block",
       "market",
-      "train station"
-    ]
-  },
-  {
-    "id": "ai/commercial/00348-1734103114",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/26c8dbf72932.webp",
-    "tags": [
-      "car parking",
-      "market",
-      "plaza",
-      "storefront",
       "train station"
     ]
   },
@@ -2008,6 +1932,17 @@
     ]
   },
   {
+    "id": "ai/commercial/00437-3183707392",
+    "category": "commercial",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/be775c63f759.webp",
+    "tags": [
+      "garden",
+      "market",
+      "renovation",
+      "walkway"
+    ]
+  },
+  {
     "id": "ai/commercial/00466-466937533",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/b4310d1e1abd.webp",
@@ -2017,16 +1952,6 @@
       "infrastructure",
       "renovation",
       "storefront"
-    ]
-  },
-  {
-    "id": "ai/commercial/00471-2705672780",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/7c555c1ea7e3.webp",
-    "tags": [
-      "bus stop",
-      "commercial building",
-      "plants"
     ]
   },
   {
@@ -2050,29 +1975,6 @@
       "housing block",
       "plants",
       "storefront"
-    ]
-  },
-  {
-    "id": "ai/commercial/00503-3196699865",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/6264e3e06085.webp",
-    "tags": [
-      "bicycle parking",
-      "bus stop",
-      "market",
-      "renovation",
-      "storefront"
-    ]
-  },
-  {
-    "id": "ai/commercial/00515-3897416026",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/37a7c909a8ea.webp",
-    "tags": [
-      "bus stop",
-      "commercial building",
-      "storefront",
-      "walkway"
     ]
   },
   {
@@ -2164,17 +2066,6 @@
     ]
   },
   {
-    "id": "ai/commercial/00673-3920085650",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/100334d0af12.webp",
-    "tags": [
-      "bicycle parking",
-      "bus stop",
-      "housing block",
-      "storefront"
-    ]
-  },
-  {
     "id": "ai/commercial/00716-3312166853",
     "category": "commercial",
     "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/dfcf7ee67fcd.webp",
@@ -2182,16 +2073,6 @@
       "bus stop",
       "housing block",
       "renovation",
-      "storefront"
-    ]
-  },
-  {
-    "id": "ai/commercial/00798-4170202536",
-    "category": "commercial",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/commercial/634f3915cf00.webp",
-    "tags": [
-      "housing block",
-      "infrastructure",
       "storefront"
     ]
   },
@@ -2242,6 +2123,17 @@
     ]
   },
   {
+    "id": "ai/public/00069-1178301598",
+    "category": "public",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/5965a3ff616b.webp",
+    "tags": [
+      "garden",
+      "plaza",
+      "renovation",
+      "shelter"
+    ]
+  },
+  {
     "id": "ai/public/00069-1279399909",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/66f118ea9058.webp",
@@ -2252,15 +2144,26 @@
     ]
   },
   {
-    "id": "ai/public/00081-2779544515",
+    "id": "ai/public/00074-616450962",
     "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/3500fdf22a66.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/fc702523b291.webp",
     "tags": [
-      "bus stop",
-      "plaza",
-      "storefront",
-      "train station",
+      "commercial building",
+      "renovation",
+      "shelter",
       "water"
+    ]
+  },
+  {
+    "id": "ai/public/00085-1237234156",
+    "category": "public",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/624ed59ca78d.webp",
+    "tags": [
+      "artwork",
+      "garden",
+      "plants",
+      "renovation",
+      "shelter"
     ]
   },
   {
@@ -2309,14 +2212,15 @@
     ]
   },
   {
-    "id": "ai/public/00195-1102524806",
+    "id": "ai/public/00187-1314650720",
     "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/3af21360e0c8.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/32616a415fd5.webp",
     "tags": [
-      "bicycle parking",
-      "billboards",
-      "plaza",
-      "storage"
+      "artwork",
+      "plants",
+      "renovation",
+      "train station",
+      "vacant space"
     ]
   },
   {
@@ -2328,6 +2232,18 @@
       "nature",
       "storage",
       "storefront",
+      "water"
+    ]
+  },
+  {
+    "id": "ai/public/00241-3316601497",
+    "category": "public",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/4fa5fef23f64.webp",
+    "tags": [
+      "garden",
+      "renovation",
+      "storage",
+      "vacant space",
       "water"
     ]
   },
@@ -2377,15 +2293,15 @@
     ]
   },
   {
-    "id": "ai/public/00274-1878468778",
+    "id": "ai/public/00285-3031464542",
     "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/7a3a6c5018fd.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/cf8217035c01.webp",
     "tags": [
+      "bicycle parking",
+      "billboards",
       "bus stop",
-      "commercial building",
-      "infrastructure",
-      "market",
-      "plaza"
+      "renovation",
+      "walkway"
     ]
   },
   {
@@ -2398,6 +2314,16 @@
       "plaza",
       "shelter",
       "storefront"
+    ]
+  },
+  {
+    "id": "ai/public/00305-2263925004",
+    "category": "public",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/147d91d36c76.webp",
+    "tags": [
+      "commercial building",
+      "renovation",
+      "water"
     ]
   },
   {
@@ -2460,17 +2386,6 @@
     ]
   },
   {
-    "id": "ai/public/00366-969021601",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/beeef43fe9cd.webp",
-    "tags": [
-      "bicycle parking",
-      "bus stop",
-      "infrastructure",
-      "market"
-    ]
-  },
-  {
     "id": "ai/public/00396-3105193920",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/424e1ba4b762.webp",
@@ -2495,19 +2410,6 @@
     ]
   },
   {
-    "id": "ai/public/00400-4293861588",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/ed0c2ee4c666.webp",
-    "tags": [
-      "bus stop",
-      "car parking",
-      "housing block",
-      "plaza",
-      "shelter",
-      "water"
-    ]
-  },
-  {
     "id": "ai/public/00406-3103807803",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/cb6d8921f020.webp",
@@ -2518,19 +2420,6 @@
       "shelter",
       "walkway",
       "water"
-    ]
-  },
-  {
-    "id": "ai/public/00407-179673167",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/6769db24e8cd.webp",
-    "tags": [
-      "industry",
-      "infrastructure",
-      "plants",
-      "plaza",
-      "shelter",
-      "walkway"
     ]
   },
   {
@@ -2547,17 +2436,6 @@
     ]
   },
   {
-    "id": "ai/public/00445-2059486372",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/7ecf5c3e135a.webp",
-    "tags": [
-      "commercial building",
-      "garden",
-      "storefront",
-      "water"
-    ]
-  },
-  {
     "id": "ai/public/00473-3350280887",
     "category": "public",
     "image": "images/norths/assets/map_webp_768_q90/remixes/public/73b2b4194fcc.webp",
@@ -2566,6 +2444,18 @@
       "garden",
       "renovation",
       "storefront"
+    ]
+  },
+  {
+    "id": "ai/public/00482-2851896638",
+    "category": "public",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/public/641fc9f5836c.webp",
+    "tags": [
+      "artwork",
+      "plaza",
+      "renovation",
+      "shelter",
+      "storage"
     ]
   },
   {
@@ -2636,17 +2526,6 @@
       "storage",
       "walkway",
       "water"
-    ]
-  },
-  {
-    "id": "ai/public/00670-919956284",
-    "category": "public",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/public/e7f257280d15.webp",
-    "tags": [
-      "housing block",
-      "nature",
-      "shelter",
-      "walkway"
     ]
   },
   {
@@ -2779,19 +2658,6 @@
     ]
   },
   {
-    "id": "ai/street/00026-1178496992",
-    "category": "street",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/street/bf7723d4e600.webp",
-    "tags": [
-      "bicycle parking",
-      "boulevard",
-      "bus stop",
-      "infrastructure",
-      "market",
-      "storage"
-    ]
-  },
-  {
     "id": "ai/street/00050-1911496513",
     "category": "street",
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/0ffdc448fac3.webp",
@@ -2852,6 +2718,18 @@
     ]
   },
   {
+    "id": "ai/street/00103-3612592141",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/19547e45c80f.webp",
+    "tags": [
+      "billboards",
+      "car parking",
+      "garden",
+      "renovation",
+      "storefront"
+    ]
+  },
+  {
     "id": "ai/street/00136-186751570",
     "category": "street",
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/e13a73787480.webp",
@@ -2881,19 +2759,6 @@
       "car parking",
       "railway",
       "renovation"
-    ]
-  },
-  {
-    "id": "ai/street/00177-2218548623",
-    "category": "street",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/street/648434b8dc5e.webp",
-    "tags": [
-      "bus stop",
-      "commercial building",
-      "renovation",
-      "shelter",
-      "train station",
-      "walkway"
     ]
   },
   {
@@ -2951,18 +2816,6 @@
       "industry",
       "market",
       "nature"
-    ]
-  },
-  {
-    "id": "ai/street/00247-3397276207",
-    "category": "street",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/street/19e3c858114a.webp",
-    "tags": [
-      "bus stop",
-      "car parking",
-      "commercial building",
-      "infrastructure",
-      "walkway"
     ]
   },
   {
@@ -3041,18 +2894,6 @@
     ]
   },
   {
-    "id": "ai/street/00376-2250551186",
-    "category": "street",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/street/84141d90fc82.webp",
-    "tags": [
-      "boulevard",
-      "bus stop",
-      "garden",
-      "renovation",
-      "storefront"
-    ]
-  },
-  {
     "id": "ai/street/00412-2779883036",
     "category": "street",
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/0b138c0fe9ed.webp",
@@ -3062,6 +2903,17 @@
       "renovation",
       "storefront",
       "water"
+    ]
+  },
+  {
+    "id": "ai/street/00415-1166422171",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/896bff46586b.webp",
+    "tags": [
+      "car parking",
+      "renovation",
+      "storage",
+      "storefront"
     ]
   },
   {
@@ -3098,6 +2950,39 @@
     ]
   },
   {
+    "id": "ai/street/00462-1964923530",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/d10fd2f5dbff.webp",
+    "tags": [
+      "renovation",
+      "storefront",
+      "train station",
+      "water"
+    ]
+  },
+  {
+    "id": "ai/street/00474-3214492998",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/eebcef512686.webp",
+    "tags": [
+      "amenity",
+      "boulevard",
+      "commercial building",
+      "renovation"
+    ]
+  },
+  {
+    "id": "ai/street/00509-4165897623",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/f8fcc63eed7d.webp",
+    "tags": [
+      "bicycle parking",
+      "market",
+      "renovation",
+      "shelter"
+    ]
+  },
+  {
     "id": "ai/street/00510-106785766",
     "category": "street",
     "image": "images/norths/assets/map_webp_768_q90/remixes/street/a373ba060e2f.webp",
@@ -3107,39 +2992,6 @@
       "nature",
       "shelter",
       "storefront"
-    ]
-  },
-  {
-    "id": "ai/street/00511-1521990537",
-    "category": "street",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/street/501dd6c7b073.webp",
-    "tags": [
-      "boulevard",
-      "car parking",
-      "storefront",
-      "water"
-    ]
-  },
-  {
-    "id": "ai/street/00514-301776399",
-    "category": "street",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/street/c7076196bc52.webp",
-    "tags": [
-      "bus stop",
-      "nature",
-      "storage"
-    ]
-  },
-  {
-    "id": "ai/street/00550-406804732",
-    "category": "street",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/street/e458eff57141.webp",
-    "tags": [
-      "bicycle parking",
-      "infrastructure",
-      "market",
-      "walkway",
-      "water"
     ]
   },
   {
@@ -3177,6 +3029,28 @@
       "garden",
       "shelter",
       "water"
+    ]
+  },
+  {
+    "id": "ai/street/00673-722870530",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/5949a85b6b58.webp",
+    "tags": [
+      "boulevard",
+      "car parking",
+      "renovation",
+      "storefront"
+    ]
+  },
+  {
+    "id": "ai/street/00756-915464610",
+    "category": "street",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/street/cafa2df63976.webp",
+    "tags": [
+      "bus stop",
+      "market",
+      "renovation",
+      "storage"
     ]
   },
   {
@@ -3260,17 +3134,6 @@
     ]
   },
   {
-    "id": "ai/transit/00068-3524163648",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/88b0e6878abe.webp",
-    "tags": [
-      "garden",
-      "renovation",
-      "train station",
-      "vacant space"
-    ]
-  },
-  {
     "id": "ai/transit/00071-328821078",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/efac5f5ec45d.webp",
@@ -3280,19 +3143,6 @@
       "commercial building",
       "railway",
       "shelter"
-    ]
-  },
-  {
-    "id": "ai/transit/00072-1155519583",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/400640711b1b.webp",
-    "tags": [
-      "bicycle parking",
-      "car parking",
-      "infrastructure",
-      "plants",
-      "train station",
-      "walkway"
     ]
   },
   {
@@ -3385,30 +3235,6 @@
     ]
   },
   {
-    "id": "ai/transit/00133-1246637742",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/bd6cbc4aab6c.webp",
-    "tags": [
-      "housing block",
-      "plants",
-      "railway",
-      "shelter"
-    ]
-  },
-  {
-    "id": "ai/transit/00150-3104307656",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/24f75a2ced93.webp",
-    "tags": [
-      "bicycle parking",
-      "car parking",
-      "renovation",
-      "storage",
-      "storefront",
-      "train station"
-    ]
-  },
-  {
     "id": "ai/transit/00170-3332946284",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/97f4b2d5958b.webp",
@@ -3479,16 +3305,15 @@
     ]
   },
   {
-    "id": "ai/transit/00261-94512425",
+    "id": "ai/transit/00264-599527412",
     "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/d3f9be56cd41.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/f85b711b15d5.webp",
     "tags": [
-      "boulevard",
+      "billboards",
       "bus stop",
-      "car parking",
+      "commercial building",
       "infrastructure",
-      "renovation",
-      "shelter"
+      "renovation"
     ]
   },
   {
@@ -3549,6 +3374,28 @@
     ]
   },
   {
+    "id": "ai/transit/00346-3072349142",
+    "category": "transit",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/a55f2824cbca.webp",
+    "tags": [
+      "bus stop",
+      "renovation",
+      "shelter",
+      "storage"
+    ]
+  },
+  {
+    "id": "ai/transit/00365-634317243",
+    "category": "transit",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/52119a9b6714.webp",
+    "tags": [
+      "market",
+      "renovation",
+      "shelter",
+      "train station"
+    ]
+  },
+  {
     "id": "ai/transit/00374-2850395519",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/26396f2ad888.webp",
@@ -3570,16 +3417,6 @@
       "infrastructure",
       "plants",
       "storage"
-    ]
-  },
-  {
-    "id": "ai/transit/00382-4029011771",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/d6a7f41f9bd5.webp",
-    "tags": [
-      "railway",
-      "storage",
-      "vacant space"
     ]
   },
   {
@@ -3617,39 +3454,26 @@
     ]
   },
   {
-    "id": "ai/transit/00450-3733241300",
+    "id": "ai/transit/00433-2129002645",
     "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/7cd5be5bcfae.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/128e142e7b71.webp",
     "tags": [
-      "infrastructure",
-      "shelter",
-      "train station",
-      "walkway"
-    ]
-  },
-  {
-    "id": "ai/transit/00484-2052516542",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/b85d7d879771.webp",
-    "tags": [
+      "amenity",
       "bus stop",
-      "industry",
-      "nature",
-      "plaza",
-      "renovation"
+      "renovation",
+      "storage"
     ]
   },
   {
-    "id": "ai/transit/00487-1210070147",
+    "id": "ai/transit/00434-3403283294",
     "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/37b503556078.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/5d0f3cda4cc1.webp",
     "tags": [
-      "infrastructure",
-      "shelter",
-      "storage",
-      "train station",
-      "walkway",
-      "water"
+      "artwork",
+      "bicycle parking",
+      "railway",
+      "renovation",
+      "train station"
     ]
   },
   {
@@ -3707,6 +3531,17 @@
     ]
   },
   {
+    "id": "ai/transit/00598-3724866638",
+    "category": "transit",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/62afd1a895c4.webp",
+    "tags": [
+      "amenity",
+      "railway",
+      "renovation",
+      "shelter"
+    ]
+  },
+  {
     "id": "ai/transit/00613-4039820911",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/c89b6ce166ff.webp",
@@ -3742,30 +3577,6 @@
     ]
   },
   {
-    "id": "ai/transit/00655-268614662",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/4283b80e9b00.webp",
-    "tags": [
-      "bicycle parking",
-      "infrastructure",
-      "nature",
-      "renovation",
-      "shelter",
-      "train station"
-    ]
-  },
-  {
-    "id": "ai/transit/00679-2373191285",
-    "category": "transit",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/transit/4b2614cf48d8.webp",
-    "tags": [
-      "garden",
-      "nature",
-      "storage",
-      "train station"
-    ]
-  },
-  {
     "id": "ai/transit/00800-3921365648",
     "category": "transit",
     "image": "images/norths/assets/map_webp_768_q90/remixes/transit/6fe9fea499a7.webp",
@@ -3779,14 +3590,13 @@
     ]
   },
   {
-    "id": "ai/vacant/00006-112086111",
+    "id": "ai/vacant/00006-1272222536",
     "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/b266d82c2357.webp",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/99e9fc7c3127.webp",
     "tags": [
-      "bicycle parking",
-      "housing block",
-      "nature",
-      "water"
+      "garden",
+      "renovation",
+      "vacant space"
     ]
   },
   {
@@ -3798,18 +3608,6 @@
       "industry",
       "nature",
       "shelter"
-    ]
-  },
-  {
-    "id": "ai/vacant/00082-3868251117",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/703c0c410cf9.webp",
-    "tags": [
-      "car parking",
-      "plaza",
-      "railway",
-      "renovation",
-      "vacant space"
     ]
   },
   {
@@ -3843,6 +3641,17 @@
     ]
   },
   {
+    "id": "ai/vacant/00115-2107619203",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/9af1428d7df4.webp",
+    "tags": [
+      "garden",
+      "plants",
+      "renovation",
+      "water"
+    ]
+  },
+  {
     "id": "ai/vacant/00126-2579795342",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/93300b62bbb3.webp",
@@ -3860,6 +3669,18 @@
       "artwork",
       "car parking",
       "plants"
+    ]
+  },
+  {
+    "id": "ai/vacant/00141-3783688512",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/18d773ee05c3.webp",
+    "tags": [
+      "bicycle parking",
+      "railway",
+      "renovation",
+      "shelter",
+      "storage"
     ]
   },
   {
@@ -3910,16 +3731,6 @@
     ]
   },
   {
-    "id": "ai/vacant/00186-3119428577",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/fae08a0dc8a4.webp",
-    "tags": [
-      "infrastructure",
-      "vacant space",
-      "water"
-    ]
-  },
-  {
     "id": "ai/vacant/00224-1921289027",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/1baf73b94274.webp",
@@ -3930,6 +3741,18 @@
       "nature",
       "plants",
       "water"
+    ]
+  },
+  {
+    "id": "ai/vacant/00224-1963129580",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/f0131eddd48f.webp",
+    "tags": [
+      "bicycle parking",
+      "boulevard",
+      "car parking",
+      "renovation",
+      "storage"
     ]
   },
   {
@@ -3991,29 +3814,6 @@
     ]
   },
   {
-    "id": "ai/vacant/00347-3754069713",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/1dffcae9bf75.webp",
-    "tags": [
-      "bicycle parking",
-      "bus stop",
-      "car parking",
-      "renovation",
-      "shelter",
-      "vacant space"
-    ]
-  },
-  {
-    "id": "ai/vacant/00354-4098177842",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/fb7200a73d47.webp",
-    "tags": [
-      "housing block",
-      "plants",
-      "storefront"
-    ]
-  },
-  {
     "id": "ai/vacant/00357-1365608445",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/637c0d8135da.webp",
@@ -4031,6 +3831,17 @@
       "bus stop",
       "nature",
       "storage"
+    ]
+  },
+  {
+    "id": "ai/vacant/00406-1650600967",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/f9216ba644ff.webp",
+    "tags": [
+      "billboards",
+      "garden",
+      "renovation",
+      "walkway"
     ]
   },
   {
@@ -4113,17 +3924,6 @@
     ]
   },
   {
-    "id": "ai/vacant/00476-3696193473",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/04aacdfcb59c.webp",
-    "tags": [
-      "commercial building",
-      "renovation",
-      "walkway",
-      "water"
-    ]
-  },
-  {
     "id": "ai/vacant/00480-2822799861",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/36abf57ad848.webp",
@@ -4143,16 +3943,6 @@
       "housing block",
       "market",
       "storefront"
-    ]
-  },
-  {
-    "id": "ai/vacant/00506-3879780714",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/c3463ade8eaa.webp",
-    "tags": [
-      "garden",
-      "infrastructure",
-      "vacant space"
     ]
   },
   {
@@ -4179,6 +3969,17 @@
     ]
   },
   {
+    "id": "ai/vacant/00531-2216625989",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/ba8cf08dda06.webp",
+    "tags": [
+      "car parking",
+      "housing block",
+      "renovation",
+      "storage"
+    ]
+  },
+  {
     "id": "ai/vacant/00544-2147002738",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/b6d92df2d207.webp",
@@ -4196,18 +3997,6 @@
       "renovation",
       "storefront",
       "train station",
-      "water"
-    ]
-  },
-  {
-    "id": "ai/vacant/00567-1200252457",
-    "category": "vacant",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/dc244dc4298f.webp",
-    "tags": [
-      "industry",
-      "infrastructure",
-      "plaza",
-      "renovation",
       "water"
     ]
   },
@@ -4235,6 +4024,18 @@
     ]
   },
   {
+    "id": "ai/vacant/00640-2580263011",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/1a11099973dd.webp",
+    "tags": [
+      "billboards",
+      "garden",
+      "plaza",
+      "railway",
+      "renovation"
+    ]
+  },
+  {
     "id": "ai/vacant/00644-2027929430",
     "category": "vacant",
     "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/04fbac4cda43.webp",
@@ -4243,6 +4044,17 @@
       "plaza",
       "storage",
       "water"
+    ]
+  },
+  {
+    "id": "ai/vacant/00644-2909022107",
+    "category": "vacant",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/vacant/5e36a9ec75e7.webp",
+    "tags": [
+      "railway",
+      "renovation",
+      "storage",
+      "storefront"
     ]
   },
   {
@@ -4313,16 +4125,6 @@
     ]
   },
   {
-    "id": "ai/walkway/00071-725287676",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/de7b6b7c7eb2.webp",
-    "tags": [
-      "housing block",
-      "plants",
-      "shelter"
-    ]
-  },
-  {
     "id": "ai/walkway/00079-2893115656",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/f5361ff8a697.webp",
@@ -4333,6 +4135,29 @@
       "plaza",
       "renovation",
       "storefront"
+    ]
+  },
+  {
+    "id": "ai/walkway/00081-3944883319",
+    "category": "walkway",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/a9ca9b665fb3.webp",
+    "tags": [
+      "bus stop",
+      "commercial building",
+      "renovation",
+      "shelter"
+    ]
+  },
+  {
+    "id": "ai/walkway/00084-1135582824",
+    "category": "walkway",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/d41d532a746b.webp",
+    "tags": [
+      "billboards",
+      "housing block",
+      "renovation",
+      "storefront",
+      "water"
     ]
   },
   {
@@ -4369,6 +4194,17 @@
     ]
   },
   {
+    "id": "ai/walkway/00138-2418019849",
+    "category": "walkway",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/f3eaf12d943c.webp",
+    "tags": [
+      "bus stop",
+      "renovation",
+      "shelter",
+      "water"
+    ]
+  },
+  {
     "id": "ai/walkway/00140-3695904022",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/3e04d4149d5e.webp",
@@ -4390,28 +4226,6 @@
       "market",
       "plaza",
       "storage"
-    ]
-  },
-  {
-    "id": "ai/walkway/00194-1193304067",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/f14331194e3c.webp",
-    "tags": [
-      "commercial building",
-      "garden",
-      "renovation",
-      "storefront",
-      "walkway"
-    ]
-  },
-  {
-    "id": "ai/walkway/00201-819302932",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/327d66af13ae.webp",
-    "tags": [
-      "garden",
-      "infrastructure",
-      "market"
     ]
   },
   {
@@ -4507,19 +4321,6 @@
       "vacant space",
       "walkway",
       "water"
-    ]
-  },
-  {
-    "id": "ai/walkway/00288-884399725",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/1f20cf9b8515.webp",
-    "tags": [
-      "garden",
-      "infrastructure",
-      "nature",
-      "renovation",
-      "shelter",
-      "walkway"
     ]
   },
   {
@@ -4625,18 +4426,6 @@
     ]
   },
   {
-    "id": "ai/walkway/00405-3734393730",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/687ba88e93e8.webp",
-    "tags": [
-      "billboards",
-      "bus stop",
-      "housing block",
-      "railway",
-      "storefront"
-    ]
-  },
-  {
     "id": "ai/walkway/00407-727662449",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/95bc9d91d7ed.webp",
@@ -4646,6 +4435,17 @@
       "renovation",
       "walkway",
       "water"
+    ]
+  },
+  {
+    "id": "ai/walkway/00419-2984111143",
+    "category": "walkway",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/1030b7402230.webp",
+    "tags": [
+      "bicycle parking",
+      "car parking",
+      "plaza",
+      "renovation"
     ]
   },
   {
@@ -4789,6 +4589,28 @@
     ]
   },
   {
+    "id": "ai/walkway/00692-695845202",
+    "category": "walkway",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/388198a1d750.webp",
+    "tags": [
+      "amenity",
+      "boulevard",
+      "railway",
+      "renovation"
+    ]
+  },
+  {
+    "id": "ai/walkway/00714-2119172047",
+    "category": "walkway",
+    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/3508eda670aa.webp",
+    "tags": [
+      "market",
+      "plants",
+      "renovation",
+      "vacant space"
+    ]
+  },
+  {
     "id": "ai/walkway/00745-304023206",
     "category": "walkway",
     "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/defee481f63e.webp",
@@ -4796,17 +4618,6 @@
       "bus stop",
       "infrastructure",
       "nature"
-    ]
-  },
-  {
-    "id": "ai/walkway/00761-855901038",
-    "category": "walkway",
-    "image": "images/norths/assets/map_webp_768_q90/remixes/walkway/ae358013366b.webp",
-    "tags": [
-      "boulevard",
-      "garden",
-      "infrastructure",
-      "water"
     ]
   },
   {

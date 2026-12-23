@@ -503,6 +503,11 @@
 
       checkSession(session);
 
+      // 3. Zoom into the destination, allowing room for the card.
+      checkSession(session);
+
+      card.classList.remove("is-travel-compact");
+
       await flyToView(
         centerForCard(destination, SETTINGS.landingZoom),
         SETTINGS.landingZoom,
@@ -861,7 +866,9 @@
 
       resetImageStyles();
       card.classList.remove("is-traveling");
+      card.classList.remove("is-travel-compact");
       card.hidden = true;
+
 
       hideAction();
 
@@ -1013,6 +1020,10 @@
       session.phase = "traveling";
       positionCard();
 
+      // Reveal more of the map during the continental journey.
+      card.classList.add("is-travel-compact");
+
+
       const outgoingImage = imageLayers[session.front];
       const travelFadeMs = reducedMotion
         ? 0
@@ -1068,20 +1079,20 @@
         }
 
       } finally {
-        if (activeSession === session) {
-          outgoingImage.style.removeProperty(
-            "transition-duration"
-          );
+  if (activeSession === session) {
+    card.classList.remove("is-travel-compact");
 
-          outgoingImage.style.removeProperty(
-            "transition-timing-function"
-          );
+    // Keep the rest of your existing cleanup here unchanged.
+    outgoingImage.style.removeProperty("transition-duration");
+    outgoingImage.style.removeProperty(
+      "transition-timing-function"
+    );
 
-          session.traveling = false;
-          positionCard();
-        }
-      }
-    }
+    session.traveling = false;
+    positionCard();
+  }
+}
+}
 
     actionButton.addEventListener("click", async () => {
       const session = activeSession;
