@@ -102,6 +102,15 @@ margin-left:25%;
   cursor: pointer;
 }
 
+/* Center a single button without making the whole row clickable. */
+.button.button--center {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
 #reply {
   border-style: solid;
   border-radius: 8px;

@@ -343,6 +343,29 @@ button:focus-visible {
   text-align: left;
 }
 
+.project-label-panel .norths-journal-link {
+  display: block;
+  margin-top: 10px;
+  padding-top: 9px;
+
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+
+  color: #222;
+  font-size: 12px;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-label-panel .norths-journal-link:hover {
+  color: #b82020;
+}
+
+.project-label-panel .norths-journal-link:focus-visible {
+  outline: 2px solid #e53434;
+  outline-offset: 3px;
+}
+
 
 @media (max-width: 600px) {
   .norths-contact {
